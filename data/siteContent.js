@@ -1305,6 +1305,14 @@ export const pagesContent = {
       ctaSecondary: "Explore Treatments",
       phoneDirect: "+91 75910 55566",
       whatsappDirect: "+91 80769 26982",
+      coreServices: [
+        "Hydra Facial MD",
+        "Laser Hair Reduction",
+        "PRP Hair Rejuvenation",
+        "Q-Switch Laser Toning",
+        "Under Eye Dark Circles",
+        "Non-Surgical Fat Loss"
+      ],
       slides: [
         {
           index: 0,
@@ -1315,6 +1323,12 @@ export const pagesContent = {
           subtitle: "Gentle exfoliation, painless vortex extraction, and nourishing hyaluronic hydration for an instant radiant glow.",
           ctaText: "EXPLORE HYDRA FACIAL",
           treatmentSlug: "hydra-facial",
+          services: [
+            "Hydra Facial MD",
+            "Medi-Facial & Peels",
+            "TD Glowtech 360° Glass Skin",
+            "Under Eye Dark Circles"
+          ],
           trustBadges: [
             { label: "13 Yrs Experience", icon: "Award" },
             { label: "100% Safe", icon: "ShieldCheck" },
@@ -1330,6 +1344,12 @@ export const pagesContent = {
           subtitle: "Triple-wavelength laser energy with sub-zero contact cooling for a painless, lasting hair reduction experience.",
           ctaText: "EXPLORE LASER REDUCTION",
           treatmentSlug: "laser-hair-reduction",
+          services: [
+            "Full Body Laser Hair Reduction",
+            "Facial & Underarm Laser",
+            "Painless 4D Sub-Zero Cooling",
+            "Safe For All Indian Skin Types"
+          ],
           trustBadges: [
             { label: "Non-Invasive", icon: "Sparkles" },
             { label: "US-FDA Approved", icon: "ShieldCheck" },
@@ -1345,6 +1365,12 @@ export const pagesContent = {
           subtitle: "Customized PRP & growth factor therapy to stimulate hair follicles, control hair fall, and revitalize your scalp.",
           ctaText: "EXPLORE HAIR THERAPY",
           treatmentSlug: "hair-rejuvenation",
+          services: [
+            "PRP Hair Rejuvenation",
+            "FUE Hair Transplant",
+            "Scalp Detox Therapy",
+            "Natural Follicle Density Growth"
+          ],
           trustBadges: [
             { label: "Proven Experience", icon: "Award" },
             { label: "Natural Regrowth", icon: "Heart" },
@@ -1360,6 +1386,12 @@ export const pagesContent = {
           subtitle: "Advanced photo-acoustic laser energy targeting deep pigmentation, sun spots, and uneven tone with zero downtime.",
           ctaText: "EXPLORE LASER TONING",
           treatmentSlug: "laser-toning",
+          services: [
+            "Q-Switch Laser Toning",
+            "Melasma & Deep Pigmentation",
+            "Photo Facial Radiance",
+            "Sun Tan & Dark Spot Correction"
+          ],
           trustBadges: [
             { label: "100% Non-Invasive", icon: "Sparkles" },
             { label: "Zero Downtime", icon: "ShieldCheck" },

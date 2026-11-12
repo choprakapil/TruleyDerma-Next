@@ -94,9 +94,9 @@ export default function ServicesGallery() {
     setTimeout(() => setIsPaused(false), 1500);
   };
 
-  // Autoplay with continuous looping
+  // Continuous Autoplay with smooth looping (does not stop on hover)
   useEffect(() => {
-    if (isPaused || isDraggingMouse) return;
+    if (isDraggingMouse) return;
 
     const timer = setInterval(() => {
       if (!scrollContainerRef.current) return;
@@ -111,10 +111,10 @@ export default function ServicesGallery() {
       } else {
         container.scrollBy({ left: step, behavior: "smooth" });
       }
-    }, 4200);
+    }, 4000);
 
     return () => clearInterval(timer);
-  }, [isPaused, isDraggingMouse, getScrollStep, filteredTreatments]);
+  }, [isDraggingMouse, getScrollStep, filteredTreatments]);
 
   // Reset scroll position when category changes
   useEffect(() => {
@@ -200,11 +200,6 @@ export default function ServicesGallery() {
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUpOrLeave}
           onMouseLeave={handleMouseUpOrLeave}
-          onMouseEnter={() => setIsPaused(true)}
-          onTouchStart={() => setIsPaused(true)}
-          onTouchEnd={() => {
-            setTimeout(() => setIsPaused(false), 2000);
-          }}
           className={`w-full flex gap-4 sm:gap-6 px-12 sm:px-20 lg:px-24 overflow-x-auto no-scrollbar pt-2 pb-4 snap-x snap-mandatory ${
             isDraggingMouse ? "cursor-grabbing select-none" : "cursor-grab"
           }`}

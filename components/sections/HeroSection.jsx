@@ -28,7 +28,6 @@ const SLIDE_DURATION = 5500; // 5.5 seconds per banner
 
 export default function HeroSection() {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   const heroRef = useRef(null);
   const formRef = useRef(null);
@@ -45,16 +44,14 @@ export default function HeroSection() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Autoplay Slider (5.5s intervals, pauses when mouse hovers over banner)
+  // Continuous Autoplay Slider (slides continuously without stopping on hover)
   useEffect(() => {
-    if (isPaused) return;
-
     const timer = setInterval(() => {
       setCurrentSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, SLIDE_DURATION);
 
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [currentSlideIndex]);
 
   // Navigate to previous slide
   const handlePrevSlide = () => {
@@ -116,8 +113,6 @@ export default function HeroSection() {
             HERO BANNER CONTAINER (Balanced Proportionate Height & Ken Burns Slider)
             ========================================================================= */}
         <div
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
           className="relative rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden shadow-[0_20px_60px_rgba(43,19,61,0.18)] border border-gray-100 min-h-[520px] sm:min-h-[560px] lg:min-h-[580px] flex items-center bg-[#17101E]"
         >
           {/* =====================================================================
@@ -199,16 +194,41 @@ export default function HeroSection() {
                       {activeSlide.subtitle}
                     </p>
 
-                    {/* Action Button: WhatsApp Consult */}
-                    <div className="pt-1.5">
+                    {/* Services Name as Pointers */}
+                    {activeSlide.services && activeSlide.services.length > 0 && (
+                      <div className="pt-1 sm:pt-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 max-w-xl">
+                          {activeSlide.services.map((serviceName, sIdx) => (
+                            <div
+                              key={sIdx}
+                              className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/35 backdrop-blur-sm border border-white/20 text-white text-xs sm:text-sm font-medium drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] hover:border-white/35 transition-colors"
+                            >
+                              <span className="w-5 h-5 rounded-full bg-[#DE6361] flex items-center justify-center shrink-0 shadow-sm">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                              </span>
+                              <span className="truncate">{serviceName}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Action Buttons: WhatsApp Consult & Explore All Services */}
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
                       <a
                         href={`https://wa.me/${clinicInfo.contact.whatsapp}?text=Hello%20Truly%20Derma%2C%20I%20would%20like%20to%20know%20more%20about%20${encodeURIComponent(activeSlide.title)}.`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-bold text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5 shadow-sm active:scale-95"
+                        className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#DE6361] hover:bg-[#c95250] text-white font-bold text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5 shadow-md active:scale-95"
                       >
-                        <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                        <WhatsAppIcon className="w-4 h-4 text-white" />
                         <span>WhatsApp Consult</span>
+                      </a>
+                      <a
+                        href="/treatments"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-bold text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5 shadow-sm active:scale-95"
+                      >
+                        <span>Explore All Services</span>
                       </a>
                     </div>
                   </motion.div>
@@ -408,13 +428,13 @@ export default function HeroSection() {
           </div>
 
           {/* =====================================================================
-              BOTTOM SLIDE ANIMATION LINE (Smoothly slides 0% -> 100% for each banner)
+              BOTTOM SLIDE ANIMATION LINE (Smoothly & continuously slides 0% -> 100%)
               ===================================================================== */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/50 z-30 overflow-hidden">
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/50 z-30 overflow-hidden pointer-events-none">
             <motion.div
               key={`slide-line-${currentSlideIndex}`}
               initial={{ width: "0%" }}
-              animate={{ width: isPaused ? undefined : "100%" }}
+              animate={{ width: "100%" }}
               transition={{ duration: SLIDE_DURATION / 1000, ease: "linear" }}
               className="h-full bg-gradient-to-r from-[#DE6361] via-[#FFA8B8] to-[#DE6361]"
             />

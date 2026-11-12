@@ -64,9 +64,9 @@ export default function BeforeAfterSlider() {
     }
   }, [selectedCategory]);
 
-  // Automatic Slider Interval (Advances every 3.2 seconds)
+  // Automatic Slider Interval (Advances continuously every 3.5 seconds)
   useEffect(() => {
-    if (isPaused || selectedPhoto || filteredCases.length <= 1) return;
+    if (selectedPhoto || filteredCases.length <= 1) return;
 
     const timer = setInterval(() => {
       if (!sliderRef.current) return;
@@ -82,10 +82,10 @@ export default function BeforeAfterSlider() {
       } else {
         sliderRef.current.scrollBy({ left: cardWidth, behavior: "smooth" });
       }
-    }, 3200);
+    }, 3500);
 
     return () => clearInterval(timer);
-  }, [isPaused, selectedPhoto, filteredCases.length]);
+  }, [selectedPhoto, filteredCases.length]);
 
   const scroll = (direction) => {
     if (!sliderRef.current) return;
@@ -209,13 +209,9 @@ export default function BeforeAfterSlider() {
           })}
         </div>
 
-        {/* Patient Images Slider Track (Pauses on hover/touch) */}
+        {/* Patient Images Slider Track (Slides continuously) */}
         <div
           ref={sliderRef}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onTouchStart={() => setIsPaused(true)}
-          onTouchEnd={() => setIsPaused(false)}
           className="flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar pb-4 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0"
         >
           {filteredCases.map((item, idx) => (

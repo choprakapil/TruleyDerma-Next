@@ -117,14 +117,14 @@ export default function TestimonialsMarquee() {
     }
   };
 
-  // Autoplay functionality with smooth pause on hover
+  // Continuous Autoplay functionality (slides continuously without stopping on hover)
   useEffect(() => {
-    if (isPaused || maxIndex === 0) return;
+    if (maxIndex === 0) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-    }, 5000);
+    }, 4500);
     return () => clearInterval(interval);
-  }, [isPaused, maxIndex]);
+  }, [maxIndex, currentIndex]);
 
   const googleReviewLink =
     clinicContact?.branches?.[0]?.mapLink ||
@@ -284,8 +284,6 @@ export default function TestimonialsMarquee() {
             =================================================================== */}
         <div
           className="relative overflow-hidden pt-1 pb-2 select-none"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
