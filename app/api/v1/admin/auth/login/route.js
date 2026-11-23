@@ -2,9 +2,32 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { loginSchema } from "@/lib/validations";
 import { verifyPassword, createSession } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export async function POST(request) {
   try {
+    // 1. IP extraction & Login Rate Limiting (5 attempts / 60 seconds)
+    const forwarded = request.headers.get("x-forwarded-for");
+    const ipAddress =
+      request.headers.get("x-real-ip") || (forwarded ? forwarded.split(",")[0].trim() : "127.0.0.1");
+
+    const rateCheck = checkRateLimit(`login_${ipAddress}`, 5, 60000);
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "RATE_LIMIT_EXCEEDED",
+            message: "Too many failed login attempts. Please wait 60 seconds before trying again.",
+          },
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rateCheck.retryAfter) },
+        }
+      );
+    }
+
     const body = await request.json();
 
     const validationResult = loginSchema.safeParse(body);
@@ -49,6 +72,7 @@ export async function POST(request) {
           entityType: "AdminUser",
           entityId: user.id,
           details: { email: user.email },
+          ipAddress,
         },
       }).catch(() => {});
 
@@ -74,6 +98,7 @@ export async function POST(request) {
         action: "SUCCESSFUL_LOGIN",
         entityType: "AdminUser",
         entityId: user.id,
+        ipAddress,
       },
     }).catch(() => {});
 

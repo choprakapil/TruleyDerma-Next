@@ -2,22 +2,46 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { contactEnquirySubmissionSchema } from "@/lib/validations";
 import { generateReferenceCode } from "@/lib/referenceCode";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export async function POST(request) {
   try {
+    // 1. Rate Limiting Check
+    const forwarded = request.headers.get("x-forwarded-for");
+    const ipAddress =
+      request.headers.get("x-real-ip") || (forwarded ? forwarded.split(",")[0].trim() : "127.0.0.1");
+
+    const rateCheck = checkRateLimit(`contact_${ipAddress}`, 10, 60000);
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "RATE_LIMIT_EXCEEDED",
+            message: "Too many inquiries submitted from this network. Please wait a moment before trying again.",
+          },
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rateCheck.retryAfter) },
+        }
+      );
+    }
+
     const body = await request.json();
 
-    // 1. Zod Validation
+    // 2. Zod Validation
     const validationResult = contactEnquirySubmissionSchema.safeParse(body);
     if (!validationResult.success) {
+      const issues = validationResult.error?.issues || validationResult.error?.errors || [];
       return NextResponse.json(
         {
           success: false,
           error: {
             code: "VALIDATION_FAILED",
             message: "The submitted contact inquiry payload is invalid.",
-            details: validationResult.error.errors.map((e) => ({
-              field: e.path.join("."),
+            details: issues.map((e) => ({
+              field: Array.isArray(e.path) ? e.path.join(".") : String(e.path),
               message: e.message,
             })),
           },
@@ -28,7 +52,7 @@ export async function POST(request) {
 
     const data = validationResult.data;
 
-    // 2. Honeypot check
+    // 3. Honeypot check
     if (data.honeypot && data.honeypot.length > 0) {
       return NextResponse.json(
         {
@@ -43,17 +67,13 @@ export async function POST(request) {
       );
     }
 
-    // 3. Generate unique reference code
+    // 4. Generate unique reference code
     let referenceCode = generateReferenceCode("TC");
     let exists = await prisma.contactEnquiry.findUnique({ where: { referenceCode } });
     while (exists) {
       referenceCode = generateReferenceCode("TC");
       exists = await prisma.contactEnquiry.findUnique({ where: { referenceCode } });
     }
-
-    // 4. Client IP
-    const forwarded = request.headers.get("x-forwarded-for");
-    const ipAddress = forwarded ? forwarded.split(",")[0].trim() : "127.0.0.1";
 
     // 5. Store in database
     const enquiry = await prisma.contactEnquiry.create({
