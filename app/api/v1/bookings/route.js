@@ -2,15 +2,16 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { bookingSubmissionSchema } from "@/lib/validations";
 import { generateReferenceCode } from "@/lib/referenceCode";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(request) {
   try {
-    // 1. Client IP & Rate Limiting (max 10 requests / 60 seconds)
-    const forwarded = request.headers.get("x-forwarded-for");
-    const ipAddress =
-      request.headers.get("x-real-ip") || (forwarded ? forwarded.split(",")[0].trim() : "127.0.0.1");
+    // 1. Client IP & Trusted Proxy Extraction
+    const ipAddress = getClientIp(request);
 
+    // Rate Limiting (max 10 requests / 60 seconds per IP)
     const rateCheck = checkRateLimit(`booking_${ipAddress}`, 10, 60000);
     if (!rateCheck.allowed) {
       return NextResponse.json(
@@ -30,7 +31,7 @@ export async function POST(request) {
 
     const body = await request.json();
 
-    // 2. Zod Validation
+    // 2. Server-Side Zod Validation
     const validationResult = bookingSubmissionSchema.safeParse(body);
     if (!validationResult.success) {
       const issues = validationResult.error?.issues || validationResult.error?.errors || [];
@@ -52,9 +53,9 @@ export async function POST(request) {
 
     const data = validationResult.data;
 
-    // 3. Honeypot Anti-Spam Check
-    if (data.honeypot && data.honeypot.length > 0) {
-      // Silently accept without saving to thwart bot scraping
+    // 3. Honeypot Anti-Spam Check (Tarpit / Shadow Drop)
+    // If bot filled the hidden honeypot input, simulate success without writing to database
+    if (data.honeypot && data.honeypot.trim().length > 0) {
       return NextResponse.json(
         {
           success: true,
@@ -68,7 +69,49 @@ export async function POST(request) {
       );
     }
 
-    // 4. Generate unique reference code
+    // 4. Duplicate Submission Guard (Deduplicate submissions within 10s window)
+    const recentDuplicate = await prisma.booking.findFirst({
+      where: {
+        phone: data.phone,
+        treatmentName: data.treatmentName,
+        createdAt: { gte: new Date(Date.now() - 10000) },
+      },
+    });
+
+    // 5. Format WhatsApp message text
+    const clinicWhatsAppNumber = "919999086100";
+    const waText = (refCode) =>
+      `*Consultation Request — Truly Derma Clinic*\n\n` +
+      `🔖 *Ref ID:* ${refCode}\n` +
+      `👤 *Patient:* ${data.patientName}\n` +
+      `📞 *Phone:* ${data.phone}\n` +
+      `🏥 *Clinic Location:* ${data.branchName}\n` +
+      `✨ *Treatment:* ${data.treatmentName}\n` +
+      `📅 *Preferred Date:* ${data.preferredDate || "Earliest Available"}\n` +
+      `⏰ *Time Slot:* ${data.timeSlot || "Not specified"}\n` +
+      (data.concerns ? `📝 *Notes:* ${data.concerns}\n\n` : `\n`) +
+      `_Saved & verified via Truly Derma Online Portal_`;
+
+    if (recentDuplicate) {
+      return NextResponse.json(
+        {
+          success: true,
+          data: {
+            id: recentDuplicate.id,
+            referenceCode: recentDuplicate.referenceCode,
+            patientName: recentDuplicate.patientName,
+            status: recentDuplicate.status,
+            isDuplicate: true,
+            whatsAppContinuationUrl: `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(
+              waText(recentDuplicate.referenceCode)
+            )}`,
+          },
+        },
+        { status: 200 }
+      );
+    }
+
+    // 6. Generate unique reference code
     let referenceCode = generateReferenceCode("TD");
     let exists = await prisma.booking.findUnique({ where: { referenceCode } });
     while (exists) {
@@ -76,7 +119,7 @@ export async function POST(request) {
       exists = await prisma.booking.findUnique({ where: { referenceCode } });
     }
 
-    // 5. Store in database
+    // 7. Store in database
     const booking = await prisma.booking.create({
       data: {
         referenceCode,
@@ -94,34 +137,16 @@ export async function POST(request) {
       },
     });
 
-    // 6. Log audit entry
+    // 8. Log audit entry (sanitized metadata only)
     await prisma.auditLog.create({
       data: {
         action: "PUBLIC_BOOKING_CREATED",
         entityType: "Booking",
         entityId: booking.id,
-        details: { referenceCode, phone: data.phone, branch: data.branchName },
+        details: { referenceCode, branch: data.branchName },
         ipAddress,
       },
     }).catch(() => {});
-
-    // 7. Format WhatsApp message text
-    const clinicWhatsAppNumber = "919999086100";
-    const waText =
-      `*Consultation Request — Truly Derma Clinic*\n\n` +
-      `🔖 *Ref ID:* ${referenceCode}\n` +
-      `👤 *Patient:* ${data.patientName}\n` +
-      `📞 *Phone:* ${data.phone}\n` +
-      `🏥 *Clinic Location:* ${data.branchName}\n` +
-      `✨ *Treatment:* ${data.treatmentName}\n` +
-      `📅 *Preferred Date:* ${data.preferredDate || "Earliest Available"}\n` +
-      `⏰ *Time Slot:* ${data.timeSlot || "Not specified"}\n` +
-      (data.concerns ? `📝 *Notes:* ${data.concerns}\n\n` : `\n`) +
-      `_Saved & verified via Truly Derma Online Portal_`;
-
-    const whatsAppContinuationUrl = `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(
-      waText
-    )}`;
 
     return NextResponse.json(
       {
@@ -131,13 +156,16 @@ export async function POST(request) {
           referenceCode: booking.referenceCode,
           patientName: booking.patientName,
           status: booking.status,
-          whatsAppContinuationUrl,
+          whatsAppContinuationUrl: `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(
+            waText(referenceCode)
+          )}`,
         },
       },
       { status: 201 }
     );
   } catch (error) {
-    console.error("Booking API error:", error);
+    // Sanitize log output to prevent logging PII or internal stack
+    console.error("Booking API error:", error?.message || "Internal error");
     return NextResponse.json(
       {
         success: false,

@@ -51,11 +51,12 @@ async function runTestSuite() {
     await prisma.contactEnquiry.deleteMany({});
     await prisma.adminUser.deleteMany({});
 
-    // 1.1 Create Admin User
-    const passwordHash = await bcrypt.hash("TestAdmin@2026", 12);
+    // 1.1 Create Admin User with dynamic disposable credentials (no hardcoded passwords)
+    const disposablePassword = process.env.TEST_ADMIN_PASSWORD || `Disposable_${crypto.randomBytes(8).toString("hex")}!`;
+    const passwordHash = await bcrypt.hash(disposablePassword, 12);
     const adminUser = await prisma.adminUser.create({
       data: {
-        email: "superadmin@trulyderma.test",
+        email: `superadmin_${crypto.randomBytes(4).toString("hex")}@trulyderma.test`,
         passwordHash,
         name: "Test Super Admin",
         role: "SUPER_ADMIN",
@@ -65,10 +66,10 @@ async function runTestSuite() {
     assert(adminUser && adminUser.id, "AdminUser created in database with UUID");
 
     // 1.2 Verify bcrypt password match
-    const passwordValid = await bcrypt.compare("TestAdmin@2026", adminUser.passwordHash);
+    const passwordValid = await bcrypt.compare(disposablePassword, adminUser.passwordHash);
     assert(passwordValid === true, "Password verified via bcrypt 12-round hash");
 
-    const passwordInvalid = await bcrypt.compare("WrongPassword", adminUser.passwordHash);
+    const passwordInvalid = await bcrypt.compare("Wrong_" + crypto.randomBytes(6).toString("hex"), adminUser.passwordHash);
     assert(passwordInvalid === false, "Incorrect password strictly rejected");
 
     // 1.3 Create Booking with Unique Reference Code
@@ -168,15 +169,15 @@ async function runTestSuite() {
     const bResult = bookingSubmissionSchema.safeParse(validBookingPayload);
     assert(bResult.success === true, "Valid booking payload passes Zod validation");
 
-    // 2.2 Bot honeypot detection
+    // 2.2 Bot honeypot acceptance for route handler shadow tarpit
     const botPayload = {
       ...validBookingPayload,
       honeypot: "Spam Seo Services LLC", // Bot filled honeypot!
     };
     const botResult = bookingSubmissionSchema.safeParse(botPayload);
     assert(
-      !botResult.success && (botResult.error?.issues?.[0]?.message?.includes("Bot") || botResult.error?.issues?.[0]?.message?.includes("String")),
-      "Honeypot filled by bot is caught and rejected"
+      botResult.success === true && botResult.data.honeypot === "Spam Seo Services LLC",
+      "Honeypot field parsed successfully for route handler shadow tarpit"
     );
 
     // 2.3 Invalid Indian phone number validation
@@ -223,7 +224,10 @@ async function runTestSuite() {
       honeypot: "http://spam-link.com", // Bot filled honeypot!
     };
     const botEnquiryResult = contactEnquirySubmissionSchema.safeParse(botEnquiryPayload);
-    assert(!botEnquiryResult.success, "Contact enquiry bot honeypot rejected");
+    assert(
+      botEnquiryResult.success === true && botEnquiryResult.data.honeypot === "http://spam-link.com",
+      "Contact enquiry honeypot field parsed successfully for shadow tarpit"
+    );
 
     // 2.6 Missing required fields
     const missingNamePayload = { ...validEnquiryPayload, name: "" };
@@ -277,7 +281,7 @@ async function runTestSuite() {
       include: { user: true },
     });
     assert(
-      foundSession && foundSession.user.email === "superadmin@trulyderma.test",
+      foundSession && foundSession.user.id === adminUser.id,
       "Active session resolved to authentic user profile"
     );
 
@@ -351,7 +355,69 @@ async function runTestSuite() {
     );
 
     // ---------------------------------------------------------
-    // 5. SUMMARY
+    // 5. DATABASE FAILURE & CONSTRAINT SAFETY TESTS
+    // ---------------------------------------------------------
+    console.log("\n▶ SUITE 5: Database Error Handling & Constraint Safety");
+
+    // 5.1 Unique constraint violation handling (duplicate referenceCode)
+    let caughtUniqueError = false;
+    try {
+      await prisma.booking.create({
+        data: {
+          referenceCode: ref1, // Duplicate of booking created in 1.3
+          patientName: "Duplicate Test",
+          phone: "+919999900000",
+          branchName: "Pitampura",
+          treatmentName: "Facial",
+        },
+      });
+    } catch (e) {
+      caughtUniqueError = e.code === "P2002";
+    }
+    assert(caughtUniqueError, "Database enforces unique constraint (P2002) cleanly on duplicate referenceCode");
+
+    // 5.2 Foreign key constraint violation handling
+    let caughtFkError = false;
+    try {
+      await prisma.enquiryNote.create({
+        data: {
+          bookingId: "00000000-0000-0000-0000-000000000000", // Non-existent booking UUID
+          note: "Orphan note test",
+        },
+      });
+    } catch (e) {
+      caughtFkError = e.code === "P2003";
+    }
+    assert(caughtFkError, "Database enforces foreign key constraint (P2003) on non-existent booking ID");
+
+    // ---------------------------------------------------------
+    // 6. RATE LIMITING ENGINE UNIT TESTS
+    // ---------------------------------------------------------
+    console.log("\n▶ SUITE 6: Rate Limiting Unit Tests");
+    const { checkRateLimit, resetRateLimitStore } = await import("../lib/rateLimit.js");
+    resetRateLimitStore();
+
+    const testKey = "test_ip_192_168_1_50";
+    let reachedLimit = false;
+    let computedRetryAfter = 0;
+
+    for (let i = 0; i < 15; i++) {
+      const res = checkRateLimit(testKey, 10, 60000);
+      if (!res.allowed) {
+        reachedLimit = true;
+        computedRetryAfter = res.retryAfter;
+        break;
+      }
+    }
+    assert(reachedLimit, "Rate limiter blocks requests exceeding configured limit (10 req/min)");
+    assert(computedRetryAfter > 0 && computedRetryAfter <= 60, "Rate limiter computes accurate retryAfter window");
+
+    resetRateLimitStore();
+    const afterReset = checkRateLimit(testKey, 10, 60000);
+    assert(afterReset.allowed === true, "Rate limit store reset successfully clears throttling");
+
+    // ---------------------------------------------------------
+    // 7. SUMMARY
     // ---------------------------------------------------------
     console.log("\n=======================================================");
     console.log(`TEST RUN COMPLETE: ${passedTests}/${totalTests} PASSED, ${failedTests} FAILED`);

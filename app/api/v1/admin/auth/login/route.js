@@ -2,14 +2,14 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { loginSchema } from "@/lib/validations";
 import { verifyPassword, createSession } from "@/lib/auth";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(request) {
   try {
-    // 1. IP extraction & Login Rate Limiting (5 attempts / 60 seconds)
-    const forwarded = request.headers.get("x-forwarded-for");
-    const ipAddress =
-      request.headers.get("x-real-ip") || (forwarded ? forwarded.split(",")[0].trim() : "127.0.0.1");
+    // 1. IP extraction via trusted proxy & Login Rate Limiting (5 attempts / 60 seconds)
+    const ipAddress = getClientIp(request);
 
     const rateCheck = checkRateLimit(`login_${ipAddress}`, 5, 60000);
     if (!rateCheck.allowed) {
@@ -65,7 +65,7 @@ export async function POST(request) {
 
     const isMatch = await verifyPassword(password, user.passwordHash);
     if (!isMatch) {
-      // Log failed attempt
+      // Log failed attempt without logging password or tokens
       await prisma.auditLog.create({
         data: {
           action: "FAILED_LOGIN_ATTEMPT",
@@ -114,7 +114,7 @@ export async function POST(request) {
       },
     });
   } catch (error) {
-    console.error("Login API error:", error);
+    console.error("Login API error:", error?.message || "Internal error");
     return NextResponse.json(
       {
         success: false,

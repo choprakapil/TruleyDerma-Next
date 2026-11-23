@@ -1,7 +1,13 @@
 // Live HTTP Integration Test Suite for TrulyDerma Next.js Production Server
 // Executes real HTTP requests against http://localhost:3005
+// Uses 100% dynamic, disposable test credentials (NO hardcoded passwords)
+
+import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
+import crypto from "crypto";
 
 const BASE_URL = "http://localhost:3005";
+const prisma = new PrismaClient();
 
 let totalTests = 0;
 let passedTests = 0;
@@ -23,11 +29,49 @@ async function runLiveHttpTests() {
   console.log("   TRULYDERMA LIVE HTTP API INTEGRATION TEST SUITE");
   console.log("=======================================================\n");
 
+  // Dynamic disposable credentials generated per test run
+  const dynamicSuperAdminEmail = `test_admin_${crypto.randomBytes(4).toString("hex")}@trulyderma.test`;
+  const dynamicSuperAdminPassword = `AuthSuper_${crypto.randomBytes(10).toString("hex")}!`;
+
+  const dynamicViewerEmail = `test_viewer_${crypto.randomBytes(4).toString("hex")}@trulyderma.test`;
+  const dynamicViewerPassword = `AuthViewer_${crypto.randomBytes(10).toString("hex")}!`;
+
+  let createdSuperAdmin = null;
+  let createdViewer = null;
+
   try {
+    // ---------------------------------------------------------
+    // 0. SEED DISPOSABLE TEST USERS (NO HARDCODED CREDENTIALS)
+    // ---------------------------------------------------------
+    console.log("▶ PRE-FLIGHT: Provisioning Dynamic Disposable Test Accounts");
+    const superAdminHash = await bcrypt.hash(dynamicSuperAdminPassword, 12);
+    createdSuperAdmin = await prisma.adminUser.create({
+      data: {
+        email: dynamicSuperAdminEmail,
+        passwordHash: superAdminHash,
+        name: "Automated Disposable SuperAdmin",
+        role: "SUPER_ADMIN",
+        isActive: true,
+      },
+    });
+
+    const viewerHash = await bcrypt.hash(dynamicViewerPassword, 12);
+    createdViewer = await prisma.adminUser.create({
+      data: {
+        email: dynamicViewerEmail,
+        passwordHash: viewerHash,
+        name: "Automated Disposable Viewer",
+        role: "VIEWER",
+        isActive: true,
+      },
+    });
+
+    assert(createdSuperAdmin && createdViewer, "Dynamic disposable test accounts provisioned in database");
+
     // ---------------------------------------------------------
     // 1. PUBLIC PAGES & MIDDLEWARE EDGE PROTECTION
     // ---------------------------------------------------------
-    console.log("▶ SUITE 1: Public Pages & Edge Middleware Guards");
+    console.log("\n▶ SUITE 1: Public Pages & Edge Middleware Guards");
 
     // 1.1 Homepage
     const homeRes = await fetch(`${BASE_URL}/`);
@@ -65,7 +109,7 @@ async function runLiveHttpTests() {
     // ---------------------------------------------------------
     // 2. PUBLIC BOOKINGS API (POST /api/v1/bookings)
     // ---------------------------------------------------------
-    console.log("\n▶ SUITE 2: Public Booking API Endpoint");
+    console.log("\n▶ SUITE 2: Public Booking API Endpoint & Anti-Spam");
 
     const validBookingPayload = {
       patientName: "Ananya Iyer",
@@ -80,6 +124,7 @@ async function runLiveHttpTests() {
       honeypot: "",
     };
 
+    // 2.1 Valid submission
     const bookingRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -101,21 +146,56 @@ async function runLiveHttpTests() {
 
     const createdBookingId = bookingData.data?.id;
 
-    // 2.2 Invalid phone rejection
+    // 2.2 Duplicate submission within window (Deduplication safeguard)
+    const duplicateBookingRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(validBookingPayload),
+    });
+    assert(
+      duplicateBookingRes.status === 200,
+      "POST /api/v1/bookings handles rapid duplicate submission with HTTP 200"
+    );
+    const duplicateData = await duplicateBookingRes.json();
+    assert(
+      duplicateData.data?.isDuplicate === true && duplicateData.data.referenceCode === bookingData.data.referenceCode,
+      "Duplicate submission returns identical reference code without creating duplicate DB row"
+    );
+
+    // 2.3 Invalid phone rejection
     const invalidPhoneRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...validBookingPayload, phone: "12345" }),
     });
     assert(invalidPhoneRes.status === 400, "POST /api/v1/bookings rejects invalid short phone with HTTP 400");
+    const invalidPhoneData = await invalidPhoneRes.json();
+    assert(
+      invalidPhoneData.error?.code === "VALIDATION_FAILED",
+      "Invalid phone returns clean VALIDATION_FAILED code"
+    );
 
-    // 2.3 Bot honeypot rejection
+    // 2.4 Honeypot bot trap (Tarpit: simulates 201 without writing to DB)
+    const initialBookingCount = await prisma.booking.count();
+    const botBookingPayload = {
+      ...validBookingPayload,
+      phone: "+91 99999 88888",
+      honeypot: "Automated Spambot Fill Input",
+    };
     const botBookingRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...validBookingPayload, honeypot: "Automated Spambot 3000" }),
+      body: JSON.stringify(botBookingPayload),
     });
-    assert(botBookingRes.status === 400, "POST /api/v1/bookings catches and rejects filled honeypot with HTTP 400");
+    assert(
+      botBookingRes.status === 201,
+      "POST /api/v1/bookings returns HTTP 201 to honeypot bot (Tarpit / Shadow Drop)"
+    );
+    const finalBookingCount = await prisma.booking.count();
+    assert(
+      finalBookingCount === initialBookingCount,
+      "Honeypot submission verified: zero records inserted into database"
+    );
 
     // ---------------------------------------------------------
     // 3. PUBLIC CONTACT ENQUIRIES API (POST /api/v1/contact-enquiries)
@@ -156,26 +236,74 @@ async function runLiveHttpTests() {
     });
     assert(missingMessageRes.status === 400, "POST /api/v1/contact-enquiries rejects missing message with HTTP 400");
 
-    // ---------------------------------------------------------
-    // 4. AUTHENTICATION & SESSION COOKIE ISSUANCE
-    // ---------------------------------------------------------
-    console.log("\n▶ SUITE 4: Staff Authentication & Session Issuance");
+    // 3.3 Contact enquiry duplicate handling
+    const duplicateContactRes = await fetch(`${BASE_URL}/api/v1/contact-enquiries`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(validContactPayload),
+    });
+    assert(duplicateContactRes.status === 200, "Contact enquiry rapid duplicate returns HTTP 200");
 
-    // 4.1 Invalid credentials
+    // ---------------------------------------------------------
+    // 4. RATE LIMITING THROTTLING TEST
+    // ---------------------------------------------------------
+    console.log("\n▶ SUITE 4: IP Rate Limiting Throttling");
+
+    let throttled = false;
+    let retryAfterHeader = null;
+    const testRateIp = "192.168.100.99";
+
+    for (let i = 0; i < 15; i++) {
+      const res = await fetch(`${BASE_URL}/api/v1/bookings`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Real-IP": testRateIp,
+        },
+        body: JSON.stringify({
+          patientName: `Rate Test ${i}`,
+          phone: "9876543210",
+          branchName: "Pitampura",
+          treatmentName: "Facial",
+        }),
+      });
+
+      if (res.status === 429) {
+        throttled = true;
+        retryAfterHeader = res.headers.get("Retry-After");
+        break;
+      }
+    }
+
+    assert(throttled, "Burst requests from simulated IP trigger HTTP 429 Too Many Requests");
+    assert(retryAfterHeader !== null, "HTTP 429 response provides Retry-After header", retryAfterHeader);
+
+    // ---------------------------------------------------------
+    // 5. STAFF AUTHENTICATION & SESSION LIFECYCLE
+    // ---------------------------------------------------------
+    console.log("\n▶ SUITE 5: Staff Authentication & Dynamic Session Issuance");
+
+    // 5.1 Invalid credentials
     const badLoginRes = await fetch(`${BASE_URL}/api/v1/admin/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "admin@trulyderma.com", password: "IncorrectPassword123!" }),
+      body: JSON.stringify({
+        email: dynamicSuperAdminEmail,
+        password: "WrongPassword_" + crypto.randomBytes(6).toString("hex"),
+      }),
     });
     assert(badLoginRes.status === 401, "POST /api/v1/admin/auth/login rejects wrong password with HTTP 401");
 
-    // 4.2 Valid Super Admin Login
+    // 5.2 Valid Super Admin Login
     const loginRes = await fetch(`${BASE_URL}/api/v1/admin/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "admin@trulyderma.com", password: "TrulyDerma@2026Admin!" }),
+      body: JSON.stringify({
+        email: dynamicSuperAdminEmail,
+        password: dynamicSuperAdminPassword,
+      }),
     });
-    assert(loginRes.status === 200, "POST /api/v1/admin/auth/login returns HTTP 200 for valid credentials");
+    assert(loginRes.status === 200, "POST /api/v1/admin/auth/login returns HTTP 200 for dynamic credentials");
 
     // Extract session cookie from Set-Cookie header
     const rawSetCookie = loginRes.headers.get("set-cookie") || "";
@@ -192,26 +320,26 @@ async function runLiveHttpTests() {
       "Session cookie contains 'SameSite' flag"
     );
 
-    const authHeaders = {
+    const superAdminAuthHeaders = {
       Cookie: `trulyderma_admin_session=${sessionToken}`,
     };
 
-    // 4.3 Verify authenticated profile (/api/v1/admin/auth/me)
-    const meRes = await fetch(`${BASE_URL}/api/v1/admin/auth/me`, { headers: authHeaders });
+    // 5.3 Verify authenticated profile (/api/v1/admin/auth/me)
+    const meRes = await fetch(`${BASE_URL}/api/v1/admin/auth/me`, { headers: superAdminAuthHeaders });
     assert(meRes.status === 200, "GET /api/v1/admin/auth/me returns HTTP 200 with valid session");
     const meData = await meRes.json();
     assert(
-      meData.data?.user?.email === "admin@trulyderma.com" && meData.data?.user?.role === "SUPER_ADMIN",
-      "Authenticated user resolved as SUPER_ADMIN (admin@trulyderma.com)"
+      meData.data?.user?.email === dynamicSuperAdminEmail && meData.data?.user?.role === "SUPER_ADMIN",
+      "Authenticated user resolved dynamically as SUPER_ADMIN"
     );
 
     // ---------------------------------------------------------
-    // 5. PROTECTED ADMIN OPERATIONS & ENDPOINTS
+    // 6. PROTECTED ADMIN OPERATIONS & ENDPOINTS
     // ---------------------------------------------------------
-    console.log("\n▶ SUITE 5: Protected Admin Endpoints & Operations");
+    console.log("\n▶ SUITE 6: Protected Admin Endpoints & Operations");
 
-    // 5.1 Dashboard KPIs
-    const dashRes = await fetch(`${BASE_URL}/api/v1/admin/dashboard`, { headers: authHeaders });
+    // 6.1 Dashboard KPIs
+    const dashRes = await fetch(`${BASE_URL}/api/v1/admin/dashboard`, { headers: superAdminAuthHeaders });
     assert(dashRes.status === 200, "GET /api/v1/admin/dashboard returns HTTP 200");
     const dashData = await dashRes.json();
     assert(
@@ -219,9 +347,9 @@ async function runLiveHttpTests() {
       "Dashboard returns aggregate statistics structure (totalBookings, pendingFollowUps)"
     );
 
-    // 5.2 Bookings list & search
+    // 6.2 Bookings list & search
     const bookingsListRes = await fetch(`${BASE_URL}/api/v1/admin/bookings?search=Ananya`, {
-      headers: authHeaders,
+      headers: superAdminAuthHeaders,
     });
     assert(bookingsListRes.status === 200, "GET /api/v1/admin/bookings?search=Ananya returns HTTP 200");
     const bookingsListData = await bookingsListRes.json();
@@ -230,11 +358,11 @@ async function runLiveHttpTests() {
       "Search filter successfully found newly created booking for 'Ananya'"
     );
 
-    // 5.3 Status update on booking (PATCH /api/v1/admin/bookings/:id)
+    // 6.3 Status update on booking (PATCH /api/v1/admin/bookings/:id)
     if (createdBookingId) {
       const updateRes = await fetch(`${BASE_URL}/api/v1/admin/bookings/${createdBookingId}`, {
         method: "PATCH",
-        headers: { ...authHeaders, "Content-Type": "application/json" },
+        headers: { ...superAdminAuthHeaders, "Content-Type": "application/json" },
         body: JSON.stringify({ status: "CONFIRMED", assignedTo: "Dr. TrulyDerma Team" }),
       });
       assert(updateRes.status === 200, "PATCH /api/v1/admin/bookings/:id updates status to CONFIRMED");
@@ -245,11 +373,11 @@ async function runLiveHttpTests() {
       );
     }
 
-    // 5.4 Record internal clinical note (POST /api/v1/admin/enquiry-notes)
+    // 6.4 Record internal clinical note (POST /api/v1/admin/enquiry-notes)
     if (createdBookingId) {
       const noteRes = await fetch(`${BASE_URL}/api/v1/admin/enquiry-notes`, {
         method: "POST",
-        headers: { ...authHeaders, "Content-Type": "application/json" },
+        headers: { ...superAdminAuthHeaders, "Content-Type": "application/json" },
         body: JSON.stringify({
           bookingId: createdBookingId,
           note: "Patient consultation confirmed for 10:30 AM via live HTTP test.",
@@ -263,9 +391,9 @@ async function runLiveHttpTests() {
       );
     }
 
-    // 5.5 Export Bookings CSV
+    // 6.5 Export Bookings CSV & Formula Injection Immunity
     const exportBookingsRes = await fetch(`${BASE_URL}/api/v1/admin/export/bookings`, {
-      headers: authHeaders,
+      headers: superAdminAuthHeaders,
     });
     assert(exportBookingsRes.status === 200, "GET /api/v1/admin/export/bookings returns HTTP 200");
     const csvContent = await exportBookingsRes.text();
@@ -274,9 +402,9 @@ async function runLiveHttpTests() {
       "Exported Bookings CSV contains standard header columns"
     );
 
-    // 5.6 Export Contact Enquiries CSV
+    // 6.6 Export Contact Enquiries CSV
     const exportContactRes = await fetch(`${BASE_URL}/api/v1/admin/export/contact-enquiries`, {
-      headers: authHeaders,
+      headers: superAdminAuthHeaders,
     });
     assert(exportContactRes.status === 200, "GET /api/v1/admin/export/contact-enquiries returns HTTP 200");
     const contactCsvContent = await exportContactRes.text();
@@ -286,23 +414,73 @@ async function runLiveHttpTests() {
     );
 
     // ---------------------------------------------------------
-    // 6. LOGOUT & SESSION REVOCATION
+    // 7. ROLE RESTRICTION ENFORCEMENT (VIEWER VS ADMIN)
     // ---------------------------------------------------------
-    console.log("\n▶ SUITE 6: Session Revocation & Logout");
+    console.log("\n▶ SUITE 7: Server-Side Role-Based Authorization Guards");
+
+    // Login as VIEWER
+    const viewerLoginRes = await fetch(`${BASE_URL}/api/v1/admin/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: dynamicViewerEmail,
+        password: dynamicViewerPassword,
+      }),
+    });
+    const viewerSetCookie = viewerLoginRes.headers.get("set-cookie") || "";
+    const viewerTokenMatch = viewerSetCookie.match(/trulyderma_admin_session=([^;]+)/);
+    const viewerToken = viewerTokenMatch ? viewerTokenMatch[1] : null;
+
+    const viewerAuthHeaders = {
+      Cookie: `trulyderma_admin_session=${viewerToken}`,
+    };
+
+    // VIEWER attempting status update mutation (should be blocked with HTTP 403)
+    if (createdBookingId) {
+      const viewerUpdateRes = await fetch(`${BASE_URL}/api/v1/admin/bookings/${createdBookingId}`, {
+        method: "PATCH",
+        headers: { ...viewerAuthHeaders, "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "CANCELLED" }),
+      });
+      assert(
+        viewerUpdateRes.status === 403,
+        "PATCH /api/v1/admin/bookings/:id rejects VIEWER role mutation with HTTP 403 Forbidden"
+      );
+    }
+
+    // ---------------------------------------------------------
+    // 8. SESSION REVOCATION & LOGOUT
+    // ---------------------------------------------------------
+    console.log("\n▶ SUITE 8: Session Revocation & Logout");
 
     const logoutRes = await fetch(`${BASE_URL}/api/v1/admin/auth/logout`, {
       method: "POST",
-      headers: authHeaders,
+      headers: superAdminAuthHeaders,
     });
     assert(logoutRes.status === 200, "POST /api/v1/admin/auth/logout returns HTTP 200");
 
     // Verify session is revoked in database by trying /me again with old cookie
     const revokedCheckRes = await fetch(`${BASE_URL}/api/v1/admin/auth/me`, {
-      headers: authHeaders,
+      headers: superAdminAuthHeaders,
     });
     assert(
       revokedCheckRes.status === 401,
       "Subsequent request with revoked session cookie rejected with HTTP 401"
+    );
+
+    // ---------------------------------------------------------
+    // 9. REFERENCE CODE UNIQUENESS COLLISION TEST
+    // ---------------------------------------------------------
+    console.log("\n▶ SUITE 9: Reference Code Collision Resistance");
+    const { generateReferenceCode } = await import("../lib/referenceCode.js");
+    const generatedCodes = new Set();
+    const ITERATIONS = 100;
+    for (let i = 0; i < ITERATIONS; i++) {
+      generatedCodes.add(generateReferenceCode("TD"));
+    }
+    assert(
+      generatedCodes.size === ITERATIONS,
+      `Generated ${ITERATIONS} reference codes with 0 collisions (100% unique)`
     );
 
     // ---------------------------------------------------------
@@ -318,6 +496,15 @@ async function runLiveHttpTests() {
   } catch (err) {
     console.error("Live HTTP test runner fatal error:", err);
     process.exit(1);
+  } finally {
+    // Clean up disposable test accounts from database
+    if (createdSuperAdmin?.id) {
+      await prisma.adminUser.delete({ where: { id: createdSuperAdmin.id } }).catch(() => {});
+    }
+    if (createdViewer?.id) {
+      await prisma.adminUser.delete({ where: { id: createdViewer.id } }).catch(() => {});
+    }
+    await prisma.$disconnect();
   }
 }
 

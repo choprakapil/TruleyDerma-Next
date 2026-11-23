@@ -1,7 +1,7 @@
 # TrulyDerma Phase 1: Production Deployment Runbook
 
 > [!IMPORTANT]
-> **SAFETY DIRECTIVE:** This runbook documents the exact, verified deployment procedure for Release 1 (`v1.0.0-enquiries`). In compliance with production safety rules, **all production commands in this document are currently marked [NOT EXECUTED]**. Execution will only occur after explicit user authorization.
+> **SAFETY DIRECTIVE:** This runbook documents the exact, verified deployment procedure for Release 1 (`v1.0.0-enquiries`). In compliance with production safety rules, **all production commands in this document are currently marked [NOT EXECUTED - PENDING USER APPROVAL]**. Execution will only occur after explicit user authorization.
 
 ---
 
@@ -22,12 +22,14 @@
 - **Process Manager:** PM2 (global, with `pm2-logrotate` active)
 - **Application Port Binding:** `127.0.0.1:3000` (Strictly loopback, never `0.0.0.0`)
 
-### 1.2 User Ownership & Security Context
-- **HestiaCP Web User:** `trulyderma`
+### 1.2 User Ownership & Directory Layout
+- **HestiaCP Web User:** `trulyderma` (non-root)
 - **Application Web Root:** `/home/trulyderma/web/trulyderma.com/`
 - **Existing Static Site:** `/home/trulyderma/web/trulyderma.com/public_html/` (Preserved intact)
-- **Node.js App Directory:** `/home/trulyderma/web/trulyderma.com/nodeapp/` (Isolated deployment target)
-- **PM2 Daemon Context:** Run PM2 under the `trulyderma` system user (or configured via systemd) to avoid root file-ownership permission conflicts and preserve environment security.
+- **Versioned Releases Root:** `/home/trulyderma/web/trulyderma.com/releases/`
+- **Active Release Directory:** `/home/trulyderma/web/trulyderma.com/releases/v1.0.0-enquiries/`
+- **Active Symlink:** `/home/trulyderma/web/trulyderma.com/current -> /home/trulyderma/web/trulyderma.com/releases/v1.0.0-enquiries/`
+- **PM2 Daemon Context:** Run PM2 under the `trulyderma` system user to prevent root file-ownership permission conflicts and preserve environment security.
 
 ---
 
@@ -35,11 +37,13 @@
 
 - [x] **Git Release Branch:** `release/v1-enquiries`
 - [x] **Git Clean Status:** Working tree clean, zero uncommitted changes.
-- [x] **Original Project Safety:** `/Users/apple/Downloads/derma/` preserved read-only at commit `9e9fb6f8411433d83f56b639bfef04c5884517f1`.
-- [x] **Database ORM Suite:** 30/30 unit & database tests passed (`test/run_phase1_tests.mjs`).
-- [x] **Live HTTP Integration Suite:** 36/36 API, middleware, auth & session tests passed (`test/run_http_live_tests.mjs`).
-- [x] **Next.js Production Build:** `npm run build` completed with exit code 0 (34 static pages generated, dynamic API routes compiled).
-- [x] **No Secrets Committed:** `.env` and `.env*.local` strictly ignored via `.gitignore`.
+- [x] **Original Project Safety:** `/Users/apple/Downloads/derma/` preserved read-only at base commit `9e9fb6f8411433d83f56b639bfef04c5884517f1`.
+- [x] **Database ORM & Unit Suite:** 35/35 tests passed (`test/run_phase1_tests.mjs`).
+- [x] **Live HTTP Integration Suite:** 46/46 tests passed on real Next.js production server (`test/run_http_live_tests.mjs`).
+- [x] **Total Automated Tests:** 81/81 passed (100% pass rate, 0 failures).
+- [x] **Prisma Migration Verification:** Migration SQL `prisma/migrations/20261123000000_init_phase1/migration.sql` verified with `prisma migrate deploy` on disposable local database `trulyderma_migration_test`.
+- [x] **Next.js Production Build:** `npm run build` completed with exit code 0 (31 static and SSG pages generated, dynamic API routes compiled).
+- [x] **No Secrets Committed:** `.env` and `.env*.local` strictly ignored via `.gitignore`; test credentials generated dynamically at runtime.
 
 ---
 
@@ -72,11 +76,11 @@ echo "Pre-deployment snapshots secured in $BACKUP_DIR"
 ### Phase 2: Production Database Provisioning in HestiaCP `[NOT EXECUTED]`
 Provision a dedicated, isolated MariaDB database with a dedicated user and restricted localhost permissions:
 ```bash
-# Generate a cryptographically secure 32-character database password
+# Generate a cryptographically secure 24-character database password
 PROD_DB_PASS=$(openssl rand -base64 24 | tr -dc 'a-zA-Z0-9' | head -c 24)
 
 # Create database via HestiaCP CLI for user 'trulyderma'
-# Database name will be: trulyderma_prod (or trulyderma_v1)
+# Database name will be: trulyderma_prod
 # Database user will be: trulyderma_app
 v-add-database trulyderma trulyderma_prod trulyderma_app "$PROD_DB_PASS" mysql localhost
 
@@ -86,7 +90,7 @@ mysql -u trulyderma_app -p"$PROD_DB_PASS" -h localhost -e "USE trulyderma_prod; 
 
 ---
 
-### Phase 3: Push Release Code to GitHub & Clone on VPS `[NOT EXECUTED]`
+### Phase 3: Push Release Code to GitHub & Deploy Release Directory on VPS `[NOT EXECUTED]`
 On local machine:
 ```bash
 cd /Users/apple/Downloads/trulyderma-cms
@@ -95,15 +99,17 @@ git push origin release/v1-enquiries
 
 On production VPS:
 ```bash
-# Create and switch to application directory under user 'trulyderma'
-cd /home/trulyderma/web/trulyderma.com/
+# Create versioned releases structure under user 'trulyderma'
+mkdir -p /home/trulyderma/web/trulyderma.com/releases
+cd /home/trulyderma/web/trulyderma.com/releases
 
-# Clone release branch into dedicated 'nodeapp' directory
-git clone -b release/v1-enquiries https://github.com/choprakapil/TruleyDerma-Next.git nodeapp
-cd nodeapp
+# Clone release branch into dedicated version directory
+RELEASE_DIR="/home/trulyderma/web/trulyderma.com/releases/v1.0.0-enquiries"
+git clone -b release/v1-enquiries https://github.com/choprakapil/TruleyDerma-Next.git "$RELEASE_DIR"
+cd "$RELEASE_DIR"
 
 # Set file ownership to trulyderma user
-chown -R trulyderma:trulyderma /home/trulyderma/web/trulyderma.com/nodeapp
+chown -R trulyderma:trulyderma /home/trulyderma/web/trulyderma.com/releases
 ```
 
 ---
@@ -111,7 +117,7 @@ chown -R trulyderma:trulyderma /home/trulyderma/web/trulyderma.com/nodeapp
 ### Phase 4: Production Environment Configuration `[NOT EXECUTED]`
 Generate production `.env.production` file on the VPS (ensuring permissions are `chmod 600`):
 ```bash
-cd /home/trulyderma/web/trulyderma.com/nodeapp
+cd /home/trulyderma/web/trulyderma.com/releases/v1.0.0-enquiries
 
 PROD_SESSION_SECRET=$(openssl rand -hex 32)
 
@@ -131,16 +137,16 @@ chown trulyderma:trulyderma .env*
 
 ---
 
-### Phase 5: Dependencies, Migration & Build on 1-vCPU Server `[NOT EXECUTED]`
-To prevent memory exhaustion on a 1-vCPU server during Next.js webpack compilation, enforce Node memory constraints:
+### Phase 5: Dependencies, Prisma Migration & Build on 1-vCPU Server `[NOT EXECUTED]`
+Apply reviewed Prisma migration SQL using `prisma migrate deploy` (NEVER `prisma db push` in production) and enforce memory constraints during build:
 ```bash
-cd /home/trulyderma/web/trulyderma.com/nodeapp
+cd /home/trulyderma/web/trulyderma.com/releases/v1.0.0-enquiries
 
 # Run clean install
 sudo -u trulyderma npm ci --production=false
 
-# Synchronize Prisma schema with production MariaDB
-sudo -u trulyderma npx prisma db push --accept-data-loss=false
+# Apply reviewed Prisma migration SQL to production MariaDB
+sudo -u trulyderma npx prisma migrate deploy
 
 # Generate production Prisma Client
 sudo -u trulyderma npx prisma generate
@@ -148,8 +154,11 @@ sudo -u trulyderma npx prisma generate
 # Seed initial admin and receptionist accounts (idempotent upsert)
 sudo -u trulyderma node prisma/seed.js
 
-# Build production Next.js bundle with capped memory
+# Build production Next.js bundle with capped memory to prevent OOM
 sudo -u trulyderma NODE_OPTIONS="--max-old-space-size=1536" npm run build
+
+# Atomic symlink activation
+ln -sfn /home/trulyderma/web/trulyderma.com/releases/v1.0.0-enquiries /home/trulyderma/web/trulyderma.com/current
 ```
 
 ---
@@ -159,7 +168,7 @@ Configure PM2 under the `trulyderma` user:
 ```bash
 # Switch to trulyderma user environment
 sudo -u trulyderma bash << 'EOF'
-cd /home/trulyderma/web/trulyderma.com/nodeapp
+cd /home/trulyderma/web/trulyderma.com/current
 
 # Configure PM2 logrotate to prevent disk filling
 pm2 install pm2-logrotate
@@ -167,8 +176,8 @@ pm2 set pm2-logrotate:max_size 10M
 pm2 set pm2-logrotate:retain 10
 pm2 set pm2-logrotate:compress true
 
-# Start Next.js application bound to localhost:3000
-pm2 start npm --name "trulyderma-web" -- start -- -p 3000 -H 127.0.0.1
+# Start Next.js application bound to localhost:3000 with memory limit
+pm2 start npm --name "trulyderma-web" --max-memory-restart 1536M -- start -- -p 3000 -H 127.0.0.1
 
 # Save PM2 state for system reboot persistence
 pm2 save
@@ -184,7 +193,6 @@ pm2 startup systemd -u trulyderma --hp /home/trulyderma
 HestiaCP manages Nginx configuration templates. Configure the domain reverse proxy template to route traffic to `http://127.0.0.1:3000`:
 ```bash
 # 1. Update HestiaCP web template for trulyderma.com
-# Use 'NodeJS' proxy template in HestiaCP or configure domain proxy
 cat << 'EOF' > /home/trulyderma/conf/web/trulyderma.com/nginx.ssl.conf_custom
 location / {
     proxy_pass http://127.0.0.1:3000;
@@ -198,6 +206,16 @@ location / {
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_read_timeout 60s;
     proxy_connect_timeout 60s;
+}
+
+# Cache static Next.js assets
+location /_next/static/ {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_set_header Host $host;
+    proxy_cache_bypass $http_upgrade;
+    expires 365d;
+    access_log off;
+    add_header Cache-Control "public, max-age=31536000, immutable";
 }
 EOF
 

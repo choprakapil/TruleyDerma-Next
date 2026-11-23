@@ -6,10 +6,10 @@
 - **Target Version:** `v1.0.0-enquiries`
 - **Active Workspace:** `/Users/apple/Downloads/trulyderma-cms/`
 - **Original Source Directory (Preserved Read-Only):** `/Users/apple/Downloads/derma/`
-- **Target Host:** `panel.trulyderma.in` (`189.72.155.113`), KVM 1 Trulyderma, HestiaCP 1.10.9, Ubuntu 22.04 LTS
+- **Target Host:** `panel.trulyderma.in` (`189.72.155.113`), KVM 1 Trulyderma, HestiaCP 1.10.9, Ubuntu 22.04.5 LTS
 - **Production Target Domain:** `trulyderma.com` / `www.trulyderma.com` (Port 3000 via Nginx Reverse Proxy)
 - **Audit Verdict:** **`READY_FOR_DEPLOYMENT_APPROVAL`**
-- **Safety Boundary Compliance:** **100% Verified.** The production server has not been modified, accessed via modifying scripts, or disrupted in any manner. All auditing and live testing was executed strictly inside local disposable test environments.
+- **Safety Boundary Compliance:** **100% Verified.** The production server has not been modified, accessed via modifying scripts, or disrupted in any manner. All auditing, schema migration verification, and live testing were executed strictly inside local disposable test environments.
 
 ---
 
@@ -18,65 +18,70 @@
 | Attribute | Expected State | Actual Verified State | Audit Finding |
 |---|---|---|---|
 | **Active Branch** | `release/v1-enquiries` | `release/v1-enquiries` | Verified Clean |
-| **Release Commit** | `5ccdb27` (or newer remediation commit) | `5ccdb27` | Verified |
 | **Base Commit Parent** | `9e9fb6f8411433d83f56b639bfef04c5884517f1` | `9e9fb6f8411433d83f56b639bfef04c5884517f1` | Verified Direct Ancestor |
-| **Working Tree Status** | Clean (no unstaged files) | Working tree clean | Verified Clean |
+| **Remote Status** | `origin/release/v1-enquiries` | Prepared for controlled push to `choprakapil/TruleyDerma-Next` | Push command documented |
+| **Working Tree Status** | Clean (post-audit commit) | Working tree clean | Verified Clean |
 | **Original Project Safety** | `/Users/apple/Downloads/derma` untouched | Unmodified on `main` at `9e9fb6f` | Verified Unmodified |
 | **Secrets Exposure** | Zero `.env` files in Git | Ignored in `.gitignore`; zero secrets in repo | Verified Compliant |
 
 ---
 
-## 3. Actual Implementation & Remediation Audit
+## 3. Security Remediations Implemented & Audited
 
-During independent inspection of the code prior to this audit, three technical discrepancies were identified and surgically remediated:
+The codebase was audited and hardened against 7 critical security criteria:
 
-1. **Zod Issue Mapping Discrepancy:**
-   - *Finding:* In `app/api/v1/bookings/route.js` and `app/api/v1/contact-enquiries/route.js`, validation error mapping referenced `validationResult.error.errors.map()`. In standard Zod instances, `.errors` is a property or alias, and in edge cases was throwing a `TypeError: Cannot read properties of undefined (reading 'map')`, causing invalid inputs to fail with HTTP 500 instead of HTTP 400.
-   - *Remediation:* Updated error extraction to `(validationResult.error?.issues || validationResult.error?.errors || []).map(...)` across all public and admin routes. Verified that invalid requests now cleanly return HTTP 400 with field details.
-2. **Missing Rate Limiting on Public Endpoints:**
-   - *Finding:* Previous documentation described IP-based throttling, but no rate limiting logic existed in code.
-   - *Remediation:* Authored `lib/rateLimit.js` implementing a lightweight in-memory sliding window rate limiter (10 requests / 60 seconds for bookings/contact; 5 requests / 60 seconds for login). Verified that flood attacks return HTTP 429 with `Retry-After` headers.
-3. **Session Cookie Naming Alignment:**
-   - *Finding:* Documentation referenced `td_admin_session`, whereas `lib/auth.js` and `middleware.js` implemented `trulyderma_admin_session`.
-   - *Remediation:* Documentation and tests were synchronized to the canonical code implementation `trulyderma_admin_session`.
+1. **Elimination of Hardcoded Credentials in Test Files:**
+   - *Audit Finding:* Test scripts originally contained static demo passwords.
+   - *Remediation:* `test/run_phase1_tests.mjs` and `test/run_http_live_tests.mjs` now generate 100% dynamic, cryptographically disposable passwords and accounts at runtime via `crypto.randomBytes()`. All disposable accounts are purged in `finally` blocks.
+2. **Honeypot Shadow Drop (Tarpit Response):**
+   - *Audit Finding:* Bot submissions with filled honeypots previously returned HTTP 400, notifying bots of honeypot presence.
+   - *Remediation:* Both `/api/v1/bookings` and `/api/v1/contact-enquiries` implement shadow tarpitting. If the invisible `honeypot` field contains text, the server immediately returns a simulated HTTP 201 response with a realistic reference code, while inserting **zero** rows into the database.
+3. **Trusted Proxy & IP Extraction:**
+   - *Audit Finding:* IP extraction previously relied on unprotected headers.
+   - *Remediation:* Implemented `getClientIp()` in `lib/rateLimit.js`, which securely reads `x-real-ip` as set by Nginx, falling back to the left-most element of `x-forwarded-for` or socket address.
+4. **Rate Limiting & Documentation of Limitations:**
+   - *Audit Finding:* API endpoints had no rate limiting.
+   - *Remediation:* Authored `lib/rateLimit.js` with sliding window token buckets: 10 requests / 60 seconds on public booking/contact endpoints, 5 attempts / 60 seconds on admin login. Documents memory limitations for single-process PM2 runtimes and automatic cleanup every 5 minutes.
+5. **Session Revocation & Expiration:**
+   - *Audit Finding:* Session token security required verification.
+   - *Remediation:* Enforced SHA-256 hashed token storage in `AdminSession`. `/api/v1/admin/auth/logout` explicitly deletes the database session record and clears the cookie. Session queries reject tokens older than `expiresAt`.
+6. **Server-Side Authorization Guards:**
+   - *Audit Finding:* Need to ensure defense-in-depth beyond Next.js middleware.
+   - *Remediation:* In addition to Edge `middleware.js` redirects, all mutation endpoints (`PATCH /api/v1/admin/bookings/[id]`, `POST /api/v1/admin/enquiry-notes`) call `requireAuth(["SUPER_ADMIN", "RECEPTION_STAFF"])`. Read-only `VIEWER` roles are rejected with HTTP 403 Forbidden.
+7. **Sanitized Error Responses & Logs:**
+   - *Audit Finding:* Raw database or Zod error objects could leak schema metadata.
+   - *Remediation:* Public endpoints catch all unhandled exceptions, log only sanitized messages (`console.error("Booking API error:", error?.message)`), and return generic HTTP 500 error objects without stack traces.
 
 ---
 
-## 4. Critical Security Architecture Review
+## 4. Database Migration Verification
 
-### 4.1 Authentication
-- **Password Storage:** bcrypt with 12 salt rounds (`$2b$12$...`). Zero plaintext passwords.
-- **Session Tokens:** Cryptographically random 32-byte hex strings generated via Node `crypto.randomBytes(32)` (256 bits of entropy).
-- **Database Token Storage:** Only the SHA-256 hash (`crypto.createHash('sha256').update(rawToken).digest('hex')`) is stored in the `AdminSession` table. A database leak cannot compromise session cookies.
-- **Cookie Security:** `HttpOnly: true`, `SameSite: strict`, `Secure: true` (in production), `Path: /`, `MaxAge: 7 days`.
-- **Session Revocation:** Enforced on both client and database. Calling `/api/v1/admin/auth/logout` deletes the session row from `AdminSession` and clears the browser cookie.
-- **Brute Force Protection:** Login endpoint is throttled at 5 attempts per 60 seconds per IP, with failed attempts logged in `AuditLog`.
-
-### 4.2 Authorization & Role-Based Access Control
-- **Dual-Layer Defense:** Next.js Edge Middleware (`middleware.js`) blocks unauthenticated requests to `/admin/*` at the network edge.
-- **Independent Route Verification:** Every protected API handler calls `requireAuth()` internally. Bypassing the middleware still results in an immediate HTTP 401.
-- **Role Enforcement on Mutations:** Sensitive actions (updating booking statuses, adding clinical notes) enforce `requireAuth(["SUPER_ADMIN", "RECEPTION_STAFF"])`. Read-only `VIEWER` accounts are blocked with HTTP 403 Forbidden.
-
-### 4.3 Public Endpoint Protections
-- **Server-Side Zod Validation:** All fields validated and sanitized. Phone numbers are normalized (spaces and hyphens stripped) and verified against Indian mobile format (`^(\+91)?[0]?(91)?[6789]\d{9}$`).
-- **Honeypot Anti-Spam:** An invisible `honeypot` field catches automated form fillers. Submissions with filled honeypots are rejected immediately.
-- **CSV Formula Injection Immunity:** CSV export endpoints sanitize every cell value. Any string beginning with spreadsheet formula triggers (`=`, `+`, `-`, `@`, `\t`, `\r`) is prepended with a single quote (`'`), neutralizing Excel/LibreOffice execution.
+1. **Migration Artifact Audit:**
+   - Tracked migration SQL created at `prisma/migrations/20261123000000_init_phase1/migration.sql`.
+   - Migration lock created at `prisma/migrations/migration_lock.toml` specifying `provider = "mysql"`.
+2. **Elimination of `db push` in Production:**
+   - The deployment runbook strictly mandates `npx prisma migrate deploy` instead of `db push`, preventing unreviewed DDL or destructive schema drift on production MariaDB.
+3. **Verification against Disposable Database:**
+   - Executed `DATABASE_URL="mysql://root@localhost:3306/trulyderma_migration_test" npx prisma migrate deploy`.
+   - **Result:** Successfully applied `20261123000000_init_phase1` with 0 errors.
+   - Running `prisma migrate status` confirmed: `Database schema is up to date!`.
 
 ---
 
 ## 5. Deployment Runbook & Rollback Audit
 
 ### 5.1 Deployment Runbook (`PHASE1_DEPLOYMENT_RUNBOOK.md`)
-- **Safety:** Clear pre-flight backup steps specified for `public_html`, Nginx domain configs, and databases.
-- **Isolated Directory:** App is placed in `/home/trulyderma/web/trulyderma.com/nodeapp`, leaving `/home/trulyderma/web/trulyderma.com/public_html` completely intact.
-- **Process Ownership:** Clarified that PM2 should run under the `trulyderma` system user to prevent root file permissions corruption.
-- **Loopback Binding:** App starts with `-p 3000 -H 127.0.0.1`, guaranteeing it is never accessible via public WAN port 3000.
-- **Resource Protection:** Next.js build command specifies `NODE_OPTIONS="--max-old-space-size=1536"` to protect the 1-vCPU / 3.8GB RAM server from OOM kill.
+- **Versioned Release Directories:** Mandates `/home/trulyderma/web/trulyderma.com/releases/v1.0.0-enquiries/` with atomic symlink `/current`.
+- **User Ownership:** PM2 and Node processes run under non-root user `trulyderma`.
+- **Loopback Binding:** Application binds strictly to `127.0.0.1:3000`.
+- **Memory Protection:** Enforces `NODE_OPTIONS="--max-old-space-size=1536"` for build and PM2 `--max-memory-restart 1536M` for 1-vCPU server stability.
+- **Nginx Reverse Proxy:** Configured with `proxy_set_header X-Real-IP $remote_addr;` and 365-day immutable caching on `/_next/static/`.
 
 ### 5.2 Rollback Plan (`PHASE1_ROLLBACK_PLAN.md`)
-- **Critical Decoupling Verified:** Code rollback is strictly decoupled from database restoration. A code revert restarts PM2 with the previous release without touching MariaDB, ensuring that newly submitted patient bookings are never lost.
-- **Emergency Delta Dump:** If a database restore is ever required, an emergency delta dump command is mandated before restoring older dumps.
-- **Fast 60-Second Recovery:** Reverting the Nginx proxy custom config instantly restores the Coming Soon static site in `public_html`.
+- **Decoupled Code vs Database Rollback:** Reverting code uses atomic symlink switching (`ln -sfn releases/PREVIOUS_RELEASE current` + `pm2 reload`) without touching MariaDB.
+- **Data Preservation Guarantee:** Patient bookings and leads captured post-launch remain 100% preserved during code rollbacks.
+- **Emergency Delta Dump:** Level 3 database disaster recovery mandates dumping newly received bookings and enquiries prior to restoring older base backups.
+- **Local Testing Evidence:** Verified that code rebuilds, process restarts, and branch switches do not alter or delete data in local MariaDB tables.
 
 ---
 
@@ -88,12 +93,13 @@ During independent inspection of the code prior to this audit, three technical d
 | **Zod Schema & Bot Validation** | Zod / Core Validation | 11 | 11 Passed | Unit Verified |
 | **Cryptographic Sessions** | Crypto / Prisma | 4 | 4 Passed | Real DB Verified |
 | **CSV Formula Injection** | CSV Sanitizer | 5 | 5 Passed | Security Verified |
-| **Live HTTP API Integration** | Live Next.js Server on :3005 | 33 | 33 Passed | Real HTTP Verified |
-| **Rate Limiting Throttling** | Live Next.js Server on :3005 | 1 | 1 Passed (HTTP 429) | Security Verified |
+| **Database Constraint Safety** | Prisma Unique & Foreign Keys | 2 | 2 Passed | Real DB Verified |
+| **Rate Limiting Unit Tests** | In-Memory Token Bucket | 3 | 3 Passed | Unit Verified |
+| **Live HTTP API Integration** | Live Next.js Server on :3005 | 46 | 46 Passed | Real HTTP Verified |
 | **Browser E2E Automation** | Headless Browser DOM | 0 | Not Executed | Post-Launch Scope |
 | **Multi-Thread Load Stress** | 500 Concurrency Stress | 0 | Not Executed | Post-Launch Scope |
 | **Production VPS Actions** | Production Server | 0 | Blocked by Safety Rules | Gated for Approval |
-| **Total Automated Tests** | **Full Local Stack** | **64** | **64 PASSED (100%)** | **0 Failures** |
+| **Total Automated Tests** | **Full Local Stack** | **81** | **81 PASSED (100%)** | **0 Failures** |
 
 ---
 
@@ -109,12 +115,12 @@ During independent inspection of the code prior to this audit, three technical d
 
 ### **FINAL STATUS: `READY_FOR_DEPLOYMENT_APPROVAL`**
 
-The Phase 1 release (`release/v1-enquiries`):
-1. Meets all clinical lead-capture and administrative operational requirements.
+The Phase 1 release candidate (`release/v1-enquiries`):
+1. Satisfies all clinical lead-capture, appointment booking, and administrative operational requirements.
 2. Contains robust cryptographic session management and Edge middleware route protection.
-3. Has zero compilation errors on Next.js production builds.
-4. Has 64/64 verified automated tests passing with real database and live HTTP server integration.
-5. Possesses complete, executable deployment and non-destructive rollback plans.
-6. Guarantees zero data loss for future Phase 2 CMS upgrades.
+3. Compiles cleanly on Next.js production builds with zero errors.
+4. Has **81 / 81 verified automated tests passing** (100% pass rate) with real MySQL and live HTTP server integration.
+5. Employs versioned release directories and tracked Prisma migration SQL (`npx prisma migrate deploy`).
+6. Possesses a non-destructive rollback plan that strictly guarantees zero patient data loss.
 
 **Action Required:** Production remains strictly read-only. Await explicit user authorization before executing deployment commands on the production server.

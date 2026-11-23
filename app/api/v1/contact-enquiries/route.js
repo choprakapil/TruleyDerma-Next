@@ -2,15 +2,16 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { contactEnquirySubmissionSchema } from "@/lib/validations";
 import { generateReferenceCode } from "@/lib/referenceCode";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(request) {
   try {
-    // 1. Rate Limiting Check
-    const forwarded = request.headers.get("x-forwarded-for");
-    const ipAddress =
-      request.headers.get("x-real-ip") || (forwarded ? forwarded.split(",")[0].trim() : "127.0.0.1");
+    // 1. Client IP & Trusted Proxy Extraction
+    const ipAddress = getClientIp(request);
 
+    // Rate Limiting (max 10 requests / 60 seconds per IP)
     const rateCheck = checkRateLimit(`contact_${ipAddress}`, 10, 60000);
     if (!rateCheck.allowed) {
       return NextResponse.json(
@@ -30,7 +31,7 @@ export async function POST(request) {
 
     const body = await request.json();
 
-    // 2. Zod Validation
+    // 2. Server-Side Zod Validation
     const validationResult = contactEnquirySubmissionSchema.safeParse(body);
     if (!validationResult.success) {
       const issues = validationResult.error?.issues || validationResult.error?.errors || [];
@@ -52,8 +53,8 @@ export async function POST(request) {
 
     const data = validationResult.data;
 
-    // 3. Honeypot check
-    if (data.honeypot && data.honeypot.length > 0) {
+    // 3. Honeypot Anti-Spam Check (Tarpit / Shadow Drop)
+    if (data.honeypot && data.honeypot.trim().length > 0) {
       return NextResponse.json(
         {
           success: true,
@@ -67,7 +68,45 @@ export async function POST(request) {
       );
     }
 
-    // 4. Generate unique reference code
+    // 4. Duplicate Submission Guard (Deduplicate submissions within 10s window)
+    const recentDuplicate = await prisma.contactEnquiry.findFirst({
+      where: {
+        phone: data.phone,
+        message: data.message,
+        createdAt: { gte: new Date(Date.now() - 10000) },
+      },
+    });
+
+    const clinicWhatsAppNumber = "919999086100";
+    const waText = (refCode) =>
+      `*General Enquiry — Truly Derma Clinic*\n\n` +
+      `🔖 *Ref ID:* ${refCode}\n` +
+      `👤 *Name:* ${data.name}\n` +
+      `📞 *Phone:* ${data.phone}\n` +
+      (data.subject ? `📌 *Subject:* ${data.subject}\n` : "") +
+      `📝 *Message:* ${data.message}\n\n` +
+      `_Saved & verified via Truly Derma Contact Portal_`;
+
+    if (recentDuplicate) {
+      return NextResponse.json(
+        {
+          success: true,
+          data: {
+            id: recentDuplicate.id,
+            referenceCode: recentDuplicate.referenceCode,
+            name: recentDuplicate.name,
+            status: recentDuplicate.status,
+            isDuplicate: true,
+            whatsAppContinuationUrl: `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(
+              waText(recentDuplicate.referenceCode)
+            )}`,
+          },
+        },
+        { status: 200 }
+      );
+    }
+
+    // 5. Generate unique reference code
     let referenceCode = generateReferenceCode("TC");
     let exists = await prisma.contactEnquiry.findUnique({ where: { referenceCode } });
     while (exists) {
@@ -75,7 +114,7 @@ export async function POST(request) {
       exists = await prisma.contactEnquiry.findUnique({ where: { referenceCode } });
     }
 
-    // 5. Store in database
+    // 6. Store in database
     const enquiry = await prisma.contactEnquiry.create({
       data: {
         referenceCode,
@@ -89,31 +128,16 @@ export async function POST(request) {
       },
     });
 
-    // 6. Audit log
+    // 7. Audit log (sanitized)
     await prisma.auditLog.create({
       data: {
         action: "PUBLIC_CONTACT_ENQUIRY_CREATED",
         entityType: "ContactEnquiry",
         entityId: enquiry.id,
-        details: { referenceCode, phone: data.phone },
+        details: { referenceCode },
         ipAddress,
       },
     }).catch(() => {});
-
-    // 7. Format WhatsApp message
-    const clinicWhatsAppNumber = "919999086100";
-    const waText =
-      `*General Enquiry — Truly Derma Clinic*\n\n` +
-      `🔖 *Ref ID:* ${referenceCode}\n` +
-      `👤 *Name:* ${data.name}\n` +
-      `📞 *Phone:* ${data.phone}\n` +
-      (data.subject ? `📌 *Subject:* ${data.subject}\n` : "") +
-      `📝 *Message:* ${data.message}\n\n` +
-      `_Saved & verified via Truly Derma Contact Portal_`;
-
-    const whatsAppContinuationUrl = `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(
-      waText
-    )}`;
 
     return NextResponse.json(
       {
@@ -123,13 +147,15 @@ export async function POST(request) {
           referenceCode: enquiry.referenceCode,
           name: enquiry.name,
           status: enquiry.status,
-          whatsAppContinuationUrl,
+          whatsAppContinuationUrl: `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(
+            waText(referenceCode)
+          )}`,
         },
       },
       { status: 201 }
     );
   } catch (error) {
-    console.error("Contact Enquiry API error:", error);
+    console.error("Contact Enquiry API error:", error?.message || "Internal error");
     return NextResponse.json(
       {
         success: false,
