@@ -35,6 +35,10 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [sendViaWhatsApp, setSendViaWhatsApp] = useState(true);
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [enquiryResult, setEnquiryResult] = useState(null);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -43,29 +47,58 @@ export default function ContactPage() {
     service: allTreatments[0]?.name || "TD Glowtech 360°",
     preferredDate: "",
     message: "",
+    honeypot: "",
   });
 
   const branch = branches[selectedBranch] || branches[0];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (sendViaWhatsApp) {
-      const msg = `*Appointment Request — Truly Derma Clinic*\n\n` +
-        `👤 *Name:* ${formData.name}\n` +
-        `📞 *Phone:* ${formData.phone}\n` +
-        `📧 *Email:* ${formData.email}\n` +
-        `🏥 *Preferred Clinic:* ${formData.branch}\n` +
-        `✨ *Treatment:* ${formData.service}\n` +
-        `📅 *Preferred Date:* ${formData.preferredDate || "Earliest Available"}\n` +
-        `📝 *Notes:* ${formData.message || "General Dermatological Consultation"}\n\n` +
-        `_Submitted via Truly Derma Contact Portal_`;
-
-      const encoded = encodeURIComponent(msg);
-      window.open(`https://wa.me/${clinicContact.whatsappNumber}?text=${encoded}`, "_blank");
+    if (!formData.name.trim() || !formData.phone.trim()) {
+      setErrorMessage("Please provide your name and mobile number.");
+      return;
     }
 
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/v1/contact-enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          phone: formData.phone.trim(),
+          email: formData.email.trim() || undefined,
+          subject: `${formData.service} (${formData.branch})`,
+          message:
+            formData.message.trim() ||
+            `Consultation requested for ${formData.service} at ${formData.branch} on ${
+              formData.preferredDate || "Earliest Available"
+            }.`,
+          honeypot: formData.honeypot || undefined,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error?.message || "Failed to submit inquiry.");
+      }
+
+      setEnquiryResult(result.data);
+      setSubmitted(true);
+
+      if (sendViaWhatsApp && result.data?.whatsAppContinuationUrl) {
+        window.open(result.data.whatsAppContinuationUrl, "_blank");
+      }
+    } catch (err) {
+      console.error("Contact submission error:", err);
+      setErrorMessage(err.message || "Network error. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -267,21 +300,57 @@ export default function ContactPage() {
                   <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center shadow-sm">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="font-serif font-bold text-2xl text-emerald-950">Appointment Request Received</h4>
+                  <h4 className="font-serif font-bold text-2xl text-emerald-950">Inquiry Stored & Logged</h4>
+                  {enquiryResult?.referenceCode && (
+                    <div className="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-900 font-mono text-xs font-semibold">
+                      Reference Code: {enquiryResult.referenceCode}
+                    </div>
+                  )}
                   <p className="text-xs sm:text-sm text-emerald-800 max-w-md mx-auto leading-relaxed font-light">
-                    Thank you, <strong className="font-semibold">{formData.name}</strong>. Our front desk at Truly Derma ({formData.branch}) has logged your consultation request for <strong className="font-semibold">{formData.service}</strong>. We will confirm via call or WhatsApp shortly.
+                    Thank you, <strong className="font-semibold">{formData.name}</strong>. Your consultation request for <strong className="font-semibold">{formData.service}</strong> at Truly Derma ({formData.branch}) has been successfully saved to our clinical database.
                   </p>
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
                     <button
-                      onClick={() => setSubmitted(false)}
+                      onClick={() => {
+                        setSubmitted(false);
+                        setEnquiryResult(null);
+                      }}
                       className="px-6 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer shadow-sm"
                     >
                       Submit Another Request
                     </button>
+                    {enquiryResult?.whatsAppContinuationUrl && (
+                      <a
+                        href={enquiryResult.whatsAppContinuationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                      >
+                        <WhatsAppIcon className="w-4 h-4" />
+                        Chat on WhatsApp
+                      </a>
+                    )}
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {errorMessage && (
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center gap-2">
+                      <span className="font-semibold">Error:</span>
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+
+                  {/* Honeypot field */}
+                  <input
+                    type="text"
+                    name="honeypot"
+                    value={formData.honeypot}
+                    onChange={(e) => setFormData({ ...formData, honeypot: e.target.value })}
+                    className="hidden"
+                    tabIndex="-1"
+                    autoComplete="off"
+                  />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label className="text-xs font-semibold text-charcoal-800">Full Name *</label>

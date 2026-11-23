@@ -1,0 +1,133 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum RoleType {
+  SUPER_ADMIN
+  RECEPTION_STAFF
+  VIEWER
+}
+
+enum BookingStatus {
+  NEW
+  CONTACTED
+  CONFIRMED
+  RESCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+model AdminUser {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         RoleType      @default(RECEPTION_STAFF)
+  isActive     Boolean       @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sessions     AdminSession[]
+  notes        EnquiryNote[]
+  auditLogs    AuditLog[]
+
+  @@index([email])
+  @@index([role])
+}
+
+model AdminSession {
+  id        String    @id @default(uuid())
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([tokenHash])
+}
+
+model Booking {
+  id            String        @id @default(uuid())
+  referenceCode String        @unique
+  patientName   String
+  phone         String
+  email         String?
+  branchName    String
+  treatmentName String
+  preferredDate String?
+  timeSlot      String?
+  concerns      String?       @db.Text
+  consent       Boolean       @default(true)
+  source        String        @default("WEBSITE_BOOKING_MODAL")
+  status        BookingStatus @default(NEW)
+  assignedTo    String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  notes         EnquiryNote[]
+
+  @@index([referenceCode])
+  @@index([phone])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ContactEnquiry {
+  id            String        @id @default(uuid())
+  referenceCode String        @unique
+  name          String
+  phone         String
+  email         String?
+  subject       String?
+  message       String        @db.Text
+  source        String        @default("WEBSITE_CONTACT_PAGE")
+  status        BookingStatus @default(NEW)
+  assignedTo    String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  notes         EnquiryNote[]
+
+  @@index([referenceCode])
+  @@index([phone])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model EnquiryNote {
+  id               String          @id @default(uuid())
+  bookingId        String?
+  booking          Booking?        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  contactEnquiryId String?
+  contactEnquiry   ContactEnquiry? @relation(fields: [contactEnquiryId], references: [id], onDelete: Cascade)
+  adminUserId      String?
+  adminUser        AdminUser?      @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+  note             String          @db.Text
+  createdAt        DateTime        @default(now())
+
+  @@index([bookingId])
+  @@index([contactEnquiryId])
+  @@index([adminUserId])
+  @@index([createdAt])
+}
+
+model AuditLog {
+  id         String     @id @default(uuid())
+  userId     String?
+  user       AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String     // e.g. "USER_LOGIN", "BOOKING_STATUS_UPDATE", "NOTE_ADDED"
+  entityType String     // e.g. "Booking", "ContactEnquiry", "AdminUser"
+  entityId   String?
+  details    Json?
+  ipAddress  String?
+  createdAt  DateTime   @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

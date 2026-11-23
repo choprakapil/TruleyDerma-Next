@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, AlertCircle } from "lucide-react";
 import {
   CalendarIcon,
   ClockIcon,
@@ -27,9 +27,12 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
     date: "",
     timeSlot: "Morning (10:30 AM - 1:00 PM)",
     concerns: "",
+    honeypot: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [bookingResult, setBookingResult] = useState(null);
 
   useEffect(() => {
     if (initialTreatment) {
@@ -56,36 +59,64 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errorMessage) setErrorMessage("");
   };
 
-  const handleWhatsAppBooking = (e) => {
-    e.preventDefault();
+  const handleBookingSubmit = async (e, autoOpenWhatsApp = false) => {
+    if (e) e.preventDefault();
+
+    if (!formData.name.trim() || !formData.phone.trim()) {
+      setErrorMessage("Please fill in your name and phone number.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMessage("");
+
     const selectedTreat = allTreatments.find((t) => t.slug === formData.treatment);
     const treatmentName = selectedTreat ? selectedTreat.name : formData.treatment;
-    
-    const message = `*Consultation Request — Truly Derma Clinic*\n\n` +
-      `👤 *Name:* ${formData.name || "Patient"}\n` +
-      `📞 *Phone:* ${formData.phone}\n` +
-      `🏥 *Clinic Location:* ${formData.branch}\n` +
-      `✨ *Treatment:* ${treatmentName}\n` +
-      `📅 *Preferred Date:* ${formData.date || "Next Available"}\n` +
-      `⏰ *Time Slot:* ${formData.timeSlot}\n` +
-      `📝 *Specific Concern:* ${formData.concerns || "General Clinical Assessment"}\n\n` +
-      `_Sent via Truly Derma Online Portal_`;
 
-    const encoded = encodeURIComponent(message);
-    const url = `https://wa.me/${clinicContact.whatsappNumber}?text=${encoded}`;
-    window.open(url, "_blank");
-    setSubmitted(true);
-  };
+    try {
+      const response = await fetch("/api/v1/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          patientName: formData.name.trim(),
+          phone: formData.phone.trim(),
+          email: formData.email.trim() || undefined,
+          branchName: formData.branch,
+          treatmentName,
+          preferredDate: formData.date || undefined,
+          timeSlot: formData.timeSlot,
+          concerns: formData.concerns.trim() || undefined,
+          honeypot: formData.honeypot || undefined,
+          consent: true,
+        }),
+      });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error?.message || "Failed to submit booking request.");
+      }
+
+      setBookingResult(result.data);
+
+      // If user clicked WhatsApp button, open WhatsApp AFTER database save confirms success
+      if (autoOpenWhatsApp && result.data?.whatsAppContinuationUrl) {
+        window.open(result.data.whatsAppContinuationUrl, "_blank");
+      }
+    } catch (err) {
+      console.error("Booking submission error:", err);
+      setErrorMessage(err.message || "Network error. Please try again or call us directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetAndClose = () => {
-    setSubmitted(false);
+    setBookingResult(null);
+    setErrorMessage("");
     onClose();
   };
 
@@ -133,37 +164,60 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
 
             {/* Content Body */}
             <div className="p-6 sm:p-8 overflow-y-auto">
-              {submitted ? (
+              {bookingResult ? (
                 <div className="py-8 text-center space-y-4">
                   <div className="mx-auto flex items-center justify-center">
                     <AnimatedCheckmark size={72} color="#C98294" />
                   </div>
                   <h4 className="text-2xl font-serif font-normal text-charcoal-900 pt-2">
-                    Appointment Request Received
+                    Appointment Request Recorded
                   </h4>
+                  <div className="inline-block px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-brand-rose font-mono text-sm font-semibold">
+                    Reference Code: {bookingResult.referenceCode}
+                  </div>
                   <p className="text-sm max-w-md mx-auto text-charcoal-600 font-sans font-light">
-                    Thank you, <span className="font-semibold text-charcoal-900">{formData.name || "Patient"}</span>. Our team will contact you shortly to confirm your appointment.
+                    Thank you, <span className="font-semibold text-charcoal-900">{bookingResult.patientName}</span>. Your request has been stored in our clinical database. Our team will contact you shortly to confirm your time slot.
                   </p>
                   <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
                     <button
                       onClick={resetAndClose}
-                      className="px-7 py-3.5 rounded-full bg-brand-rose text-white text-xs font-semibold uppercase tracking-wider hover:opacity-95 transition-colors shadow-md cursor-pointer"
+                      className="px-7 py-3.5 rounded-full bg-white text-charcoal-800 text-xs font-semibold uppercase tracking-wider hover:bg-rose-50 transition-colors border border-rose-200 cursor-pointer"
                     >
                       Close
                     </button>
-                    <a
-                      href={`https://wa.me/${clinicInfo.contact.whatsapp}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-7 py-3.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold uppercase tracking-wider hover:bg-emerald-100 transition-colors flex items-center justify-center gap-2 border border-emerald-200"
-                    >
-                      <WhatsAppIcon className="w-4 h-4" />
-                      WhatsApp Consult
-                    </a>
+                    {bookingResult.whatsAppContinuationUrl && (
+                      <a
+                        href={bookingResult.whatsAppContinuationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-7 py-3.5 rounded-full bg-emerald-600 text-white text-xs font-semibold uppercase tracking-wider hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                      >
+                        <WhatsAppIcon className="w-4 h-4" />
+                        Continue on WhatsApp (Ref: {bookingResult.referenceCode})
+                      </a>
+                    )}
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                <form onSubmit={(e) => handleBookingSubmit(e, false)} className="space-y-4 sm:space-y-5">
+                  {errorMessage && (
+                    <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center gap-2.5">
+                      <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+
+                  {/* Honeypot field for anti-spam */}
+                  <input
+                    type="text"
+                    name="honeypot"
+                    value={formData.honeypot}
+                    onChange={handleChange}
+                    className="hidden"
+                    tabIndex="-1"
+                    autoComplete="off"
+                  />
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold text-charcoal-800 uppercase tracking-wider mb-1.5">
@@ -180,6 +234,7 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                           value={formData.name}
                           onChange={handleChange}
                           placeholder="e.g. Radhika Sharma"
+                          disabled={isSubmitting}
                           className="w-full pl-10 pr-4 py-2.5 bg-rose-50/30 border border-rose-200/80 rounded-xl text-sm focus:outline-none focus:border-brand-rose focus:ring-1 focus:ring-brand-rose text-charcoal-900 placeholder:text-charcoal-400"
                         />
                       </div>
@@ -199,7 +254,8 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                           required
                           value={formData.phone}
                           onChange={handleChange}
-                          placeholder="e.g. +91 98765 43210"
+                          placeholder="e.g. 9876543210"
+                          disabled={isSubmitting}
                           className="w-full pl-10 pr-4 py-2.5 bg-rose-50/30 border border-rose-200/80 rounded-xl text-sm focus:outline-none focus:border-brand-rose focus:ring-1 focus:ring-brand-rose text-charcoal-900 placeholder:text-charcoal-400"
                         />
                       </div>
@@ -215,6 +271,7 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                         name="branch"
                         value={formData.branch}
                         onChange={handleChange}
+                        disabled={isSubmitting}
                         className="w-full px-4 py-2.5 bg-rose-50/30 border border-rose-200/80 rounded-xl text-sm focus:outline-none focus:border-brand-rose focus:ring-1 focus:ring-brand-rose text-charcoal-900"
                       >
                         {branches.map((b, idx) => (
@@ -233,6 +290,7 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                         name="treatment"
                         value={formData.treatment}
                         onChange={handleChange}
+                        disabled={isSubmitting}
                         className="w-full px-4 py-2.5 bg-rose-50/30 border border-rose-200/80 rounded-xl text-sm focus:outline-none focus:border-brand-rose focus:ring-1 focus:ring-brand-rose text-charcoal-900"
                       >
                         {allTreatments.map((t) => (
@@ -258,6 +316,7 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                           name="date"
                           value={formData.date}
                           onChange={handleChange}
+                          disabled={isSubmitting}
                           className="w-full pl-10 pr-4 py-2.5 bg-rose-50/30 border border-rose-200/80 rounded-xl text-sm focus:outline-none focus:border-brand-rose focus:ring-1 focus:ring-brand-rose text-charcoal-900"
                         />
                       </div>
@@ -275,6 +334,7 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                           name="timeSlot"
                           value={formData.timeSlot}
                           onChange={handleChange}
+                          disabled={isSubmitting}
                           className="w-full pl-10 pr-4 py-2.5 bg-rose-50/30 border border-rose-200/80 rounded-xl text-sm focus:outline-none focus:border-brand-rose focus:ring-1 focus:ring-brand-rose text-charcoal-900"
                         >
                           <option>Morning (10:30 AM - 1:00 PM)</option>
@@ -294,6 +354,7 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                       rows={2}
                       value={formData.concerns}
                       onChange={handleChange}
+                      disabled={isSubmitting}
                       placeholder="e.g. Mild pigmentation, want review before upcoming wedding"
                       className="w-full px-4 py-2.5 bg-rose-50/30 border border-rose-200/80 rounded-xl text-sm focus:outline-none focus:border-brand-rose focus:ring-1 focus:ring-brand-rose text-charcoal-900 resize-none placeholder:text-charcoal-400"
                     ></textarea>
@@ -302,23 +363,25 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
                     <button
                       type="button"
-                      onClick={handleWhatsAppBooking}
-                      className="flex-1 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-rose via-[#DFA6B4] to-brand-rose text-white font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2.5 hover:opacity-95 active:scale-[0.99] transition-all shadow-md shadow-brand-rose/25 cursor-pointer"
+                      disabled={isSubmitting}
+                      onClick={(e) => handleBookingSubmit(e, true)}
+                      className="flex-1 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-rose via-[#DFA6B4] to-brand-rose text-white font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2.5 hover:opacity-95 active:scale-[0.99] transition-all shadow-md shadow-brand-rose/25 cursor-pointer disabled:opacity-50"
                     >
                       <WhatsAppIcon className="w-4 h-4" />
-                      <span>WhatsApp Consult</span>
+                      <span>{isSubmitting ? "Saving Request..." : "WhatsApp Booking"}</span>
                     </button>
 
                     <button
                       type="submit"
-                      className="px-6 py-3.5 rounded-xl bg-white text-charcoal-800 font-semibold text-xs tracking-wider uppercase hover:bg-rose-50 active:scale-[0.99] transition-all border border-rose-200"
+                      disabled={isSubmitting}
+                      className="px-6 py-3.5 rounded-xl bg-white text-charcoal-800 font-semibold text-xs tracking-wider uppercase hover:bg-rose-50 active:scale-[0.99] transition-all border border-rose-200 disabled:opacity-50"
                     >
-                      Request Callback
+                      {isSubmitting ? "Saving..." : "Request Callback"}
                     </button>
                   </div>
 
                   <p className="text-center text-[11px] text-charcoal-500 pt-1 font-sans">
-                    Direct clinical inquiries: Call <a href={`tel:${clinicContact.phoneClean || clinicInfo.contact.phone}`} className="underline font-medium text-brand-rose">{clinicContact.phone || clinicInfo.contact.phone}</a>. We respect patient confidentiality.
+                    Private & confidential. Under clinical supervision of Dr. Megha Aggarwal.
                   </p>
                 </form>
               )}
