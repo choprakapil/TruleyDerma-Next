@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "name": "Truly Derma Clinic",
+    "shortName": "Truly Derma",
+    "tagline": "Specialized Skin, Hair, Laser, and Fat Loss Treatments by Certified Experts",
+    "taglineAlt": "Transform Your Beauty and Health with Our Expert Treatments",
+    "domain": "https://trulyderma.com",
+    "canonicalUrl": "https://trulyderma.com",
+    "established": 2014,
+    "city": "New Delhi, India",
+    "googleRating": 4.9,
+    "googleReviewCount": "520+",
+    "proceduresCount": "20,000+",
+    "satisfactionRate": "99.4%",
+    "yearsOfExcellence": "13+",
+    "defaultTitle": "Truly Derma Clinic | Dr. Megha Aggarwal | Aesthetic Dermatology Delhi",
+    "defaultDescription": "Leading aesthetic skin and hair clinic founded by Dr. Megha Aggarwal in Pitampura & Rajouri Garden, New Delhi. Specialized in TD Glowtech 360°, Hydra Facial, Laser Toning, FUE Hair Transplant, PRP, and Fat Loss.",
+    "keywords": [
+      "Truly Derma",
+      "Dr Megha Aggarwal",
+      "Dermatologist Delhi",
+      "Skin Clinic Pitampura",
+      "Skin Clinic Rajouri Garden",
+      "TD Glowtech 360",
+      "Hydra Facial Delhi",
+      "Laser Hair Reduction Delhi",
+      "PRP Hair Rejuvenation",
+      "Hair Transplant Delhi",
+      "Q Switch Laser Toning",
+      "Botox Delhi",
+      "Lip Fillers Delhi"
+    ],
+    "copyright": "© 2026 Truly Derma Clinic. All Rights Reserved."
+  },
+  "contact": {
+    "phone": "+91 75910 55566",
+    "phoneFormatted": "+91 75910 55566",
+    "phoneClean": "+917591055566",
+    "phoneNumbers": [
+      "+91 75910 55566"
+    ],
+    "whatsapp": "917591055566",
+    "whatsappNumber": "917591055566",
+    "whatsappDisplay": "+91 75910 55566",
+    "whatsappFormatted": "+91 75910 55566",
+    "whatsappUrl": "https://wa.me/917591055566?text=Hello%20Truly%20Derma%2C%20I%20would%20like%20to%20book%20a%20consultation",
+    "email": "hello@trulyderma.com",
+    "hours": "Mon - Sat: 10:30 AM - 7:30 PM | Sunday: By Appointment",
+    "openingHours": "Mon - Sat: 10:30 AM - 7:30 PM | Sunday: By Appointment",
+    "socials": {
+      "facebook": "https://www.facebook.com/p/Truly-Derma-100092376566785/",
+      "instagram": "https://www.instagram.com/trulydermabydrmeghhaa/",
+      "instagramHandle": "@trulydermabydrmeghhaa",
+      "whatsapp": "https://wa.me/917591055566"
+    }
+  },
+  "doctor": {
+    "name": "Dr. Megha Aggarwal",
+    "honorific": "Dr.",
+    "role": "Founder, Truly Derma Clinic",
+    "title": "Founder, Truly Derma",
+    "qualifications": "Founder & Aesthetic Director, Truly Derma Clinic",
+    "credentials": [
+      "Founder, Truly Derma Clinic",
+      "13+ Years of Aesthetic Excellence",
+      "Pioneer in Advanced Non-Invasive Aesthetics",
+      "FDA Approved Laser & Dermal Protocols"
+    ],
+    "experience": "13+ Years of Clinical Excellence",
+    "image": "/images/Doctor.png",
+    "imageAlt": "Dr. Megha Aggarwal - Founder of Truly Derma Clinic",
+    "secondaryImage": "/images/dr-megha.jpg",
+    "stats": [
+      {
+        "label": "Successful Procedures",
+        "value": "20,000+",
+        "highlight": true
+      },
+      {
+        "label": "Patient Satisfaction",
+        "value": "99.4%",
+        "highlight": true
+      },
+      {
+        "label": "Years Experience",
+        "value": "13+",
+        "highlight": false
+      },
+      {
+        "label": "Delhi Clinics",
+        "value": "2",
+        "highlight": false
+      }
+    ],
+    "philosophy": "We believe in enhancing your natural beauty through safe, personalized care and proven medical technology.",
+    "bio": "Welcome to Truly Derma Clinic, founded by Dr. Megha Aggarwal. We provide safe, effective, and personalized solutions for skin, hair, laser, and body contouring.",
+    "personalNote": "Welcome to Truly Derma Clinic, where I, Dr. Megha, am dedicated to transforming your skin and hair with over 13 years of experience. Whether you're dealing with pesky breakouts or seeking to renew mature skin, I offer personalized treatments and caring advice to help reveal your natural beauty. Skincare isn't just about the surface; it's about understanding yourself and promoting overall well-being. As your partner, I create a nurturing space where self-love is celebrated. I'm committed to staying updated with the latest advancements in beauty to provide you with the best possible care. If you're ready to start your journey of self-discovery and self-care, let's connect at Truly Derma Clinic in Delhi. Together, we'll help you to shine from the inside out.",
+    "signatureTitle": "Dr. Megha Aggarwal, Founder",
+    "availability": [
+      {
+        "branch": "Pitampura Clinic",
+        "days": "Monday, Wednesday, Friday, Saturday",
+        "time": "10:30 AM - 7:30 PM"
+      },
+      {
+        "branch": "Rajouri Garden Clinic",
+        "days": "Tuesday, Thursday, Saturday",
+        "time": "10:30 AM - 7:30 PM"
+      }
+    ]
+  }
+}

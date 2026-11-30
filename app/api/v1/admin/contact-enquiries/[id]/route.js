@@ -69,28 +69,32 @@ export async function PATCH(request, { params }) {
       );
     }
 
-    const updated = await prisma.contactEnquiry.update({
-      where: { id },
-      data: {
-        status,
-        ...(assignedTo !== undefined ? { assignedTo } : {}),
-      },
-    });
-
-    // Create Audit Log
-    await prisma.auditLog.create({
-      data: {
-        userId: user.id,
-        action: "CONTACT_ENQUIRY_STATUS_UPDATED",
-        entityType: "ContactEnquiry",
-        entityId: id,
-        details: {
-          previousStatus: existing.status,
-          newStatus: status,
-          assignedTo,
+    // Atomic Transaction: Update Contact Enquiry Status + Mandatory Audit Record
+    const updated = await prisma.$transaction(async (tx) => {
+      const e = await tx.contactEnquiry.update({
+        where: { id },
+        data: {
+          status,
+          ...(assignedTo !== undefined ? { assignedTo } : {}),
         },
-      },
-    }).catch(() => {});
+      });
+
+      await tx.auditLog.create({
+        data: {
+          userId: user.id,
+          action: "CONTACT_ENQUIRY_STATUS_UPDATED",
+          entityType: "ContactEnquiry",
+          entityId: id,
+          details: {
+            previousStatus: existing.status,
+            newStatus: status,
+            assignedTo,
+          },
+        },
+      });
+
+      return e;
+    });
 
     return NextResponse.json({ success: true, data: { enquiry: updated } });
   } catch (error) {

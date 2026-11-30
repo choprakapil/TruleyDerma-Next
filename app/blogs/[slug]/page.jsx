@@ -13,8 +13,7 @@ import {
   Award,
   ArrowRight,
 } from "lucide-react";
-import { blogs } from "../../../data/blogs";
-import { clinicContact, doctorProfile } from "../../../data/siteContent";
+import { allBlogs as blogs, clinicContact, doctorProfile } from "../../../lib/content";
 import {
   WhatsAppIcon,
   PhoneIcon,

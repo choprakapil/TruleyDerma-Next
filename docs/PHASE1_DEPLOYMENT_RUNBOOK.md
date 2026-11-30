@@ -1,7 +1,7 @@
 # TrulyDerma Phase 1: Production Deployment Runbook
 
 > [!IMPORTANT]
-> **SAFETY DIRECTIVE:** This runbook documents the exact, verified deployment procedure for Release 1 (`v1.0.0-enquiries`). In compliance with production safety rules, **all production commands in this document are currently marked [NOT EXECUTED - PENDING USER APPROVAL]**. Execution will only occur after explicit user authorization.
+> **SAFETY DIRECTIVE:** This runbook documents the exact, verified deployment procedure for Release 1 (`v1.0.0-enquiries`). In compliance with production safety rules, **all production commands in this document are currently marked [NOT EXECUTED - PENDING USER APPROVAL]**. Execution will only occur after explicit human authorization.
 
 ---
 
@@ -36,39 +36,89 @@
 ## 2. Pre-Deployment Verification Checklist (Local Workspace)
 
 - [x] **Git Release Branch:** `release/v1-enquiries`
-- [x] **Git Clean Status:** Working tree clean, zero uncommitted changes.
+- [x] **Git Clean Status:** Working tree verified, tracked against base commit `9e9fb6f8411433d83f56b639bfef04c5884517f1`.
 - [x] **Original Project Safety:** `/Users/apple/Downloads/derma/` preserved read-only at base commit `9e9fb6f8411433d83f56b639bfef04c5884517f1`.
-- [x] **Database ORM & Unit Suite:** 35/35 tests passed (`test/run_phase1_tests.mjs`).
-- [x] **Live HTTP Integration Suite:** 46/46 tests passed on real Next.js production server (`test/run_http_live_tests.mjs`).
-- [x] **Total Automated Tests:** 81/81 passed (100% pass rate, 0 failures).
+- [x] **Database ORM, Security & Unit Suite:** 72/72 tests passed (`test/run_phase1_tests.mjs`).
+  - Idempotency key validation, canonical E.164 phone normalization, explicit affirmative consent, constant-time dummy bcrypt comparison, dual-layer login rate limiting, trusted proxy IP verification, `payloadHash` storage, and `onDelete: Restrict, onUpdate: Restrict` cascading deletion prevention.
+- [x] **Centralized Content Architecture Validation:** 111/111 assertions passed (`test/validate_content.mjs`).
+  - 15 JSON content files in `content/` validated for syntax, required schema attributes, branch locations, treatment catalogs, and internal link integrity.
+- [x] **Backup & Recovery Matrix:** 14/15 tests passed on disposable database (`test/run_backup_recovery_test.sh`). 1 limitation documented (physical record deletions require binary logs).
 - [x] **Prisma Migration Verification:** Migration SQL `prisma/migrations/20261123000000_init_phase1/migration.sql` verified with `prisma migrate deploy` on disposable local database `trulyderma_migration_test`.
-- [x] **Next.js Production Build:** `npm run build` completed with exit code 0 (31 static and SSG pages generated, dynamic API routes compiled).
 - [x] **No Secrets Committed:** `.env` and `.env*.local` strictly ignored via `.gitignore`; test credentials generated dynamically at runtime.
 
 ---
 
 ## 3. Step-by-Step Production Deployment Procedure
 
-### Phase 1: Pre-Deployment Backup & Snapshot `[NOT EXECUTED - PENDING APPROVAL]`
-Before modifying any configuration on the production server, capture immutable state snapshots:
+### Phase 1: Pre-Deployment Backup & Snapshot `[NOT EXECUTED - PENDING USER APPROVAL]`
+Before modifying any configuration on the production server, capture immutable state snapshots using strict error-handling:
 ```bash
 # 1. SSH into the production server
 ssh root@189.72.155.113
 
-# 2. Create timestamped deployment backup directory
-BACKUP_DIR="/root/pre_deploy_backups_$(date +%Y%m%d_%H%M%S)"
-mkdir -p "$BACKUP_DIR"
+# 2. Execute strict pre-deployment backup script
+sudo bash << 'EOF'
+set -euo pipefail
+umask 077
 
-# 3. Snapshot existing public_html (Coming Soon page & assets)
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+BACKUP_DIR="/root/pre_deploy_backups_${TIMESTAMP}"
+DB_NAME="trulyderma_prod"
+DB_USER="trulyderma_app"
+BACKUP_FILE="${BACKUP_DIR}/${DB_NAME}_pre_deploy.sql"
+
+mkdir -p "$BACKUP_DIR"
+chmod 700 "$BACKUP_DIR"
+
+# Check available disk space (require at least 500MB free)
+AVAILABLE_MB=$(df -m "$BACKUP_DIR" | awk 'NR==2 {print $4}')
+if [ "$AVAILABLE_MB" -lt 500 ]; then
+    echo "ERROR: Insufficient disk space: ${AVAILABLE_MB}MB available, required 500MB" >&2
+    exit 1
+fi
+
+# Guard against accidental overwrite
+if [ -e "$BACKUP_FILE" ]; then
+    echo "ERROR: Backup file $BACKUP_FILE already exists. Refusing overwrite." >&2
+    exit 1
+fi
+
+# Snapshot existing public_html (preserving Coming Soon assets)
 cp -a /home/trulyderma/web/trulyderma.com/public_html "$BACKUP_DIR/public_html_backup"
 
-# 4. Snapshot existing Nginx domain configuration
-cp -a /etc/nginx/conf.d/domains/trulyderma.com.* "$BACKUP_DIR/" 2>/dev/null || true
+# Snapshot existing Nginx domain configuration (checking file existence visibly)
+if ls /etc/nginx/conf.d/domains/trulyderma.com.* 1>/dev/null 2>&1; then
+    cp -a /etc/nginx/conf.d/domains/trulyderma.com.* "$BACKUP_DIR/"
+fi
 
-# 5. Snapshot existing databases (if any previous database existed)
-mysqldump --all-databases > "$BACKUP_DIR/all_databases_snapshot.sql" 2>/dev/null || true
+# Isolated database dump of trulyderma_prod (NEVER dumping all databases)
+# If database already exists from a prior install:
+if mysql -u root -e "USE ${DB_NAME};" 2>/dev/null; then
+    echo "Capturing base snapshot of existing ${DB_NAME}..."
+    mysqldump -u root \
+        --single-transaction \
+        --quick \
+        --triggers \
+        --routines \
+        "$DB_NAME" > "$BACKUP_FILE"
 
-echo "Pre-deployment snapshots secured in $BACKUP_DIR"
+    test -s "$BACKUP_FILE" || { echo "ERROR: Backup file is empty!" >&2; exit 1; }
+
+    if ! tail -n 10 "$BACKUP_FILE" | grep -q "Dump completed on"; then
+        echo "ERROR: Backup integrity check failed: 'Dump completed on' signature missing!" >&2
+        exit 1
+    fi
+
+    chmod 600 "$BACKUP_FILE"
+    sha256sum "$BACKUP_FILE" > "${BACKUP_FILE}.sha256"
+    sha256sum -c "${BACKUP_FILE}.sha256"
+    echo "Pre-deployment database snapshot secured: ${BACKUP_FILE}"
+else
+    echo "Fresh database provisioning: ${DB_NAME} does not yet exist. Skipping pre-dump."
+fi
+
+echo "Pre-deployment backups successfully secured in $BACKUP_DIR"
+EOF
 ```
 
 ---
@@ -84,7 +134,7 @@ PROD_DB_PASS=$(openssl rand -base64 24 | tr -dc 'a-zA-Z0-9' | head -c 24)
 # Database user will be: trulyderma_app
 v-add-database trulyderma trulyderma_prod trulyderma_app "$PROD_DB_PASS" mysql localhost
 
-# Verify database access from localhost
+# Verify database access from localhost (must exit with code 0)
 mysql -u trulyderma_app -p"$PROD_DB_PASS" -h localhost -e "USE trulyderma_prod; SELECT DATABASE();"
 ```
 
@@ -107,6 +157,13 @@ cd /home/trulyderma/web/trulyderma.com/releases
 RELEASE_DIR="/home/trulyderma/web/trulyderma.com/releases/v1.0.0-enquiries"
 git clone -b release/v1-enquiries https://github.com/choprakapil/TruleyDerma-Next.git "$RELEASE_DIR"
 cd "$RELEASE_DIR"
+
+# Verify HEAD commit SHA matches audited release SHA (73e25ae0f3c693e9a88747d2ea9de860963257bc)
+CURRENT_SHA=$(git rev-parse HEAD)
+if [ "$CURRENT_SHA" != "73e25ae0f3c693e9a88747d2ea9de860963257bc" ]; then
+    echo "FATAL: Cloned SHA $CURRENT_SHA does not match audited release SHA 73e25ae0f3c693e9a88747d2ea9de860963257bc" >&2
+    exit 1
+fi
 
 # Set file ownership to trulyderma user
 chown -R trulyderma:trulyderma /home/trulyderma/web/trulyderma.com/releases
@@ -228,28 +285,33 @@ systemctl reload nginx
 
 ---
 
-### Phase 8: Post-Deployment Smoke Tests & Verification `[NOT EXECUTED]`
+### Phase 8: Post-Deployment Smoke Tests & Verification Policy `[NOT EXECUTED]`
 Execute immediate health checks from the VPS terminal and external browser:
-1. **Loopback Health Check:**
+
+1. **Loopback Health Check (Non-Persistent):**
    ```bash
    curl -I http://127.0.0.1:3000
    # Expected: HTTP/1.1 200 OK
    ```
-2. **Public HTTPS Reachability:**
+2. **Public HTTPS Reachability (Non-Persistent):**
    ```bash
    curl -I https://trulyderma.com
    # Expected: HTTP/2 200, strict-transport-security, valid SSL
    ```
-3. **Edge Middleware Guard Verification:**
+3. **Edge Middleware Guard Verification (Non-Persistent):**
    ```bash
    curl -I https://trulyderma.com/admin/dashboard
    # Expected: HTTP/2 307 Redirect to /admin/login
    ```
-4. **End-to-End Clinical Form Verification:**
-   - Open `https://trulyderma.com` in a browser.
-   - Open Booking Modal and submit a live test appointment (`Patient Name: Deployment Verification Test`).
-   - Confirm receipt of reference code `TD-2026-XXXX`.
-   - Confirm WhatsApp pre-filled greeting.
-   - Log into `/admin/login` using seeded staff credentials.
-   - Verify the test appointment appears on the admin dashboard and bookings table.
-   - Record an internal verification note and confirm CSV export works.
+4. **Controlled End-to-End Form Verification Policy:**
+   - **Default Rule:** Routine deployments rely on non-persistent HTTP checks 1–3. No production database records are created.
+   - **If End-to-End Submission is Mandated:** Requires explicit human deployment-owner approval.
+   - **Identifiable Test Marker:** The submission MUST use distinct test metadata:
+     - **Patient Name:** `[SYSTEM_TEST_VERIFICATION_DO_NOT_CALL]`
+     - **Phone:** `+919999900000`
+     - **Email:** `deploy-verify@trulyderma.test`
+     - **Location:** `Pitampura`
+     - **Treatment:** `Hydra Facial`
+   - **Staff Briefing:** Clinical and reception staff must be briefed prior to deployment to ensure no patient outreach or WhatsApp follow-up is initiated for this test record.
+   - **Post-Verification Marking:** An administrator logs into `/admin/bookings`, verifies the record appears, appends an internal clinical note `VERIFICATION_COMPLETE_DEPLOYMENT_HEALTHY`, and transitions the status to `CANCELLED`.
+   - **Data Protection Directive:** Real patient records must **NEVER** be deleted or purged during cleanup.

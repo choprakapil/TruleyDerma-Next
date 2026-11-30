@@ -1,0 +1,687 @@
+{
+  "hub": {
+    "meta": {
+      "title": "All Treatments | Truly Derma Clinic Delhi",
+      "description": "Explore 18 authentic skin, hair, laser, and fat loss treatments offered by Dr. Megha Aggarwal at Truly Derma Clinic in New Delhi."
+    },
+    "hero": {
+      "badge": "EXPLORE ALL SERVICES",
+      "title": "Skin, Hair, Laser & Fat Loss Treatments",
+      "subtitle": "Explore our range of treatments tailored to give you healthy, glowing skin and confident hair, led by Dr. Megha Aggarwal in New Delhi."
+    },
+    "guarantee": {
+      "badge": "OUR PROMISE",
+      "title": "100% Safe, Proven Medical Results",
+      "text": "Every treatment uses certified equipment, strict safety standards, and expert doctor care tailored to your skin."
+    }
+  },
+  "categories": [
+    {
+      "id": "skin",
+      "name": "Skin",
+      "title": "Skin Treatments",
+      "slug": "skin",
+      "tagline": "Rejuvenating, glow-enhancing & clinical skin therapies",
+      "description": "From Hydra Facials and Medi Facials to Photo Facials and Mesotherapy, experience deep pore cleansing, pigmentation reduction, and natural skin glow.",
+      "image": "/images/treatments/hydra-facial.png",
+      "bgBanner": "/banners/banner-facial.orig.jpg",
+      "badge": "6 Treatments",
+      "treatments": [
+        {
+          "name": "Mesotherapy",
+          "slug": "mesotherapy",
+          "tag": "Nutrient Infusion",
+          "image": "/images/treatments/mesotherapy.png",
+          "description": "Vitamins, amino acids & growth factor micro-infusion for skin renewal & hair loss."
+        },
+        {
+          "name": "Hydra Facial",
+          "slug": "hydra-facial",
+          "tag": "Vortex Hydration",
+          "image": "/images/treatments/hydra-facial.png",
+          "description": "Vortex exfoliation, gentle extraction & deep hyaluronic serum hydration."
+        },
+        {
+          "name": "Medi Facial",
+          "slug": "medi-facial",
+          "tag": "Doctor Curated",
+          "image": "/images/treatments/medi-facial.png",
+          "description": "Customized medical-grade facials for acne, pigmentation & luminous glow."
+        },
+        {
+          "name": "Party Pop Facial",
+          "slug": "party-pop-facial",
+          "tag": "Instant Glow",
+          "image": "/images/treatments/party-pop-facial.png",
+          "description": "Fun, refreshing facial for instant radiance, lip renewal & pre-event glow."
+        },
+        {
+          "name": "Photo Facial",
+          "slug": "photo-facial",
+          "tag": "Light Therapy",
+          "image": "/images/treatments/photo-facial.png",
+          "description": "Specialized light wavelengths targeting sun damage, age spots & fine lines."
+        },
+        {
+          "name": "Under-Eye Dark Circle",
+          "slug": "under-eye-dark-circle",
+          "tag": "Eye Rejuvenation",
+          "image": "/images/treatments/under-eye-dark-circle.png",
+          "description": "Vanishing dark circles & eye shadows while restoring brightness and tone."
+        }
+      ]
+    },
+    {
+      "id": "hair",
+      "name": "Hair",
+      "title": "Hair Treatments",
+      "slug": "hair",
+      "tagline": "Advanced hair regrowth, laser reduction & scalp wellness",
+      "description": "Permanent 4D laser hair reduction, PRP hair rejuvenation, FUE hair transplants, and scalp detox therapies tailored to restore hair density.",
+      "image": "/images/treatments/laser-hair-reduction.png",
+      "bgBanner": "/banners/banner-laser.orig.jpg",
+      "badge": "4 Treatments",
+      "treatments": [
+        {
+          "name": "Laser Hair Reduction",
+          "slug": "laser-hair-reduction",
+          "tag": "FDA Approved",
+          "image": "/images/treatments/laser-hair-reduction.png",
+          "description": "FDA approved 4D Tec LASER with 4 wavelengths for smooth, hair-free skin."
+        },
+        {
+          "name": "Hair Rejuvenation",
+          "slug": "hair-rejuvenation",
+          "tag": "PRP & Follicle Growth",
+          "image": "/images/treatments/hair-rejuvenation.png",
+          "description": "PRP & growth factors to stimulate hair follicles, control fall & revitalize scalp."
+        },
+        {
+          "name": "Hair Transplant",
+          "slug": "hair-transplant",
+          "tag": "Permanent FUE",
+          "image": "/images/treatments/hair-transplant.png",
+          "description": "Transformative FUE follicle transplantation for full, permanent hair."
+        },
+        {
+          "name": "Hair Detox Therapy",
+          "slug": "hair-detox-therapy",
+          "tag": "Scalp Purification",
+          "image": "/images/treatments/hair-detox-therapy.jpg",
+          "description": "Deep scalp cleanse removing toxic buildup & restoring scalp balance."
+        }
+      ]
+    },
+    {
+      "id": "fat-loss",
+      "name": "Fat Loss",
+      "title": "Non-Surgical Fat Loss",
+      "slug": "fat-loss",
+      "tagline": "Target stubborn fat pockets safely with zero surgery",
+      "description": "Safe, non-surgical body contouring treatments designed to help you achieve your desired shape with zero surgery and zero downtime.",
+      "image": "/images/treatments/fat-loss.png",
+      "bgBanner": "/images/after-contour.jpg",
+      "badge": "1 Treatment",
+      "treatments": [
+        {
+          "name": "Non-Surgical Fat Loss & Contouring",
+          "slug": "fat-loss",
+          "tag": "Zero Surgery",
+          "image": "/images/treatments/fat-loss.png",
+          "description": "Safe body contouring targeting stubborn fat deposits with zero downtime."
+        }
+      ]
+    },
+    {
+      "id": "laser",
+      "name": "Laser Treatment",
+      "title": "Laser Treatments",
+      "slug": "laser",
+      "tagline": "FDA cleared Q-Switch laser toning & carbon peel",
+      "description": "Advanced photoacoustic Q-Switch Nd:YAG laser toning to shatter deep melanin, remove pigmentation, and refine skin texture with zero downtime.",
+      "image": "/images/treatments/laser-toning.png",
+      "bgBanner": "/banners/banner-laser.jpg",
+      "badge": "1 Treatment",
+      "treatments": [
+        {
+          "name": "Laser Toning",
+          "slug": "laser-toning",
+          "tag": "Melasma & Pigment Removal",
+          "image": "/images/treatments/laser-toning.png",
+          "description": "Q-Switch laser and carbon peel to improve tone, texture, melasma & acne scars."
+        }
+      ]
+    }
+  ],
+  "treatments": [
+    {
+      "id": "mesotherapy",
+      "slug": "mesotherapy",
+      "name": "Mesotherapy",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Nutrient Injection for Hair Loss & Skin Rejuvenation",
+      "tagline": "Nutrient Injection into Mesoderm for Hair Loss & Skin Rejuvenation",
+      "badge": "Cellular Nutrition",
+      "description": "In today’s fast-paced world, hair thinning and baldness are becoming increasingly common due to stress and lifestyle factors. Mesotherapy emerges as a popular solution, offering a fruitful treatment for hair loss, alopecia, and male-pattern baldness caused by hormonal imbalances. Unlike topical treatments like Minoxidil, our mesotherapy treatment yields superior results. This painless procedure involves injecting a specialised solution into the scalp’s mesoderm layer, including vitamins, amino acids, and growth factors. It can also be performed on various parts of the body, including the face, neck, and hands to improve skin texture, tone, and overall appearance.",
+      "heroImage": "/images/treatments/mesotherapy.png",
+      "sessionDuration": "30 - 60 Mins",
+      "downtime": "None",
+      "suitableFor": "Hair Thinning, Alopecia, Male-Pattern Baldness, Facial Skin Texture, Dull Tone",
+      "highlights": [
+        "Painless micro-injection into the targeted mesoderm layer",
+        "Formulated with vitamins, amino acids, and vital growth factors",
+        "Yields superior results compared to standard topical treatments",
+        "Versatile therapy for scalp, face, neck, and hands"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Target Area Mapping",
+          "description": "Physician maps the treatment zone on scalp or face."
+        },
+        {
+          "step": 2,
+          "title": "Mesoderm Delivery",
+          "description": "Painless delivery of specialized vitamin, amino acid, and peptide cocktail."
+        },
+        {
+          "step": 3,
+          "title": "Scalp / Skin Calming",
+          "description": "Soothing application to enhance absorption and patient comfort."
+        }
+      ],
+      "preCareTips": [
+        "Cleanse hair or skin on morning of treatment"
+      ],
+      "postCareTips": [
+        "Avoid washing hair or face for 6 hours post treatment"
+      ]
+    },
+    {
+      "id": "hydra-facial",
+      "slug": "hydra-facial",
+      "name": "Hydra Facial",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Deep Pore Cleanse & Glass Skin Glow",
+      "tagline": "Exfoliation, Extraction, and Hydration Using Specialized Vortex Technology",
+      "badge": "Most Popular",
+      "description": "Our Hydrafacial combines exfoliation, extraction, and hydration using specialized vortex technology. It removes dead skin cells, clears pores, and extracts impurities, revealing a smoother complexion. Plus, it infuses nourishing serums for intense hydration, improving skin tone, reducing fine lines, and giving you a youthful glow. It is a popular non-invasive treatment that helps to refresh the skin. You can see a noticeable improvement in your skin, texture, and tone immediately after the treatment.",
+      "heroImage": "/images/treatments/hydra-facial.png",
+      "sessionDuration": "45 Mins",
+      "downtime": "No downtime",
+      "suitableFor": "Dead Skin Cells, Clogged Pores, Impurities, Fine Lines, Dehydration, Dull Tone",
+      "highlights": [
+        "Cleanse and exfoliate",
+        "Painless vacuum suction unclogs pores and blackheads",
+        "Infuses nourishing hyaluronic acid and antioxidant serums",
+        "Noticeable improvement in glass-skin texture immediately"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Cleanse and exfoliate",
+          "description": "Uncovers a new layer of skin with gentle exfoliation and relaxing resurfacing."
+        },
+        {
+          "step": 2,
+          "title": "Extract & Hydrate",
+          "description": "Removes debris from pores with painless vortex suction while delivering intense moisturizers."
+        },
+        {
+          "step": 3,
+          "title": "Fuse & Protect",
+          "description": "Saturates the skin’s surface with antioxidants and peptides to maximize your glow."
+        }
+      ],
+      "preCareTips": [
+        "Discontinue topical retinoids 48 hours before treatment"
+      ],
+      "postCareTips": [
+        "Avoid washing face with hot water for 6 hours",
+        "Wear sunscreen daily"
+      ]
+    },
+    {
+      "id": "medi-facial",
+      "slug": "medi-facial",
+      "name": "Medi Facial",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Customized Doctor Facial for Acne & Glow",
+      "tagline": "Customized Medical-Grade Facials Tailored for Specific Skin Conditions",
+      "badge": "Doctor Formulated",
+      "description": "At our clinic, we offer customized medi facials to refresh your skin. We use medical-grade ingredients to address particular conditions such as acne, hyperpigmentation, and ageing, leaving you with a luminous complexion. Results can be long-lasting, especially with a consistent skincare routine and periodic maintenance facials.",
+      "heroImage": "/images/treatments/medi-facial.png",
+      "sessionDuration": "50 Mins",
+      "downtime": "No downtime",
+      "suitableFor": "Active Acne, Hyperpigmentation, Ageing Skin, Dullness, Environmental Pollution",
+      "highlights": [
+        "Customized after thorough polarized dermoscopy diagnosis",
+        "Pharmaceutical-grade medical active ingredients",
+        "Targets stubborn acne, sun damage, and premature ageing",
+        "Leaves you with a luminous, calm, long-lasting complexion"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Skin Assessment",
+          "description": "Doctor evaluates skin condition and customizes the treatment formula."
+        },
+        {
+          "step": 2,
+          "title": "Medical-Grade Exfoliation",
+          "description": "Gentle medical exfoliation to remove cellular debris without irritation."
+        },
+        {
+          "step": 3,
+          "title": "Active Serum Ionization",
+          "description": "Pharmaceutical-grade active ingredients penetrated deep into skin layers."
+        }
+      ],
+      "preCareTips": [
+        "No waxing or threading 3 days prior"
+      ],
+      "postCareTips": [
+        "Avoid swimming or heavy sauna for 24 hours"
+      ]
+    },
+    {
+      "id": "party-pop-facial",
+      "slug": "party-pop-facial",
+      "name": "Party Pop Facial",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Red Carpet Instant Radiant Glow",
+      "tagline": "Fun and Refreshing Facial Treatment Designed for an Instant Radiant Glow",
+      "badge": "Instant Glow",
+      "description": "It is a fun and refreshing facial treatment. Designed to leave you with a radiant glow, it is perfect for any occasion. Details may vary depending on the person and individual outcomes needed, but the focus is on skin cleansing analysis, exfoliation, resurfacing, hydration, brightening, radiance boost, lip treatment, massage, and relaxation, with some final touches and additional enhancement, depending on personal goals.",
+      "heroImage": "/images/treatments/party-pop-facial.png",
+      "sessionDuration": "45 Mins",
+      "downtime": "No downtime",
+      "suitableFor": "Pre-Event Radiance, Parties, Weddings, Dull Complexion, Dry Lips",
+      "highlights": [
+        "Designed for an instant, photo-ready radiant glow",
+        "Exfoliation, resurfacing, and deep hydration in one session",
+        "Includes brightening boost, lip rejuvenation, and relaxing massage",
+        "Perfect for any occasion with zero recovery time"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Skin Cleansing Analysis",
+          "description": "Evaluation of skin needs and gentle purification."
+        },
+        {
+          "step": 2,
+          "title": "Exfoliation & Resurfacing",
+          "description": "Buffs away dull surface cells to uncover fresh glow."
+        },
+        {
+          "step": 3,
+          "title": "Hydration & Radiance Boost",
+          "description": "Infusion of brightening actives, lip treatment, and massage."
+        }
+      ],
+      "preCareTips": [
+        "Schedule 1-2 days before your big event"
+      ],
+      "postCareTips": [
+        "Makeup can be worn right after!"
+      ]
+    },
+    {
+      "id": "photo-facial",
+      "slug": "photo-facial",
+      "name": "Photo Facial",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Targeting Sun Damage, Age Spots & Redness",
+      "tagline": "Targeting Sun Damage, Age Spots, Redness & Fine Lines with Specialized Light",
+      "badge": "Clinical Phototherapy",
+      "description": "Our Photofacial treatment is designed to target and diminish the signs of sun damage, age spots, redness, and fine lines. Using specialized light wavelengths, we precisely penetrate the skin’s surface, stimulating collagen production and promoting cellular renewal. It requires little to no recovery time. You can resume normal activities immediately after the treatment. When done correctly, minimal risks are involved.",
+      "heroImage": "/images/treatments/photo-facial.png",
+      "sessionDuration": "35 Mins",
+      "downtime": "Little to no recovery time",
+      "suitableFor": "Sun Damage, Age Spots, Facial Redness, Fine Lines, Dull Skin",
+      "highlights": [
+        "Specialized light wavelengths penetrate the skin's surface safely",
+        "Targets sun damage, age spots, redness, and fine lines",
+        "Stimulates collagen production and cellular renewal",
+        "Little to no recovery time — resume normal activities immediately"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Protective Cleansing",
+          "description": "Skin cleansing and application of optical protective shields."
+        },
+        {
+          "step": 2,
+          "title": "Calibrated Light Delivery",
+          "description": "Targeted light pulses treat pigmentation and redness."
+        },
+        {
+          "step": 3,
+          "title": "Cooling Application",
+          "description": "Post-treatment soothing balm and mineral sun protection."
+        }
+      ],
+      "preCareTips": [
+        "Avoid direct sun exposure or tanning beds for 2 weeks prior"
+      ],
+      "postCareTips": [
+        "Strict SPF 50+ application is mandatory"
+      ]
+    },
+    {
+      "id": "laser-toning",
+      "slug": "laser-toning",
+      "name": "Laser Toning",
+      "category": "Laser Treatment",
+      "categoryKey": "laser",
+      "plainHeadline": "Pigmentation, Melasma & Sun Tan Removal",
+      "tagline": "Advanced Q-Switch LASER & Carbon Peel for Sunspots, Melasma & Acne Scars",
+      "badge": "Clinical Gold Standard",
+      "description": "In LASER toning, we employ advanced techniques like Q-Switch LASER and Carbon Peel to improve your skin’s tone and texture by targeting issues like sunspots, freckles, melasma, and acne scars. It is a non-invasive cosmetic procedure. The heat that is generated by the LASER helps with collagen production and breaks down pigment particles. It needs little to no recovery time, and it is effective in reducing acne, blemishes, and other types of scarring. Very short pulses of high energy are delivered to the skin, absorbed by pigments in the skin, breaking them down into smaller particles and gradually removing them. You can see a noticeable improvement in pigmentation and skin texture only after a few sessions.",
+      "heroImage": "/images/treatments/laser-toning.png",
+      "sessionDuration": "40 Mins",
+      "downtime": "Little to no recovery time (Zero peeling)",
+      "suitableFor": "Sunspots, Freckles, Melasma, Acne Scars, Blemishes, Uneven Pigmentation",
+      "highlights": [
+        "Advanced Q-Switch LASER and Hollywood Carbon Peel techniques",
+        "Sub-nanosecond photoacoustic shockwaves shatter pigment particles",
+        "Stimulates deep collagen production and shrinks open pores",
+        "Safe for Indian skin types without burning or hyperpigmentation"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Skin Preparation",
+          "description": "Cleansing and optional carbon lotion application for Hollywood peel."
+        },
+        {
+          "step": 2,
+          "title": "Q-Switch Laser Pulses",
+          "description": "Short pulses of high energy shatter pigment particles painlessly."
+        },
+        {
+          "step": 3,
+          "title": "Calming Barrier Finish",
+          "description": "Hydrating serum and sun protection applied to treated area."
+        }
+      ],
+      "preCareTips": [
+        "Avoid harsh scrubs 48 hours prior"
+      ],
+      "postCareTips": [
+        "Do not rub skin; use mild cleanser and sunscreen"
+      ]
+    },
+    {
+      "id": "under-eye-dark-circle",
+      "slug": "under-eye-dark-circle",
+      "name": "Under-Eye Dark Circle",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Vanishing Under-Eye Dark Circles & Brightness Restoration",
+      "tagline": "Vanishing Under-Eye Dark Circles & Restoring Brightness to the Eye Area",
+      "badge": "Clinic Speciality",
+      "description": "Vanishing under-eye dark circles is one of our specialities. Using advanced treatments and techniques, we address the root causes of dark circles to restore brightness to your under-eye area. Under the eye dark circles or shadows, while typically not a sign of a serious medical condition, can affect one’s appearance and self-confidence. Dark circles can have various causes, including genetics, ageing, fatigue, allergies, etc. Treatment options range from topical creams and cosmetic procedures to lifestyle modifications aimed at reducing pigment and improving skin texture. At Truly Derma Clinic, we prioritize patient safety, comfort, and satisfaction.",
+      "heroImage": "/images/treatments/under-eye-dark-circle.png",
+      "sessionDuration": "35 Mins",
+      "downtime": "Zero downtime",
+      "suitableFor": "Under-Eye Dark Circles, Shadows, Fatigue Eyes, Pigment Accumulation, Fine Wrinkles",
+      "highlights": [
+        "Vanishing dark circles is one of Truly Derma's clinical specialities",
+        "Addresses root causes: genetics, ageing, fatigue, and vascular pooling",
+        "Reduces dark pigment while improving delicate periorbital skin texture",
+        "Personalized care prioritizing patient safety, comfort, and satisfaction"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Periorbital Diagnosis",
+          "description": "Physician evaluates vascular vs. pigmented root causes of dark circles."
+        },
+        {
+          "step": 2,
+          "title": "Targeted Depigmentation",
+          "description": "Safe clinical active formulations to disperse pigment accumulation."
+        },
+        {
+          "step": 3,
+          "title": "Rejuvenating Eye Hydration",
+          "description": "Soothing eye contour therapy restoring brightness and elasticity."
+        }
+      ],
+      "preCareTips": [
+        "Arrive with clean, makeup-free eye area"
+      ],
+      "postCareTips": [
+        "Keep periorbital skin well moisturized"
+      ]
+    },
+    {
+      "id": "laser-hair-reduction",
+      "slug": "laser-hair-reduction",
+      "name": "Laser Hair Reduction",
+      "category": "Hair",
+      "categoryKey": "hair",
+      "plainHeadline": "Painless Laser Hair Reduction",
+      "tagline": "FDA Approved 4D Tec LASER with 4 Wavelengths for Smooth, Hair-Free Skin",
+      "badge": "FDA Approved",
+      "description": "Looking for smooth, hair-free skin? Our FDA approved 4D Tec LASER with 4 wavelengths ensures lasting results for all skin types. Our skilled professionals curate treatments for your specific needs, whether your face, underarms, legs, or bikini line. This method targets dark-coarse hair while leaving the skin undamaged, and in comparison to other hair removal methods, it is less painful. Using precise LASER energy, we disable hair follicles, offering a quick, painless procedure with no downtime.",
+      "heroImage": "/images/treatments/laser-hair-reduction.png",
+      "sessionDuration": "30 - 60 Mins",
+      "downtime": "No downtime",
+      "suitableFor": "Unwanted Hair on Face, Underarms, Arms, Legs, Bikini Line, Back, Full Body",
+      "highlights": [
+        "FDA approved 4D Tec LASER featuring 4 synchronized wavelengths",
+        "Sub-zero sapphire contact cooling for a painless experience",
+        "Permanently disables hair follicles across all Indian skin types",
+        "Quick, smooth, significantly less painful procedure with zero downtime"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Consultation & Area Prep",
+          "description": "Assessment of skin and hair type, followed by gentle grid marking."
+        },
+        {
+          "step": 2,
+          "title": "4D Tec Laser Application",
+          "description": "Contact cooling tip glides across skin delivering precise laser energy."
+        },
+        {
+          "step": 3,
+          "title": "Post-Laser Soothing",
+          "description": "Application of soothing cream to ensure complete comfort."
+        }
+      ],
+      "preCareTips": [
+        "Shave area 24 hours prior; do not wax or pluck for 3 weeks"
+      ],
+      "postCareTips": [
+        "Avoid hot showers and direct sun for 24 hours"
+      ]
+    },
+    {
+      "id": "hair-rejuvenation",
+      "slug": "hair-rejuvenation",
+      "name": "Hair Rejuvenation",
+      "category": "Hair",
+      "categoryKey": "hair",
+      "plainHeadline": "Hair Fall Control & Scalp Revitalization",
+      "tagline": "Stimulating Hair Follicles, Growth & Scalp Revitalization with PRP Therapy",
+      "badge": "Follicle Revival",
+      "description": "At our clinic, we offer hair rejuvenation treatments to help you achieve luscious, healthy locks. Using advanced techniques and specialized products, our hair rejuvenation treatment stimulates hair follicles, promotes hair growth, and revitalizes your scalp. Whether you’re dealing with hair loss or simply want to enhance the health and vitality of your hair, our customized treatments can help you achieve the beautiful hair you’ve always wanted. Losing 10-100 strands of hair daily is normal, but if you’re noticing excessive shedding, it’s advisable to consult for PRP treatment for hair loss. At our clinic, we draw your blood, process it, and inject it into the scalp to stimulate hair growth. This treatment is beneficial for individuals going through thinning or sparse hair and is suitable for both men and women.",
+      "heroImage": "/images/treatments/hair-rejuvenation.png",
+      "sessionDuration": "60 Mins",
+      "downtime": "No downtime",
+      "suitableFor": "Excessive Hair Shedding, Thinning Hair, Sparse Patches, Dull Scalp Vitality",
+      "highlights": [
+        "PRP and growth factor concentrate therapies for hair loss",
+        "Draws, concentrates, and injects autologous biostimulatory factors into scalp",
+        "Beneficial for thinning crown or widening parting in both men and women",
+        "Customized treatment plans with microscopic dermoscopy progress monitoring"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Scalp Health Assessment",
+          "description": "Physician evaluates shedding pattern and hair density."
+        },
+        {
+          "step": 2,
+          "title": "PRP Processing",
+          "description": "Blood sample processed in specialized centrifuge to concentrate platelets."
+        },
+        {
+          "step": 3,
+          "title": "Targeted Scalp Injection",
+          "description": "Painless micro-injection into scalp areas needing hair revival."
+        }
+      ],
+      "preCareTips": [
+        "Wash hair on morning of treatment; stay well hydrated"
+      ],
+      "postCareTips": [
+        "Do not wash hair for 12 hours post treatment"
+      ]
+    },
+    {
+      "id": "hair-transplant",
+      "slug": "hair-transplant",
+      "name": "Hair Transplant",
+      "category": "Hair",
+      "categoryKey": "hair",
+      "plainHeadline": "Natural Lifetime Hair Restoration",
+      "tagline": "Transformative Advanced Follicular Transplantation for Full, Lush, Permanent Hair",
+      "badge": "Permanent Results",
+      "description": "We offer a transformative solution for those seeking to restore fullness and confidence to their hair! Our skilled aestheticians specialize in this advanced procedure, transplanting healthy hair follicles to areas of thinning or balding. Whether you’re dealing with male pattern baldness, thinning hair, or receding hairlines, our hair transplantation treatment can help you achieve the full, lush hair you desire. Typically, the back or sides of the scalp go to the balding or thinner areas. Transplanted hair growth typically begins within a few weeks after the surgery, and over several months, the transplanted hair grows thicker, fuller, and more permanent. Patients can achieve natural-looking results that last for years to come.",
+      "heroImage": "/images/treatments/hair-transplant.png",
+      "sessionDuration": "4 - 6 Hours (Day Procedure)",
+      "downtime": "2 - 3 Days Rest",
+      "suitableFor": "Male Pattern Baldness, Receding Hairlines, Crown Balding, Thinning Scalp",
+      "highlights": [
+        "Transplanting healthy permanent follicles from genetic donor zone",
+        "Individual micro-motor Follicular Unit Extraction (FUE)",
+        "Artistic hairline design complementing facial symmetry",
+        "Transplanted hair grows permanently and can be cut, styled, and washed naturally"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Consultation & Hairline Design",
+          "description": "Designing natural hairline matching facial harmony and donor density."
+        },
+        {
+          "step": 2,
+          "title": "Follicle Harvesting",
+          "description": "Painless extraction of healthy follicular units from donor area."
+        },
+        {
+          "step": 3,
+          "title": "Precision Implantation",
+          "description": "Follicles placed with exact natural angle and depth for seamless density."
+        }
+      ],
+      "preCareTips": [
+        "Stop blood thinners and smoking 1 week before as advised"
+      ],
+      "postCareTips": [
+        "Follow post-op wash protocol with clinic spray solution"
+      ]
+    },
+    {
+      "id": "hair-detox-therapy",
+      "slug": "hair-detox-therapy",
+      "name": "Hair Detox Therapy",
+      "category": "Hair",
+      "categoryKey": "hair",
+      "plainHeadline": "Scalp Deep Cleanse & Dandruff Defense",
+      "tagline": "Deeply Cleansing & Fortifying Hair and Scalp, Removing Buildup & Impurities",
+      "badge": "Scalp Purification",
+      "description": "Hair detox therapy treatment is designed to deeply cleanse and fortify your hair and scalp, removing impurities and buildup to reveal healthy locks. Whether you’re dealing with product buildup or environmental pollutants, or just want to give your hair a reset, our hair detox therapy is the perfect solution. The combination of deep cleansing shampoo, stimulating massages, nourishing conditions, and hair detox therapy can help restore balance and vitality to your scalp and hair.",
+      "heroImage": "/images/treatments/hair-detox-therapy.jpg",
+      "sessionDuration": "45 Mins",
+      "downtime": "No downtime",
+      "suitableFor": "Product Buildup, Environmental Pollutants, Itchy Scalp, Dandruff, Oily Roots",
+      "highlights": [
+        "Deeply cleanses and fortifies hair follicles and scalp tissue",
+        "Removes stubborn product buildup and environmental toxic pollutants",
+        "Stimulating scalp massage with medical-grade conditioning",
+        "Restores natural scalp microbiome balance, vitality, and freshness"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Scalp Buildup Assessment",
+          "description": "Evaluating scalp congestion and pollutant accumulation."
+        },
+        {
+          "step": 2,
+          "title": "Deep Cleansing Shampoo",
+          "description": "Purifying wash to strip away toxic residues and product buildup."
+        },
+        {
+          "step": 3,
+          "title": "Stimulating Massage & Conditioning",
+          "description": "Scalp therapy restoring micro-circulation and hair shaft vitality."
+        }
+      ],
+      "preCareTips": [
+        "No specific prep needed"
+      ],
+      "postCareTips": [
+        "Maintain clean scalp with gentle sulfate-free shampoo"
+      ]
+    },
+    {
+      "id": "fat-loss",
+      "slug": "fat-loss",
+      "name": "Non-Surgical Fat Loss & Contouring",
+      "category": "Fat Loss",
+      "categoryKey": "fat-loss",
+      "plainHeadline": "Non-Surgical Fat Loss & Body Contouring",
+      "tagline": "Result-Oriented Treatments Targeting Stubborn Fat Deposits & Sculpting Physique",
+      "badge": "Physique Contouring",
+      "description": "Looking to reduce stubborn fat pockets and contour your body? We offer safe, non-surgical body sculpting and contouring treatments designed to help you achieve your desired shape with zero surgery and zero downtime.",
+      "heroImage": "/images/treatments/fat-loss.png",
+      "sessionDuration": "50 - 60 Mins",
+      "downtime": "No downtime",
+      "suitableFor": "Stubborn Fat Pockets, Tummy Pouch, Love Handles, Thighs, Upper Arms, Double Chin",
+      "highlights": [
+        "Result-oriented fat loss treatments for stubborn localized fat pockets",
+        "Cryolipolysis and ultrasound cavitation destroy stubborn fat cells",
+        "Helps you contour your physique safely without surgery or incisions",
+        "Painless walk-in, walk-out procedure with zero recovery downtime"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Physique & Target Zone Mapping",
+          "description": "Assessment of stubborn fat deposits and aesthetic goals."
+        },
+        {
+          "step": 2,
+          "title": "Targeted Fat Reduction Session",
+          "description": "Application of specialized non-invasive contouring technology."
+        },
+        {
+          "step": 3,
+          "title": "Metabolic Firming & Guidance",
+          "description": "Post-session firming and personalized advice to maximize results."
+        }
+      ],
+      "preCareTips": [
+        "Drink 1-2 liters of water before the session"
+      ],
+      "postCareTips": [
+        "Increase daily water intake to help lymphatic clearance"
+      ]
+    }
+  ]
+}

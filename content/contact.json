@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "title": "Contact Truly Derma Clinic | Pitampura & Rajouri Garden, Delhi",
+    "description": "Get in touch with Truly Derma Clinic. Book appointments or visit our clinics in Pitampura and Rajouri Garden, New Delhi."
+  },
+  "hero": {
+    "badge": "CONTACT TRULY DERMA",
+    "title": "Contact Our Clinics",
+    "subtitle": "Visit our clinics in Pitampura or Rajouri Garden, or contact us to book your consultation."
+  },
+  "branches": [
+    {
+      "id": "pitampura",
+      "slug": "pitampura",
+      "city": "Pitampura, Delhi",
+      "name": "Pitampura Clinic",
+      "fullName": "Truly Derma Clinic — Pitampura",
+      "address": "1st Floor, Building 46, Harsh Vihar, Above AU Small Finance Bank, Pitampura, New Delhi, PinCode :- 110034",
+      "shortAddress": "1st Floor, Building 46, Harsh Vihar, Pitampura, New Delhi - 110034",
+      "landmark": "Above AU Small Finance Bank, Harsh Vihar",
+      "pincode": "110034",
+      "phone": "+91 75910 55566",
+      "mapQuery": "Harsh+Vihar+Pitampura+New+Delhi",
+      "mapEmbedUrl": "https://maps.google.com/?q=Truly+Derma+Clinic+Pitampura",
+      "metroStation": "Pitampura / Kohat Enclave (Red Line)",
+      "parking": "Dedicated patient parking in front of premises"
+    },
+    {
+      "id": "rajouri-garden",
+      "slug": "rajouri-garden",
+      "city": "Rajouri Garden, Delhi",
+      "name": "Rajouri Garden Clinic",
+      "fullName": "Truly Derma Clinic — Rajouri Garden",
+      "address": "J2/16, Basement, Rajouri Garden, New Delhi, PinCode :- 110027",
+      "shortAddress": "J2/16, Basement, Rajouri Garden, New Delhi - 110027",
+      "landmark": "Near Main Market / J-Block",
+      "pincode": "110027",
+      "phone": "+91 75910 55566",
+      "mapQuery": "J2/16+Rajouri+Garden+New+Delhi",
+      "mapEmbedUrl": "https://maps.google.com/?q=Truly+Derma+Clinic+Rajouri+Garden",
+      "metroStation": "Rajouri Garden Metro (Blue & Pink Line interchange)",
+      "parking": "Dedicated patient parking in front of premises"
+    }
+  ],
+  "phoneLines": [
+    "+91 75910 55566"
+  ],
+  "whatsappDisplay": "+91 75910 55566",
+  "whatsappUrl": "https://wa.me/917591055566?text=Hello%20Truly%20Derma%2C%20I%20would%20like%20to%20book%20a%20consultation",
+  "email": "hello@trulyderma.com",
+  "hours": "Mon - Sat: 10:30 AM - 7:30 PM | Sunday: By Appointment",
+  "bookingForm": {
+    "title": "Schedule Your Consultation",
+    "subtitle": "Our team will contact you shortly to confirm your clinic location and timing.",
+    "fields": {
+      "name": "Full Name",
+      "phone": "Mobile / WhatsApp Number",
+      "email": "Email Address (Optional)",
+      "branch": "Select Clinic Location",
+      "service": "Select Treatment / Concern",
+      "preferredDate": "Preferred Date",
+      "message": "Any specific concern or question for Dr. Megha",
+      "submit": "Confirm Appointment Request"
+    },
+    "servicesDropdown": [
+      "Skin Consultation & Digital Dermoscopy",
+      "TD Glowtech 360° Facial",
+      "Medical Hydra Facial",
+      "Q-Switch Laser Toning & Melasma Removal",
+      "Laser Hair Reduction",
+      "PRP / GFC Hair Rejuvenation",
+      "Hair Transplant Consultation",
+      "Dermapen 4™ Acne Scar Revision",
+      "Botox & Facial Contouring",
+      "Lip Filler & Augmentation",
+      "Non-Surgical Fat Loss",
+      "Semi-Permanent Makeup"
+    ]
+  }
+}

@@ -6,30 +6,68 @@ import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
 
+// Standard pre-computed 12-round bcrypt hash used for constant-time comparisons
+// to defeat timing-attack based user enumeration on nonexistent or inactive accounts.
+const DUMMY_HASH = "$2a$12$e8rGgX1O.hM1F5C0aYmSg.4p1mK1qU9x6x0F4x8b3w4Z7y1K9v0W6";
+const MAX_BODY_BYTES = 100 * 1024; // 100KB payload limit
+
 export async function POST(request) {
   try {
-    // 1. IP extraction via trusted proxy & Login Rate Limiting (5 attempts / 60 seconds)
+    // 1. IP extraction via trusted proxy
     const ipAddress = getClientIp(request);
 
-    const rateCheck = checkRateLimit(`login_${ipAddress}`, 5, 60000);
-    if (!rateCheck.allowed) {
+    // IP-Level Rate Limiting (5 attempts / 60 seconds)
+    const ipRateCheck = checkRateLimit(`login_ip_${ipAddress}`, 5, 60000);
+    if (!ipRateCheck.allowed) {
       return NextResponse.json(
         {
           success: false,
           error: {
             code: "RATE_LIMIT_EXCEEDED",
-            message: "Too many failed login attempts. Please wait 60 seconds before trying again.",
+            message: "Too many failed login attempts from this network. Please wait 60 seconds before trying again.",
           },
         },
         {
           status: 429,
-          headers: { "Retry-After": String(rateCheck.retryAfter) },
+          headers: { "Retry-After": String(ipRateCheck.retryAfter) },
         }
       );
     }
 
-    const body = await request.json();
+    // 2. Request Body Size Enforcement (100KB) & Malformed JSON Protection
+    const rawBody = await request.text();
+    const bodySize = Buffer.byteLength(rawBody, "utf8");
 
+    if (bodySize > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "PAYLOAD_TOO_LARGE",
+            message: "Request payload exceeds the maximum allowed limit of 100KB.",
+          },
+        },
+        { status: 413 }
+      );
+    }
+
+    let body;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "MALFORMED_JSON",
+            message: "Malformed JSON syntax in request body.",
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    // 3. Schema Validation
     const validationResult = loginSchema.safeParse(body);
     if (!validationResult.success) {
       return NextResponse.json(
@@ -45,12 +83,35 @@ export async function POST(request) {
     }
 
     const { email, password } = validationResult.data;
+    const normalizedEmail = email.toLowerCase();
 
+    // 4. Account-Aware Rate Limiting (5 attempts / 60 seconds per targeted email)
+    const accountRateCheck = checkRateLimit(`login_account_${normalizedEmail}`, 5, 60000);
+    if (!accountRateCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "RATE_LIMIT_EXCEEDED",
+            message: "Too many failed login attempts for this account. Please wait 60 seconds before trying again.",
+          },
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(accountRateCheck.retryAfter) },
+        }
+      );
+    }
+
+    // 5. User Lookup & Timing-Attack Mitigation
     const user = await prisma.adminUser.findUnique({
-      where: { email: email.toLowerCase() },
+      where: { email: normalizedEmail },
     });
 
     if (!user || !user.isActive) {
+      // Execute genuine bcrypt comparison against dummy hash to ensure constant response time
+      await verifyPassword(password, DUMMY_HASH);
+
       return NextResponse.json(
         {
           success: false,
@@ -63,6 +124,7 @@ export async function POST(request) {
       );
     }
 
+    // 6. Verify Password
     const isMatch = await verifyPassword(password, user.passwordHash);
     if (!isMatch) {
       // Log failed attempt without logging password or tokens
@@ -74,7 +136,9 @@ export async function POST(request) {
           details: { email: user.email },
           ipAddress,
         },
-      }).catch(() => {});
+      }).catch((err) => {
+        console.error("CRITICAL: Audit log failure for failed login attempt:", err?.message || err);
+      });
 
       return NextResponse.json(
         {
@@ -88,7 +152,7 @@ export async function POST(request) {
       );
     }
 
-    // Create session & HTTP-only cookie
+    // 7. Create session & HTTP-only cookie
     await createSession(user.id);
 
     // Audit log successful login
@@ -100,7 +164,9 @@ export async function POST(request) {
         entityId: user.id,
         ipAddress,
       },
-    }).catch(() => {});
+    }).catch((err) => {
+      console.error("CRITICAL: Audit log failure for successful login:", err?.message || err);
+    });
 
     return NextResponse.json({
       success: true,

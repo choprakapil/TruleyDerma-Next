@@ -14,7 +14,7 @@ import {
   Flame,
 } from "lucide-react";
 import { WhatsAppIcon, PhoneIcon, CalendarIcon } from "../ui/LuxuryIcons";
-import { siteNavigation, clinicContact, treatmentCategories } from "../../data/siteContent";
+import { siteNavigation, clinicContact, treatmentCategories } from "../../lib/content";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -138,7 +138,7 @@ export default function Navbar() {
 
             {/* WhatsApp Direct Chat */}
             <a
-              href={`https://wa.me/${clinicContact.whatsappNumber || "918076926982"}?text=${encodeURIComponent(
+              href={`https://wa.me/${clinicContact.whatsapp || "917591055566"}?text=${encodeURIComponent(
                 "Hello Truly Derma, I would like to enquire about your treatments."
               )}`}
               target="_blank"
@@ -163,7 +163,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href={`https://wa.me/${clinicContact.whatsappNumber || "918076926982"}?text=${encodeURIComponent(
+              href={`https://wa.me/${clinicContact.whatsapp || "917591055566"}?text=${encodeURIComponent(
                 "Hello Truly Derma, I would like to enquire about your treatments."
               )}`}
               target="_blank"

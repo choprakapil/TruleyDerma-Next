@@ -24,7 +24,7 @@ import {
   doctorProfile,
   clinicContact,
   siteMeta,
-} from "../../data/siteContent";
+} from "../../lib/content";
 import { useBooking } from "../providers/BookingContext";
 import WhyChooseUs from "../sections/WhyChooseUs";
 import TestimonialsMarquee from "../sections/TestimonialsMarquee";
@@ -374,15 +374,15 @@ export default function AboutUsClient() {
         <div className="p-8 sm:p-14 rounded-3xl bg-gradient-to-r from-blush-600 via-[#A45D71] to-blush-700 text-white text-center space-y-5 shadow-2xl relative overflow-hidden">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md text-rose-100 text-xs font-semibold tracking-widest uppercase border border-white/20">
             <SparklesIcon className="w-3.5 h-3.5" />
-            <span>Private Consultations Available</span>
+            <span>{about?.cta?.badge || "Private Consultations Available"}</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-normal tracking-tight">
-            Begin Your Dermatological Journey With Dr. Megha
+            {about?.cta?.title || "Begin Your Skin & Hair Journey With Dr. Megha"}
           </h2>
 
           <p className="text-xs sm:text-sm text-rose-100/90 max-w-xl mx-auto font-light leading-relaxed">
-            Personalized treatment plans tailored to your skin and hair biology. Visit our luxury suites in {branches.map((b) => b.name).join(" or ")}, Delhi.
+            {about?.cta?.subtitle || "Personalized treatment plans tailored to your skin and hair biology."} Visit our luxury suites in {branches.map((b) => b.name).join(" or ")}, Delhi.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">

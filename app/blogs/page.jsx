@@ -9,7 +9,7 @@ import {
   Search,
   CheckCircle2,
 } from "lucide-react";
-import { allBlogs, pagesContent, doctorProfile, clinicContact } from "../../data/siteContent";
+import { allBlogs, pagesContent, doctorProfile, clinicContact } from "../../lib/content";
 import {
   WhatsAppIcon,
   AwardMedalIcon,

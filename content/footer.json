@@ -1,0 +1,66 @@
+{
+  "footerLinks": {
+    "navigation": [
+      {
+        "name": "Home",
+        "href": "/"
+      },
+      {
+        "name": "About Us",
+        "href": "/about-us"
+      },
+      {
+        "name": "Treatments",
+        "href": "/treatments"
+      },
+      {
+        "name": "Blogs",
+        "href": "/blogs"
+      },
+      {
+        "name": "Contact Us",
+        "href": "/contact"
+      }
+    ],
+    "treatments": [
+      {
+        "name": "Hydra Facial",
+        "href": "/treatments/hydra-facial"
+      },
+      {
+        "name": "Laser Hair Reduction",
+        "href": "/treatments/laser-hair-reduction"
+      },
+      {
+        "name": "Hair Rejuvenation",
+        "href": "/treatments/hair-rejuvenation"
+      },
+      {
+        "name": "Laser Toning",
+        "href": "/treatments/laser-toning"
+      },
+      {
+        "name": "Non-Surgical Fat Loss",
+        "href": "/treatments/fat-loss"
+      }
+    ],
+    "legal": [
+      {
+        "name": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "name": "Terms of Service",
+        "href": "/terms-of-service"
+      }
+    ]
+  },
+  "copyright": "© 2026 Truly Derma Clinic. All Rights Reserved.",
+  "disclaimer": "Disclaimer: The information provided on this website is for educational and informational purposes only and does not constitute medical advice. Results vary from patient to patient based on individual physiological responses.",
+  "socials": {
+    "facebook": "https://www.facebook.com/p/Truly-Derma-100092376566785/",
+    "instagram": "https://www.instagram.com/trulydermabydrmeghhaa/",
+    "instagramHandle": "@trulydermabydrmeghhaa",
+    "whatsapp": "https://wa.me/917591055566"
+  }
+}

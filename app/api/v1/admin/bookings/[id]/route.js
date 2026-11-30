@@ -69,28 +69,32 @@ export async function PATCH(request, { params }) {
       );
     }
 
-    const updated = await prisma.booking.update({
-      where: { id },
-      data: {
-        status,
-        ...(assignedTo !== undefined ? { assignedTo } : {}),
-      },
-    });
-
-    // Create Audit Log
-    await prisma.auditLog.create({
-      data: {
-        userId: user.id,
-        action: "BOOKING_STATUS_UPDATED",
-        entityType: "Booking",
-        entityId: id,
-        details: {
-          previousStatus: existing.status,
-          newStatus: status,
-          assignedTo,
+    // Atomic Transaction: Update Booking Status + Mandatory Audit Record
+    const updated = await prisma.$transaction(async (tx) => {
+      const b = await tx.booking.update({
+        where: { id },
+        data: {
+          status,
+          ...(assignedTo !== undefined ? { assignedTo } : {}),
         },
-      },
-    }).catch(() => {});
+      });
+
+      await tx.auditLog.create({
+        data: {
+          userId: user.id,
+          action: "BOOKING_STATUS_UPDATED",
+          entityType: "Booking",
+          entityId: id,
+          details: {
+            previousStatus: existing.status,
+            newStatus: status,
+            assignedTo,
+          },
+        },
+      });
+
+      return b;
+    });
 
     return NextResponse.json({ success: true, data: { booking: updated } });
   } catch (error) {

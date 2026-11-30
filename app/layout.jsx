@@ -6,7 +6,7 @@ import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import StickyCTA from "../components/layout/StickyCTA";
 import ScrollProgressBar from "../components/ui/ScrollProgressBar";
-import { clinicContact, doctorProfile, siteMeta } from "../data/siteContent";
+import { clinicContact, doctorProfile, siteMeta } from "../lib/content";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],

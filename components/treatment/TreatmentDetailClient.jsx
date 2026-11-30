@@ -11,7 +11,7 @@ import {
   WhatsAppIcon,
 } from "../ui/LuxuryIcons";
 import { useBooking } from "../providers/BookingContext";
-import { clinicContact, doctorProfile } from "../../data/siteContent";
+import { clinicContact, doctorProfile } from "../../lib/content";
 import { TreatmentDetailLuxuryBg } from "../ui/LuxuryBackgrounds";
 
 export default function TreatmentDetailClient({ treatment, relatedTreatments }) {

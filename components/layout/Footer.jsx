@@ -14,7 +14,7 @@ import {
   FacebookIcon,
   ClockIcon,
 } from "../ui/LuxuryIcons";
-import { clinicContact, doctorProfile, siteNavigation } from "../../data/siteContent";
+import { clinicContact, doctorProfile, siteNavigation } from "../../lib/content";
 import { SingleBloom, FloralBranch } from "../ui/BotanicalMotifs";
 import FloatingPetals from "../ui/FloatingPetals";
 import FlowingRosePetals from "../ui/FlowingRosePetals";

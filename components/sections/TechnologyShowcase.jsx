@@ -1,7 +1,7 @@
 "use client";
 
 import { DigitalSkinScanIcon, ResonanceChipIcon, CryoSealIcon, SparklesIcon, CheckCircleIcon } from "../ui/LuxuryIcons";
-import { clinicInfo, pagesContent } from "../../data/siteContent";
+import { clinicInfo, pagesContent } from "../../lib/content";
 import { SlideDown, StaggerContainer, StaggerItemSlide } from "../ui/MotionWrappers";
 import { SingleBloom } from "../ui/BotanicalMotifs";
 

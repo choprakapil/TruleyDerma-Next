@@ -1,12 +1,24 @@
 import { NextResponse } from "next/server";
+import crypto from "crypto";
 import prisma from "@/lib/prisma";
 import { bookingSubmissionSchema } from "@/lib/validations";
 import { generateReferenceCode } from "@/lib/referenceCode";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { readJsonBody } from "@/lib/readJsonBody";
+import { clinicContact, messagesContent } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
+const MAX_BODY_BYTES = 100 * 1024; // 100KB payload limit
+
 export async function POST(request) {
+  let idempotencyKey = null;
+  let payloadHash = null;
+  const clinicWhatsAppNumber = clinicContact?.whatsapp || messagesContent?.whatsApp?.clinicNumber || "917591055566";
+  const waText = (refCode) =>
+    messagesContent?.whatsApp?.bookingMessage?.replace("{referenceCode}", refCode) ||
+    `Hello Truly Derma Clinic, I have submitted an appointment consultation request on your website. My Reference Code is: ${refCode}.`;
+
   try {
     // 1. Client IP & Trusted Proxy Extraction
     const ipAddress = getClientIp(request);
@@ -29,9 +41,32 @@ export async function POST(request) {
       );
     }
 
-    const body = await request.json();
+    // 2. Enforce the body limit while streaming; never buffer an unbounded body.
+    const parsedBody = await readJsonBody(request, MAX_BODY_BYTES);
+    if (!parsedBody.ok) {
+      return NextResponse.json(
+        { success: false, error: { code: parsedBody.code, message: parsedBody.message } },
+        { status: parsedBody.status }
+      );
+    }
+    const body = parsedBody.data;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json(
+        { success: false, error: { code: "VALIDATION_FAILED", message: "The request body must be a JSON object." } },
+        { status: 400 }
+      );
+    }
 
-    // 2. Server-Side Zod Validation
+    // The header is authoritative when present, but must pass the same UUID validation.
+    const headerKey = request.headers.get("x-idempotency-key");
+    if (headerKey !== null && headerKey !== body.idempotencyKey) {
+      return NextResponse.json(
+        { success: false, error: { code: "INVALID_IDEMPOTENCY_KEY", message: "The idempotency header and body key must match." } },
+        { status: 400 }
+      );
+    }
+
+    // 3. Server-Side Zod Validation (explicit affirmative consent required)
     const validationResult = bookingSubmissionSchema.safeParse(body);
     if (!validationResult.success) {
       const issues = validationResult.error?.issues || validationResult.error?.errors || [];
@@ -53,15 +88,13 @@ export async function POST(request) {
 
     const data = validationResult.data;
 
-    // 3. Honeypot Anti-Spam Check (Tarpit / Shadow Drop)
-    // If bot filled the hidden honeypot input, simulate success without writing to database
+    // 4. Honeypot Anti-Spam Check (Tarpit / Shadow Drop)
     if (data.honeypot && data.honeypot.trim().length > 0) {
       return NextResponse.json(
         {
           success: true,
           data: {
             referenceCode: generateReferenceCode("TD"),
-            patientName: data.patientName,
             status: "NEW",
           },
         },
@@ -69,41 +102,57 @@ export async function POST(request) {
       );
     }
 
-    // 4. Duplicate Submission Guard (Deduplicate submissions within 10s window)
-    const recentDuplicate = await prisma.booking.findFirst({
-      where: {
-        phone: data.phone,
-        treatmentName: data.treatmentName,
-        createdAt: { gte: new Date(Date.now() - 10000) },
-      },
+    // 5. Client Idempotency Key & Canonical Payload Hash
+    const clientKey = headerKey ?? body.idempotencyKey;
+    idempotencyKey = clientKey;
+
+    const canonicalPayload = {
+      patientName: data.patientName,
+      phone: data.phone,
+      email: data.email || null,
+      branchName: data.branchName,
+      treatmentName: data.treatmentName,
+      preferredDate: data.preferredDate || null,
+      timeSlot: data.timeSlot || null,
+      concerns: data.concerns || null,
+    };
+    payloadHash = crypto
+      .createHash("sha256")
+      .update(JSON.stringify(canonicalPayload))
+      .digest("hex");
+
+    // Check for prior submission with identical idempotency key
+    const existingBooking = await prisma.booking.findUnique({
+      where: { idempotencyKey },
     });
 
-    // 5. Format WhatsApp message text
-    const clinicWhatsAppNumber = "919999086100";
-    const waText = (refCode) =>
-      `*Consultation Request — Truly Derma Clinic*\n\n` +
-      `🔖 *Ref ID:* ${refCode}\n` +
-      `👤 *Patient:* ${data.patientName}\n` +
-      `📞 *Phone:* ${data.phone}\n` +
-      `🏥 *Clinic Location:* ${data.branchName}\n` +
-      `✨ *Treatment:* ${data.treatmentName}\n` +
-      `📅 *Preferred Date:* ${data.preferredDate || "Earliest Available"}\n` +
-      `⏰ *Time Slot:* ${data.timeSlot || "Not specified"}\n` +
-      (data.concerns ? `📝 *Notes:* ${data.concerns}\n\n` : `\n`) +
-      `_Saved & verified via Truly Derma Online Portal_`;
+    if (existingBooking) {
+      // If same key but different payload -> HTTP 409 Conflict
+      if (existingBooking.payloadHash && existingBooking.payloadHash !== payloadHash) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: {
+              code: "IDEMPOTENCY_KEY_REUSE_WITH_DIFFERENT_PAYLOAD",
+              message: "This idempotency key has already been used with different booking details.",
+            },
+          },
+          { status: 409 }
+        );
+      }
 
-    if (recentDuplicate) {
+      // If same key and identical payload -> HTTP 200 Duplicate Response
       return NextResponse.json(
         {
           success: true,
           data: {
-            id: recentDuplicate.id,
-            referenceCode: recentDuplicate.referenceCode,
-            patientName: recentDuplicate.patientName,
-            status: recentDuplicate.status,
+            id: existingBooking.id,
+            referenceCode: existingBooking.referenceCode,
+            patientName: existingBooking.patientName,
+            status: existingBooking.status,
             isDuplicate: true,
             whatsAppContinuationUrl: `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(
-              waText(recentDuplicate.referenceCode)
+              waText(existingBooking.referenceCode)
             )}`,
           },
         },
@@ -111,42 +160,66 @@ export async function POST(request) {
       );
     }
 
-    // 6. Generate unique reference code
-    let referenceCode = generateReferenceCode("TD");
-    let exists = await prisma.booking.findUnique({ where: { referenceCode } });
-    while (exists) {
-      referenceCode = generateReferenceCode("TD");
-      exists = await prisma.booking.findUnique({ where: { referenceCode } });
+    // 6. Bounded Reference Code Generation (max 5 attempts)
+    let referenceCode = null;
+    const MAX_REF_RETRIES = 5;
+    for (let attempt = 1; attempt <= MAX_REF_RETRIES; attempt++) {
+      const candidate = generateReferenceCode("TD");
+      const exists = await prisma.booking.findUnique({ where: { referenceCode: candidate } });
+      if (!exists) {
+        referenceCode = candidate;
+        break;
+      }
     }
 
-    // 7. Store in database
-    const booking = await prisma.booking.create({
-      data: {
-        referenceCode,
-        patientName: data.patientName,
-        phone: data.phone,
-        email: data.email || null,
-        branchName: data.branchName,
-        treatmentName: data.treatmentName,
-        preferredDate: data.preferredDate || null,
-        timeSlot: data.timeSlot || null,
-        concerns: data.concerns || null,
-        consent: data.consent,
-        status: "NEW",
-        source: "WEBSITE_BOOKING_MODAL",
-      },
-    });
+    if (!referenceCode) {
+      console.error("CRITICAL: Failed to generate a unique booking reference code after 5 attempts");
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "REFERENCE_CODE_GENERATION_FAILED",
+            message: "Unable to allocate a unique booking reference. Please try submitting again.",
+          },
+        },
+        { status: 500 }
+      );
+    }
 
-    // 8. Log audit entry (sanitized metadata only)
-    await prisma.auditLog.create({
-      data: {
-        action: "PUBLIC_BOOKING_CREATED",
-        entityType: "Booking",
-        entityId: booking.id,
-        details: { referenceCode, branch: data.branchName },
-        ipAddress,
-      },
-    }).catch(() => {});
+    // 7. Atomic Transaction: Persist Booking + Mandatory Audit Record
+    // If audit logging fails, the transaction rolls back cleanly
+    const booking = await prisma.$transaction(async (tx) => {
+      const created = await tx.booking.create({
+        data: {
+          referenceCode,
+          idempotencyKey,
+          payloadHash,
+          patientName: data.patientName,
+          phone: data.phone,
+          email: data.email || null,
+          branchName: data.branchName,
+          treatmentName: data.treatmentName,
+          preferredDate: data.preferredDate || null,
+          timeSlot: data.timeSlot || null,
+          concerns: data.concerns || null,
+          consent: data.consent,
+          status: "NEW",
+          source: "WEBSITE_BOOKING_MODAL",
+        },
+      });
+
+      await tx.auditLog.create({
+        data: {
+          action: "PUBLIC_BOOKING_CREATED",
+          entityType: "Booking",
+          entityId: created.id,
+          details: { referenceCode, branch: data.branchName },
+          ipAddress,
+        },
+      });
+
+      return created;
+    });
 
     return NextResponse.json(
       {
@@ -164,7 +237,60 @@ export async function POST(request) {
       { status: 201 }
     );
   } catch (error) {
-    // Sanitize log output to prevent logging PII or internal stack
+    // 8. Concurrent Race Condition Handler: Catch Database Unique Constraint Collision
+    if (error?.code === "P2002") {
+      const targetStr = String(error?.meta?.target || "") + " " + String(error?.message || "");
+
+      if (idempotencyKey && targetStr.includes("idempotencyKey")) {
+        const concurrentBooking = await prisma.booking.findUnique({
+          where: { idempotencyKey },
+        });
+        if (concurrentBooking) {
+          if (concurrentBooking.payloadHash && concurrentBooking.payloadHash !== payloadHash) {
+            return NextResponse.json(
+              {
+                success: false,
+                error: {
+                  code: "IDEMPOTENCY_KEY_REUSE_WITH_DIFFERENT_PAYLOAD",
+                  message: "This idempotency key has already been used with different booking details.",
+                },
+              },
+              { status: 409 }
+            );
+          }
+          return NextResponse.json(
+            {
+              success: true,
+              data: {
+                id: concurrentBooking.id,
+                referenceCode: concurrentBooking.referenceCode,
+                patientName: concurrentBooking.patientName,
+                status: concurrentBooking.status,
+                isDuplicate: true,
+                whatsAppContinuationUrl: `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(
+                  waText(concurrentBooking.referenceCode)
+                )}`,
+              },
+            },
+            { status: 200 }
+          );
+        }
+      }
+
+      if (targetStr.includes("referenceCode")) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: {
+              code: "REFERENCE_CODE_COLLISION",
+              message: "A reference code collision occurred. Please retry your submission.",
+            },
+          },
+          { status: 500 }
+        );
+      }
+    }
+
     console.error("Booking API error:", error?.message || "Internal error");
     return NextResponse.json(
       {

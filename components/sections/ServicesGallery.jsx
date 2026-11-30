@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { ClockIcon, ShieldCheckIcon, CalendarIcon } from "../ui/LuxuryIcons";
-import { treatments } from "../../data/treatments";
+import { allTreatments } from "../../lib/content";
 import { useBooking } from "../providers/BookingContext";
 import { Reveal } from "../animation/Reveal";
 import TiltSpotlightCard from "../ui/TiltSpotlightCard";
@@ -30,7 +30,7 @@ export default function ServicesGallery() {
     { id: "laser", label: "Laser Treatments" },
   ];
 
-  const filteredTreatments = treatments.filter((t) => {
+  const filteredTreatments = allTreatments.filter((t) => {
     if (selectedFilter === "all") return true;
     if (selectedFilter === "skin") return t.category === "Skin" || t.categoryKey === "skin";
     if (selectedFilter === "hair") return t.category === "Hair" || t.categoryKey === "hair";

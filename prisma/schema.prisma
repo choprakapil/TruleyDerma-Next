@@ -53,46 +53,52 @@ model AdminSession {
 }
 
 model Booking {
-  id            String        @id @default(uuid())
-  referenceCode String        @unique
-  patientName   String
-  phone         String
-  email         String?
-  branchName    String
-  treatmentName String
-  preferredDate String?
-  timeSlot      String?
-  concerns      String?       @db.Text
-  consent       Boolean       @default(true)
-  source        String        @default("WEBSITE_BOOKING_MODAL")
-  status        BookingStatus @default(NEW)
-  assignedTo    String?
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-  notes         EnquiryNote[]
+  id             String        @id @default(uuid())
+  referenceCode  String        @unique
+  idempotencyKey String?       @unique
+  payloadHash    String?
+  patientName    String
+  phone          String
+  email          String?
+  branchName     String
+  treatmentName  String
+  preferredDate  String?
+  timeSlot       String?
+  concerns       String?       @db.Text
+  consent        Boolean       @default(false)
+  source         String        @default("WEBSITE_BOOKING_MODAL")
+  status         BookingStatus @default(NEW)
+  assignedTo     String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  notes          EnquiryNote[]
 
   @@index([referenceCode])
+  @@index([idempotencyKey])
   @@index([phone])
   @@index([status])
   @@index([createdAt])
 }
 
 model ContactEnquiry {
-  id            String        @id @default(uuid())
-  referenceCode String        @unique
-  name          String
-  phone         String
-  email         String?
-  subject       String?
-  message       String        @db.Text
-  source        String        @default("WEBSITE_CONTACT_PAGE")
-  status        BookingStatus @default(NEW)
-  assignedTo    String?
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-  notes         EnquiryNote[]
+  id             String        @id @default(uuid())
+  referenceCode  String        @unique
+  idempotencyKey String?       @unique
+  payloadHash    String?
+  name           String
+  phone          String
+  email          String?
+  subject        String?
+  message        String        @db.Text
+  source         String        @default("WEBSITE_CONTACT_PAGE")
+  status         BookingStatus @default(NEW)
+  assignedTo     String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  notes          EnquiryNote[]
 
   @@index([referenceCode])
+  @@index([idempotencyKey])
   @@index([phone])
   @@index([status])
   @@index([createdAt])
@@ -101,9 +107,9 @@ model ContactEnquiry {
 model EnquiryNote {
   id               String          @id @default(uuid())
   bookingId        String?
-  booking          Booking?        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  booking          Booking?        @relation(fields: [bookingId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   contactEnquiryId String?
-  contactEnquiry   ContactEnquiry? @relation(fields: [contactEnquiryId], references: [id], onDelete: Cascade)
+  contactEnquiry   ContactEnquiry? @relation(fields: [contactEnquiryId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   adminUserId      String?
   adminUser        AdminUser?      @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
   note             String          @db.Text

@@ -23,94 +23,79 @@ import { useBooking } from "../providers/BookingContext";
 import MagneticButton from "../ui/MagneticButton";
 import { SingleBloom, BotanicalFrameCorner } from "../ui/BotanicalMotifs";
 import { PinnedShowcaseLuxuryBg } from "../ui/LuxuryBackgrounds";
+import { treatmentCategories, allTreatments } from "../../lib/content";
 
-// The 4 Core Treatment Categories from Truly Derma
-const TREATMENT_CATEGORIES = [
-  {
-    id: "skin",
-    number: "01",
-    badge: "7 Treatments",
-    categoryGroup: "Skin & Aesthetics",
-    title: "Skin Treatments",
-    treatmentName: "Skin Treatments",
-    tagline: "Rejuvenating, glow-enhancing & clinical skin therapies",
-    description: "From Hydra Facials and Medi Facials to Photo Facials and Mesotherapy, experience deep pore cleansing, pigmentation reduction, and natural skin glow.",
-    image: "/images/treatments/hydra-facial.png",
-    duration: "45 - 60 min",
-    downtime: "Zero Downtime",
-    idealFor: "Acne, Pigmentation, Dullness, Large Pores & Under-Eye Circles",
-    highlights: [
+// The 4 Core Treatment Categories from Truly Derma (dynamically derived)
+const TREATMENT_CATEGORIES = treatmentCategories.map((cat, idx) => {
+  const count = allTreatments.filter((t) => t.categoryKey === cat.id).length;
+  const groups = {
+    skin: "Skin & Aesthetics",
+    hair: "Hair & Trichology",
+    "fat-loss": "Body Contouring",
+    laser: "Clinical Laser",
+  };
+  const durations = {
+    skin: "45 - 60 min",
+    hair: "45 - 90 min",
+    "fat-loss": "60 min",
+    laser: "30 - 45 min",
+  };
+  const idealFors = {
+    skin: "Acne, Pigmentation, Dullness, Large Pores & Under-Eye Circles",
+    hair: "Hair Thinning, Excessive Shedding, Unwanted Body Hair, Scalp Buildup",
+    "fat-loss": "Stubborn Belly Fat, Love Handles, Thighs & Body Contouring",
+    laser: "Stubborn Melasma, Sun Spots, Tanning & Pigmentation",
+  };
+  const highlightsMap = {
+    skin: [
       "Hydra Facial, Medi Facial & Mesotherapy",
       "Party Pop Facial, Photo Facial & Under-Eye Care",
     ],
-    slug: "skin",
-    targetUrl: "/treatments?category=skin",
-    bookingSlug: "hydra-facial",
-  },
-  {
-    id: "hair",
-    number: "02",
-    badge: "4 Treatments",
-    categoryGroup: "Hair & Trichology",
-    title: "Hair Treatments",
-    treatmentName: "Hair Treatments",
-    tagline: "Advanced hair regrowth, laser reduction & scalp wellness",
-    description: "Permanent 4D laser hair reduction, PRP hair rejuvenation, FUE hair transplants, and scalp detox therapies tailored to restore hair density.",
-    image: "/images/treatments/laser-hair-reduction.png",
-    duration: "45 - 90 min",
-    downtime: "Zero Downtime",
-    idealFor: "Hair Thinning, Excessive Shedding, Unwanted Body Hair, Scalp Buildup",
-    highlights: [
-      "US-FDA Approved 4D Tec Laser Hair Reduction",
+    hair: [
+      "FDA Approved 4D Tec Laser Hair Reduction",
       "PRP Hair Rejuvenation, FUE Transplant & Scalp Detox",
     ],
-    slug: "hair",
-    targetUrl: "/treatments?category=hair",
-    bookingSlug: "laser-hair-reduction",
-  },
-  {
-    id: "fat-loss",
-    number: "03",
-    badge: "1 Treatment",
-    categoryGroup: "Body Contouring",
-    title: "Fat Loss Treatments",
-    treatmentName: "Fat Loss Treatments",
-    tagline: "Target stubborn fat pockets safely with zero surgery",
-    description: "Cryolipolysis and ultrasound cavitation destroying stubborn fat deposits with no incisions, zero surgery, and zero downtime.",
-    image: "/images/treatments/fat-loss.png",
-    duration: "60 min",
-    downtime: "Zero Downtime",
-    idealFor: "Stubborn Belly Fat, Love Handles, Thighs & Body Contouring",
-    highlights: [
+    "fat-loss": [
       "Non-Surgical Cryolipolysis & Cavitation",
       "Non-invasive, painless fat reduction with zero downtime",
     ],
-    slug: "fat-loss",
-    targetUrl: "/treatments/fat-loss",
-    bookingSlug: "fat-loss",
-  },
-  {
-    id: "laser",
-    number: "04",
-    badge: "1 Treatment",
-    categoryGroup: "Clinical Laser",
-    title: "Laser Treatments",
-    treatmentName: "Laser Treatments",
-    tagline: "US-FDA approved Q-Switch laser toning & melasma clearance",
-    description: "Sub-nanosecond photoacoustic laser pulses that shatter deep melanin, clear stubborn melasma, remove sun spots, and refine skin texture.",
-    image: "/images/treatments/laser-toning.png",
-    duration: "30 - 45 min",
-    downtime: "Zero Downtime",
-    idealFor: "Stubborn Melasma, Sun Spots, Tanning & Pigmentation",
-    highlights: [
-      "US-FDA Cleared Q-Switch Nd:YAG Laser",
+    laser: [
+      "FDA Cleared Q-Switch Nd:YAG Laser",
       "Photoacoustic melanin shatter with zero thermal damage",
     ],
-    slug: "laser-toning",
-    targetUrl: "/treatments/laser-toning",
-    bookingSlug: "laser-toning",
-  },
-];
+  };
+  const bookingSlugs = {
+    skin: "hydra-facial",
+    hair: "laser-hair-reduction",
+    "fat-loss": "fat-loss",
+    laser: "laser-toning",
+  };
+  const targetUrls = {
+    skin: "/treatments?category=skin",
+    hair: "/treatments?category=hair",
+    "fat-loss": "/treatments/fat-loss",
+    laser: "/treatments/laser-toning",
+  };
+
+  return {
+    id: cat.id,
+    number: `0${idx + 1}`,
+    badge: `${count} Treatment${count === 1 ? "" : "s"}`,
+    categoryGroup: groups[cat.id] || cat.name,
+    title: cat.title,
+    treatmentName: cat.title,
+    tagline: cat.tagline,
+    description: cat.description,
+    image: cat.image,
+    duration: durations[cat.id] || "45 - 60 min",
+    downtime: "Zero Downtime",
+    idealFor: idealFors[cat.id] || "",
+    highlights: highlightsMap[cat.id] || [],
+    slug: cat.slug || cat.id,
+    targetUrl: targetUrls[cat.id] || `/treatments?category=${cat.id}`,
+    bookingSlug: bookingSlugs[cat.id] || cat.id,
+  };
+});
 
 export default function PinnedShowcase() {
   const containerRef = useRef(null);

@@ -17,17 +17,18 @@ import {
   CalendarIcon,
   WhatsAppIcon,
 } from "../ui/LuxuryIcons";
-import { clinicInfo, pagesContent, clinicContact } from "../../data/siteContent";
+import { clinicInfo, pagesContent, clinicContact } from "../../lib/content";
 
 const HERO_SLIDES = pagesContent.home.hero.slides.map((s) => ({
   ...s,
   alt: s.title,
 }));
 
-const SLIDE_DURATION = 5500; // 5.5 seconds per banner
+const SLIDE_DURATION = pagesContent?.home?.hero?.slideDurationMs || 9000; // Slower duration from dynamic JSON (9 seconds)
 
 export default function HeroSection() {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const heroRef = useRef(null);
   const formRef = useRef(null);
@@ -44,14 +45,15 @@ export default function HeroSection() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Continuous Autoplay Slider (slides continuously without stopping on hover)
+  // Autoplay Slider with pause on hover
   useEffect(() => {
+    if (isPaused) return;
     const timer = setInterval(() => {
       setCurrentSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, SLIDE_DURATION);
 
     return () => clearInterval(timer);
-  }, [currentSlideIndex]);
+  }, [isPaused, currentSlideIndex]);
 
   // Navigate to previous slide
   const handlePrevSlide = () => {
@@ -113,6 +115,8 @@ export default function HeroSection() {
             HERO BANNER CONTAINER (Balanced Proportionate Height & Ken Burns Slider)
             ========================================================================= */}
         <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
           className="relative rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden shadow-[0_20px_60px_rgba(43,19,61,0.18)] border border-gray-100 min-h-[520px] sm:min-h-[560px] lg:min-h-[580px] flex items-center bg-[#17101E]"
         >
           {/* =====================================================================

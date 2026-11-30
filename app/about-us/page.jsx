@@ -1,4 +1,4 @@
-import { pagesContent } from "../../data/siteContent";
+import { pagesContent } from "../../lib/content";
 import AboutUsClient from "../../components/about/AboutUsClient";
 
 export const metadata = {

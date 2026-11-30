@@ -11,7 +11,7 @@ import {
   CheckCircleIcon,
   SparklesIcon,
 } from "../ui/LuxuryIcons";
-import { clinicInfo } from "../../data/clinicInfo";
+import { doctorProfile, clinicInfo } from "../../lib/content";
 import { useBooking } from "../providers/BookingContext";
 import { Reveal, StaggerReveal, StaggerItem } from "../animation/Reveal";
 import CountUp from "../ui/CountUp";
@@ -21,7 +21,7 @@ import { MapPin, Star, ShieldCheck, HeartHandshake, ArrowRight } from "lucide-re
 
 export default function DoctorBio() {
   const { openBooking } = useBooking();
-  const doc = clinicInfo.doctor;
+  const doc = doctorProfile;
   const sectionRef = useRef(null);
 
   const { scrollYProgress } = useScroll({

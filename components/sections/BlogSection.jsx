@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, Clock, ArrowRight, BookOpen } from "lucide-react";
-import { allBlogs, pagesContent } from "../../data/siteContent";
+import { allBlogs, pagesContent } from "../../lib/content";
 import { SlideUp } from "../ui/MotionWrappers";
 import { SingleBloom, FloralBranch } from "../ui/BotanicalMotifs";
 

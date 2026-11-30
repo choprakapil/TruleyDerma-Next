@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FileText, ArrowLeft, ShieldAlert, Award, Phone, Mail, CheckCircle2 } from "lucide-react";
-import { pagesContent, clinicContact } from "../../data/siteContent";
+import { pagesContent, clinicContact } from "../../lib/content";
 import { SingleBloom } from "../../components/ui/BotanicalMotifs";
 import { PhoneIcon } from "../../components/ui/LuxuryIcons";
 

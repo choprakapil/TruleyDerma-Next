@@ -1,0 +1,21 @@
+{
+  "labels": {
+    "bookConsultation": "Book Consultation",
+    "whatsAppConsult": "WhatsApp Consult",
+    "callClinic": "Call Clinic",
+    "exploreTreatments": "Explore Treatments",
+    "viewAllTreatments": "View All Treatments",
+    "viewDetails": "View Details",
+    "learnMore": "Learn More",
+    "backToHome": "Back to Home",
+    "backToTreatments": "Back to All Treatments",
+    "readArticle": "Read Clinical Article"
+  },
+  "badges": {
+    "usFdaApproved": "FDA Approved Technology",
+    "certifiedDermatologist": "Certified Aesthetic Dermatologist",
+    "googleRating": "4.9/5 Rating on Google",
+    "confidential": "100% Confidential Clinical Consultation",
+    "evidenceBased": "Evidence-Based Protocols"
+  }
+}

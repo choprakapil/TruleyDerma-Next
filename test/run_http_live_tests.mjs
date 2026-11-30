@@ -124,10 +124,14 @@ async function runLiveHttpTests() {
       honeypot: "",
     };
 
-    // 2.1 Valid submission
+    // 2.1 Valid submission with Idempotency Key
+    const bookingIdemKey = `live_booking_${crypto.randomBytes(8).toString("hex")}`;
     const bookingRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Idempotency-Key": bookingIdemKey,
+      },
       body: JSON.stringify(validBookingPayload),
     });
 
@@ -143,23 +147,79 @@ async function runLiveHttpTests() {
       bookingData.data?.whatsAppContinuationUrl && bookingData.data.whatsAppContinuationUrl.includes("wa.me"),
       "Booking returns valid WhatsApp continuation URL with reference code"
     );
+    assert(
+      !bookingData.data?.whatsAppContinuationUrl.includes("Ananya"),
+      "WhatsApp URL strictly excludes patient name (Privacy protection)"
+    );
+    assert(
+      !bookingData.data?.whatsAppContinuationUrl.includes("12345"),
+      "WhatsApp URL strictly excludes patient phone (Privacy protection)"
+    );
+    assert(
+      !bookingData.data?.whatsAppContinuationUrl.includes("rejuvenation"),
+      "WhatsApp URL strictly excludes patient medical concerns (Privacy protection)"
+    );
 
     const createdBookingId = bookingData.data?.id;
 
-    // 2.2 Duplicate submission within window (Deduplication safeguard)
+    // 2.2 Duplicate submission with identical idempotency key & payload (Deduplication safeguard)
     const duplicateBookingRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Idempotency-Key": bookingIdemKey,
+      },
       body: JSON.stringify(validBookingPayload),
     });
     assert(
       duplicateBookingRes.status === 200,
-      "POST /api/v1/bookings handles rapid duplicate submission with HTTP 200"
+      "POST /api/v1/bookings handles duplicate idempotency key + identical payload with HTTP 200"
     );
     const duplicateData = await duplicateBookingRes.json();
     assert(
       duplicateData.data?.isDuplicate === true && duplicateData.data.referenceCode === bookingData.data.referenceCode,
       "Duplicate submission returns identical reference code without creating duplicate DB row"
+    );
+
+    // 2.2.1 Same idempotency key with different payload returns HTTP 409 Conflict
+    const conflictingPayload = { ...validBookingPayload, treatmentName: "Laser Toning" };
+    const conflictBookingRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Idempotency-Key": bookingIdemKey,
+      },
+      body: JSON.stringify(conflictingPayload),
+    });
+    assert(
+      conflictBookingRes.status === 409,
+      "POST /api/v1/bookings with reused idempotency key and altered payload returns HTTP 409 Conflict"
+    );
+
+    // 2.2.2 Malformed JSON handling
+    const malformedJsonRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{ not-valid-json: broken ",
+    });
+    assert(
+      malformedJsonRes.status === 400,
+      "POST /api/v1/bookings with malformed JSON body returns HTTP 400"
+    );
+
+    // 2.2.3 Oversized payload protection (>100KB)
+    const oversizedBody = JSON.stringify({
+      ...validBookingPayload,
+      concerns: "X".repeat(110 * 1024),
+    });
+    const oversizedRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: oversizedBody,
+    });
+    assert(
+      oversizedRes.status === 413,
+      "POST /api/v1/bookings exceeding 100KB body size limit returns HTTP 413 Payload Too Large"
     );
 
     // 2.3 Invalid phone rejection
@@ -175,7 +235,58 @@ async function runLiveHttpTests() {
       "Invalid phone returns clean VALIDATION_FAILED code"
     );
 
-    // 2.4 Honeypot bot trap (Tarpit: simulates 201 without writing to DB)
+    // 2.4 Missing consent rejection
+    const noConsentPayload = { ...validBookingPayload };
+    delete noConsentPayload.consent;
+    const noConsentRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(noConsentPayload),
+    });
+    assert(noConsentRes.status === 400, "POST /api/v1/bookings rejects missing consent with HTTP 400");
+
+    // 2.5 Explicit false consent rejection
+    const falseConsentRes = await fetch(`${BASE_URL}/api/v1/bookings`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...validBookingPayload, consent: false }),
+    });
+    assert(falseConsentRes.status === 400, "POST /api/v1/bookings rejects explicit false consent with HTTP 400");
+
+    // 2.6 Live HTTP Concurrent Submission with Idempotency Key
+    const httpIdemKey = `http_idem_${crypto.randomBytes(8).toString("hex")}`;
+    const concurrentPayload = {
+      ...validBookingPayload,
+      phone: "+91 98888 77777",
+      patientName: "Concurrent Test Patient",
+    };
+
+    const [liveResA, liveResB] = await Promise.all([
+      fetch(`${BASE_URL}/api/v1/bookings`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-idempotency-key": httpIdemKey,
+        },
+        body: JSON.stringify(concurrentPayload),
+      }),
+      fetch(`${BASE_URL}/api/v1/bookings`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-idempotency-key": httpIdemKey,
+        },
+        body: JSON.stringify(concurrentPayload),
+      }),
+    ]);
+
+    const liveStatuses = [liveResA.status, liveResB.status].sort();
+    assert(
+      liveStatuses[0] === 200 && liveStatuses[1] === 201,
+      "Live HTTP concurrent submissions: exactly one returns 201 and duplicate returns 200"
+    );
+
+    // 2.7 Honeypot bot trap (Tarpit: simulates 201 without writing to DB)
     const initialBookingCount = await prisma.booking.count();
     const botBookingPayload = {
       ...validBookingPayload,
@@ -211,9 +322,13 @@ async function runLiveHttpTests() {
       honeypot: "",
     };
 
+    const contactIdemKey = `live_contact_${crypto.randomBytes(8).toString("hex")}`;
     const contactApiRes = await fetch(`${BASE_URL}/api/v1/contact-enquiries`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Idempotency-Key": contactIdemKey,
+      },
       body: JSON.stringify(validContactPayload),
     });
 
@@ -236,13 +351,27 @@ async function runLiveHttpTests() {
     });
     assert(missingMessageRes.status === 400, "POST /api/v1/contact-enquiries rejects missing message with HTTP 400");
 
-    // 3.3 Contact enquiry duplicate handling
+    // 3.3 Contact enquiry duplicate handling with same idempotency key
     const duplicateContactRes = await fetch(`${BASE_URL}/api/v1/contact-enquiries`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Idempotency-Key": contactIdemKey,
+      },
       body: JSON.stringify(validContactPayload),
     });
-    assert(duplicateContactRes.status === 200, "Contact enquiry rapid duplicate returns HTTP 200");
+    assert(duplicateContactRes.status === 200, "Contact enquiry duplicate idempotency key + identical payload returns HTTP 200");
+
+    // 3.4 Contact enquiry with same idempotency key and altered payload returns HTTP 409 Conflict
+    const conflictContactRes = await fetch(`${BASE_URL}/api/v1/contact-enquiries`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Idempotency-Key": contactIdemKey,
+      },
+      body: JSON.stringify({ ...validContactPayload, message: "Completely different message payload" }),
+    });
+    assert(conflictContactRes.status === 409, "Contact enquiry with reused key and different payload returns HTTP 409 Conflict");
 
     // ---------------------------------------------------------
     // 4. RATE LIMITING THROTTLING TEST
@@ -265,6 +394,7 @@ async function runLiveHttpTests() {
           phone: "9876543210",
           branchName: "Pitampura",
           treatmentName: "Facial",
+          consent: true,
         }),
       });
 

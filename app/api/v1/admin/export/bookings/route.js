@@ -1,18 +1,9 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { requireAuth } from "@/lib/auth";
+import { sanitizeCsv } from "@/lib/csv";
 
 export const dynamic = "force-dynamic";
-
-function sanitizeCsv(val) {
-  if (val === null || val === undefined) return "";
-  let str = String(val).replace(/"/g, '""');
-  // Prevent CSV Formula Injection
-  if (/^[=\+\-\@\t\r]/.test(str)) {
-    str = "'" + str;
-  }
-  return `"${str}"`;
-}
 
 export async function GET() {
   try {

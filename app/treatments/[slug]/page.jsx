@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { treatments } from "../../../data/treatments";
+import { allTreatments as treatments } from "../../../lib/content";
 import TreatmentDetailClient from "../../../components/treatment/TreatmentDetailClient";
 
 export async function generateStaticParams() {

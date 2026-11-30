@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "About Truly Derma Clinic | Founded by Dr. Megha Aggarwal",
+    "description": "Learn about Truly Derma Clinic, founded by Dr. Megha Aggarwal with 13+ years of aesthetic excellence in Delhi."
+  },
+  "hero": {
+    "badge": "ABOUT TRULY DERMA",
+    "title": "Welcome to Truly Derma Clinic",
+    "subtitle": "Where science meets bespoke aesthetics, founded by Dr. Megha Aggarwal.",
+    "introParagraphs": [
+      "Welcome to Truly Derma Clinic, led by the famous Aesthetician Dr. Megha Aggarwal where our primary focus is on providing comprehensive solutions for skincare, hair care, LASER treatments, and fat loss.",
+      "We believe everyone deserves to feel confident in their skin. Every treatment at Truly Derma is personalized to your individual needs using FDA approved technologies and gentle, non-invasive methods."
+    ]
+  },
+  "missionVision": {
+    "missionTitle": "Our Clinical Mission",
+    "missionText": "To provide safe, ethical, and evidence-based aesthetic and dermatological treatments that celebrate each patient's individuality, delivering noticeable natural results without invasive downtime or compromised safety.",
+    "visionTitle": "Our Vision",
+    "visionText": "To set the highest standard of compassionate, doctor-led clinical aesthetics across India, combining FDA approved technologies with genuine care and natural results.",
+    "coreValues": [
+      {
+        "title": "Patient Safety First",
+        "description": "Every protocol is supervised by certified doctors and experts adhering to board-certified standards."
+      },
+      {
+        "title": "Honest Diagnostics",
+        "description": "No unnecessary treatments. We recommend only what your skin cellularly requires."
+      },
+      {
+        "title": "Modern Technologies",
+        "description": "Continuous investment in FDA cleared machinery and patented European systems."
+      },
+      {
+        "title": "Patient Dignity",
+        "description": "Warm, empathetic care celebrating self-love and empowering personal confidence."
+      }
+    ]
+  },
+  "doctorSpotlight": {
+    "badge": "DIRECT PHYSICIAN LEADERSHIP",
+    "title": "Meet Our Expert: Dr. Megha Aggarwal",
+    "subtitle": "13+ Years Experience • 20,000+ Completed Procedures",
+    "letter": "Welcome to Truly Derma Clinic, where I, Dr. Megha, am dedicated to transforming your skin and hair with over 13 years of experience. Whether you're dealing with pesky breakouts or seeking to renew mature skin, I offer personalized treatments and caring advice to help reveal your natural beauty. Skincare isn't just about the surface; it's about understanding yourself and promoting overall well-being. As your partner, I create a nurturing space where self-love is celebrated. I'm committed to staying updated with the latest advancements in beauty to provide you with the best possible care. If you're ready to start your journey of self-discovery and self-care, let's connect at Truly Derma Clinic in Delhi. Together, we'll help you to shine from the inside out.",
+    "credentials": [
+      "Founder, Truly Derma Clinic",
+      "13+ Years of Aesthetic Excellence",
+      "Pioneer in Advanced Non-Invasive Aesthetics",
+      "FDA Approved Laser & Dermal Protocols"
+    ]
+  },
+  "cta": {
+    "badge": "Private Consultations Available",
+    "title": "Begin Your Skin & Hair Journey With Dr. Megha",
+    "subtitle": "Personalized treatment plans tailored to your skin and hair biology.",
+    "buttonText": "Schedule Your Consultation"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "default": {
+    "name": "Truly Derma Clinic",
+    "shortName": "Truly Derma",
+    "tagline": "Specialized Skin, Hair, Laser, and Fat Loss Treatments by Certified Experts",
+    "taglineAlt": "Transform Your Beauty and Health with Our Expert Treatments",
+    "domain": "https://trulyderma.com",
+    "canonicalUrl": "https://trulyderma.com",
+    "established": 2014,
+    "city": "New Delhi, India",
+    "googleRating": 4.9,
+    "googleReviewCount": "520+",
+    "proceduresCount": "20,000+",
+    "satisfactionRate": "99.4%",
+    "yearsOfExcellence": "13+",
+    "defaultTitle": "Truly Derma Clinic | Dr. Megha Aggarwal | Aesthetic Dermatology Delhi",
+    "defaultDescription": "Leading aesthetic skin and hair clinic founded by Dr. Megha Aggarwal in Pitampura & Rajouri Garden, New Delhi. Specialized in TD Glowtech 360°, Hydra Facial, Laser Toning, FUE Hair Transplant, PRP, and Fat Loss.",
+    "keywords": [
+      "Truly Derma",
+      "Dr Megha Aggarwal",
+      "Dermatologist Delhi",
+      "Skin Clinic Pitampura",
+      "Skin Clinic Rajouri Garden",
+      "TD Glowtech 360",
+      "Hydra Facial Delhi",
+      "Laser Hair Reduction Delhi",
+      "PRP Hair Rejuvenation",
+      "Hair Transplant Delhi",
+      "Q Switch Laser Toning",
+      "Botox Delhi",
+      "Lip Fillers Delhi"
+    ],
+    "copyright": "© 2026 Truly Derma Clinic. All Rights Reserved."
+  },
+  "pages": {
+    "home": {
+      "title": "Truly Derma Clinic | Dr. Megha Aggarwal | Aesthetic Dermatology Delhi",
+      "description": "Leading aesthetic skin and hair clinic founded by Dr. Megha Aggarwal in Pitampura & Rajouri Garden, New Delhi. Specialized in TD Glowtech 360°, Hydra Facial, Laser Toning, FUE Hair Transplant, PRP, and Fat Loss.",
+      "keywords": [
+        "Truly Derma",
+        "Dr Megha Aggarwal",
+        "Dermatologist Delhi",
+        "Skin Clinic Pitampura",
+        "Skin Clinic Rajouri Garden",
+        "TD Glowtech 360",
+        "Hydra Facial Delhi",
+        "Laser Hair Reduction Delhi",
+        "PRP Hair Rejuvenation",
+        "Hair Transplant Delhi",
+        "Q Switch Laser Toning",
+        "Botox Delhi",
+        "Lip Fillers Delhi"
+      ]
+    },
+    "about": {
+      "title": "About Truly Derma Clinic | Founded by Dr. Megha Aggarwal",
+      "description": "Learn about Truly Derma Clinic, founded by Dr. Megha Aggarwal with 13+ years of aesthetic excellence in Delhi."
+    },
+    "contact": {
+      "title": "Contact Truly Derma Clinic | Pitampura & Rajouri Garden, Delhi",
+      "description": "Get in touch with Truly Derma Clinic. Book appointments or visit our clinics in Pitampura and Rajouri Garden, New Delhi."
+    },
+    "treatments": {
+      "title": "All Treatments | Truly Derma Clinic Delhi",
+      "description": "Explore 18 authentic skin, hair, laser, and fat loss treatments offered by Dr. Megha Aggarwal at Truly Derma Clinic in New Delhi."
+    },
+    "blogs": {
+      "title": "Blogs | Truly Derma Clinic",
+      "description": "Read our blogs on skin care, hair restoration, and clinical treatments from Dr. Megha Aggarwal."
+    },
+    "privacyPolicy": {
+      "meta": {
+        "title": "Privacy Policy | Truly Derma Clinic",
+        "description": "Our commitment to patient confidentiality, medical data protection, and clinical privacy."
+      },
+      "title": "Privacy Policy",
+      "lastUpdated": "October 2026",
+      "sections": [
+        {
+          "heading": "1. Patient Medical Confidentiality",
+          "text": "Truly Derma Clinic adheres strictly to medical privacy guidelines and HIPAA/Indian Medical Council confidentiality standards. Any medical history, diagnostic skin scans, or treatment notes shared with our physicians are protected under doctor-patient privilege."
+        },
+        {
+          "heading": "2. Information We Collect",
+          "text": "When you schedule an appointment or contact us online, we collect your name, phone number, email, and preferred clinic branch. We do not sell, rent, or lease your personal information to third parties."
+        },
+        {
+          "heading": "3. Clinical Photography & Consent",
+          "text": "Before-and-after photographs taken during treatments are retained solely in secure clinical records for tracking treatment progress. No photograph is published online or on social media without explicit, signed patient consent."
+        },
+        {
+          "heading": "4. Contact Desk",
+          "text": "If you have questions regarding your data, contact our administrative desk at hello@trulyderma.com or call +91 75910 55566."
+        }
+      ]
+    },
+    "termsOfService": {
+      "meta": {
+        "title": "Terms of Service | Truly Derma Clinic",
+        "description": "Terms and conditions governing clinical consultations and website usage."
+      },
+      "title": "Terms of Service",
+      "lastUpdated": "October 2026",
+      "sections": [
+        {
+          "heading": "1. Medical Disclaimer",
+          "text": "Information provided on trulyderma.com is for educational purposes and does not substitute for an in-person diagnostic consultation with a licensed physician. Results may vary depending on individual biology, skin type, and lifestyle."
+        },
+        {
+          "heading": "2. Appointment & Cancellation Policy",
+          "text": "We request at least 24 hours prior notice for rescheduling or cancelling an appointment so that the slot may be offered to other patients requiring urgent dermatological care."
+        },
+        {
+          "heading": "3. Clinical Protocols",
+          "text": "Patients must disclose all pre-existing medical conditions, allergies, and ongoing medications before any laser, injectable, or aesthetic procedure."
+        }
+      ]
+    }
+  }
+}

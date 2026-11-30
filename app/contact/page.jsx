@@ -17,7 +17,23 @@ import {
   ShieldCheck,
   ArrowRight,
 } from "lucide-react";
-import { clinicContact, doctorProfile, pagesContent, allTreatments } from "../../data/siteContent";
+import { clinicContact, doctorProfile, pagesContent, allTreatments, messagesContent } from "../../lib/content";
+
+function generateClientUuid() {
+  const cryptoApi = typeof globalThis !== "undefined" ? globalThis.crypto : null;
+  if (cryptoApi && typeof cryptoApi.randomUUID === "function") return cryptoApi.randomUUID();
+  // RFC 4122 version-4 fallback for runtimes without crypto.randomUUID().
+  const bytes = new Uint8Array(16);
+  if (cryptoApi && typeof cryptoApi.getRandomValues === "function") {
+    cryptoApi.getRandomValues(bytes);
+  } else {
+    throw new Error("A secure random number generator is required to submit this form.");
+  }
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
 import {
   WhatsAppIcon,
   PhoneIcon,
@@ -38,6 +54,7 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [enquiryResult, setEnquiryResult] = useState(null);
+  const [idempotencyKey, setIdempotencyKey] = useState(generateClientUuid);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -66,8 +83,12 @@ export default function ContactPage() {
     try {
       const response = await fetch("/api/v1/contact-enquiries", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Idempotency-Key": idempotencyKey,
+        },
         body: JSON.stringify({
+          idempotencyKey,
           name: formData.name.trim(),
           phone: formData.phone.trim(),
           email: formData.email.trim() || undefined,
@@ -239,7 +260,7 @@ export default function ContactPage() {
                       </div>
                       <span className="font-medium">{phone}</span>
                     </div>
-                    <span className="text-[10px] uppercase font-bold text-blush-600">Line {idx + 1}</span>
+                    <span className="text-[10px] uppercase font-bold text-blush-600">{clinicContact.phoneNumbers.length > 1 ? `Line ${idx + 1}` : "Primary"}</span>
                   </a>
                 ))}
 
@@ -300,20 +321,22 @@ export default function ContactPage() {
                   <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center shadow-sm">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="font-serif font-bold text-2xl text-emerald-950">Inquiry Stored & Logged</h4>
+                  <h4 className="font-serif font-bold text-2xl text-emerald-950">{messagesContent.feedback.contactSuccessTitle}</h4>
                   {enquiryResult?.referenceCode && (
                     <div className="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-900 font-mono text-xs font-semibold">
                       Reference Code: {enquiryResult.referenceCode}
                     </div>
                   )}
                   <p className="text-xs sm:text-sm text-emerald-800 max-w-md mx-auto leading-relaxed font-light">
-                    Thank you, <strong className="font-semibold">{formData.name}</strong>. Your consultation request for <strong className="font-semibold">{formData.service}</strong> at Truly Derma ({formData.branch}) has been successfully saved to our clinical database.
+                    Thank you, <strong className="font-semibold">{formData.name}</strong>. {messagesContent.feedback.contactSuccessBody}
                   </p>
                   <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
                     <button
                       onClick={() => {
                         setSubmitted(false);
                         setEnquiryResult(null);
+                        setIdempotencyKey(generateClientUuid());
+                        setFormData((prev) => ({ ...prev, name: "", email: "", phone: "", message: "", honeypot: "" }));
                       }}
                       className="px-6 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer shadow-sm"
                     >

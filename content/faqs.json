@@ -1,0 +1,53 @@
+[
+  {
+    "category": "General & Clinic",
+    "questions": [
+      {
+        "q": "Who conducts the consultations and procedures at Truly Derma?",
+        "a": "All consultations and clinical procedures are supervised directly by Dr. Megha Aggarwal, Founder of Truly Derma. Our clinical staff consists solely of certified nurses and trained aestheticians."
+      },
+      {
+        "q": "Where are Truly Derma clinics located in New Delhi?",
+        "a": "We have two flagship clinic suites in West/North-West Delhi: 1) Pitampura (Harsh Vihar, 1st Floor, Above AU Small Finance Bank) and 2) Rajouri Garden (J2/16, Basement). Both clinics offer easy metro access and dedicated parking."
+      },
+      {
+        "q": "Do I need an appointment before visiting?",
+        "a": "Yes, to ensure individual attention and zero waiting time, we strictly operate by prior appointment. You can book directly via WhatsApp (+91 80769 26982), call our reception (+91 75910 55566), or use our online booking form."
+      }
+    ]
+  },
+  {
+    "category": "Skin Treatments",
+    "questions": [
+      {
+        "q": "Is there any downtime or peeling after a Hydra Facial?",
+        "a": "None whatsoever. You walk out immediately with glowing, deeply cleansed, hydrated skin. You can return to work, social events, or even apply makeup right after your session."
+      },
+      {
+        "q": "What conditions do Prescription Medi-Facials treat?",
+        "a": "Our medi-facials use medical-grade active formulations tailored to address active acne, sun damage, pigmentation, and premature ageing, leaving you with a luminous, calm complexion."
+      },
+      {
+        "q": "How does Under-Eye Dark Circle therapy work?",
+        "a": "Vanishing under-eye dark circles is one of Truly Derma's clinical specialities. We address the root causes including fatigue, genetics, and vascular pooling with gentle clinical active formulations that disperse dark pigment safely."
+      }
+    ]
+  },
+  {
+    "category": "Hair Restoration & Laser",
+    "questions": [
+      {
+        "q": "Is Laser Hair Reduction truly permanent and safe for Indian skin tones?",
+        "a": "Yes. Our FDA approved 4D Tec laser operates across synchronized wavelengths with a sub-zero contact cooling sapphire tip. It safely disables hair follicles while protecting Indian skin tones from burns or discoloration."
+      },
+      {
+        "q": "How soon can I see results from PRP Hair Rejuvenation?",
+        "a": "Excessive hair shedding typically decreases within 2 to 3 weeks after the first session. Visible new hair growth and follicle thickening become apparent after 2 to 3 sessions scheduled monthly."
+      },
+      {
+        "q": "Is Hair Transplant surgery painful?",
+        "a": "No. The procedure is performed under local anesthesia, so you will feel no pain during follicle extraction or implantation. Most patients relax comfortably throughout the day session."
+      }
+    ]
+  }
+]

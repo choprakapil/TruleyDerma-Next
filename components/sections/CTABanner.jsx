@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { CalendarIcon, WhatsAppIcon, PhoneIcon, SparklesIcon, CheckCircleIcon, ShieldCheckIcon } from "../ui/LuxuryIcons";
-import { clinicContact, doctorProfile, pagesContent } from "../../data/siteContent";
+import { clinicContact, doctorProfile, pagesContent } from "../../lib/content";
 import { useBooking } from "../providers/BookingContext";
 import { ZoomIn } from "../ui/MotionWrappers";
 import MagneticButton from "../ui/MagneticButton";

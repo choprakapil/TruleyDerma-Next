@@ -1,13 +1,13 @@
 "use client";
 
 import { Award, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
-import { clinicInfo, pagesContent } from "../../data/siteContent";
+import { clinicInfo, pagesContent } from "../../lib/content";
 import { SlideUp } from "../ui/MotionWrappers";
 import { FloralBranch } from "../ui/BotanicalMotifs";
 import { AwardMedalIcon } from "../ui/LuxuryIcons";
 
 export default function WhyChooseUs() {
-  const items = clinicInfo.whyChooseUs;
+  const items = clinicInfo.whyChooseUs?.items || [];
   const whyData = pagesContent.home.whyChooseUs;
 
   return (
@@ -37,20 +37,23 @@ export default function WhyChooseUs() {
 
           {/* Prominent Highlight Badges Bar */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-50 to-white border border-emerald-300/80 text-emerald-800 text-xs sm:text-sm font-bold shadow-xs hover:shadow-sm transition-shadow">
-              <Sparkles className="w-4 h-4 text-emerald-600" />
-              <span>Non-Invasive</span>
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-rose-50 to-white border border-rose-300/80 text-rose-800 text-xs sm:text-sm font-bold shadow-xs hover:shadow-sm transition-shadow">
-              <ShieldCheck className="w-4 h-4 text-rose-600" />
-              <span>100% Safe</span>
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-50 to-white border border-amber-300/80 text-amber-900 text-xs sm:text-sm font-bold shadow-xs hover:shadow-sm transition-shadow">
-              <Award className="w-4 h-4 text-amber-600" />
-              <span>Proven Experience of 13 Years</span>
-            </div>
+            {(whyData.highlights || []).map((hl, i) => (
+              <div
+                key={i}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs sm:text-sm font-bold shadow-xs hover:shadow-sm transition-shadow ${
+                  i === 0
+                    ? "bg-gradient-to-r from-emerald-50 to-white border-emerald-300/80 text-emerald-800"
+                    : i === 1
+                    ? "bg-gradient-to-r from-rose-50 to-white border-rose-300/80 text-rose-800"
+                    : "bg-gradient-to-r from-amber-50 to-white border-amber-300/80 text-amber-900"
+                }`}
+              >
+                {i === 0 && <Sparkles className="w-4 h-4 text-emerald-600" />}
+                {i === 1 && <ShieldCheck className="w-4 h-4 text-rose-600" />}
+                {i === 2 && <Award className="w-4 h-4 text-amber-600" />}
+                <span>{hl.label}</span>
+              </div>
+            ))}
           </div>
         </SlideUp>
 
@@ -63,26 +66,24 @@ export default function WhyChooseUs() {
             >
               {/* Top Accent Gradient Line */}
               <div
-                className={`absolute top-0 left-0 right-0 h-1.5 ${
-                  idx === 0
+                className={`absolute top-0 left-0 right-0 h-1.5 ${idx === 0
                     ? "bg-gradient-to-r from-emerald-400 to-teal-400"
                     : idx === 1
-                    ? "bg-gradient-to-r from-rose-400 to-[#DE6361]"
-                    : "bg-gradient-to-r from-amber-400 to-orange-400"
-                }`}
+                      ? "bg-gradient-to-r from-rose-400 to-[#DE6361]"
+                      : "bg-gradient-to-r from-amber-400 to-orange-400"
+                  }`}
               />
 
               <div className="space-y-5">
                 {/* Header row: Icon & Highlight Badge */}
                 <div className="flex items-center justify-between">
                   <div
-                    className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-xs group-hover:scale-105 transition-all ${
-                      idx === 0
+                    className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-xs group-hover:scale-105 transition-all ${idx === 0
                         ? "bg-emerald-50 text-emerald-600 border border-emerald-200"
                         : idx === 1
-                        ? "bg-rose-50 text-rose-600 border border-rose-200"
-                        : "bg-amber-50 text-amber-600 border border-amber-200"
-                    }`}
+                          ? "bg-rose-50 text-rose-600 border border-rose-200"
+                          : "bg-amber-50 text-amber-600 border border-amber-200"
+                      }`}
                   >
                     {idx === 0 && <Sparkles className="w-7 h-7" />}
                     {idx === 1 && <ShieldCheck className="w-7 h-7" />}
@@ -90,13 +91,12 @@ export default function WhyChooseUs() {
                   </div>
 
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border shadow-2xs ${
-                      idx === 0
+                    className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border shadow-2xs ${idx === 0
                         ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                         : idx === 1
-                        ? "bg-rose-50 text-rose-700 border-rose-200"
-                        : "bg-amber-50 text-amber-800 border-amber-200"
-                    }`}
+                          ? "bg-rose-50 text-rose-700 border-rose-200"
+                          : "bg-amber-50 text-amber-800 border-amber-200"
+                      }`}
                   >
                     {item.tag || item.pillar}
                   </span>

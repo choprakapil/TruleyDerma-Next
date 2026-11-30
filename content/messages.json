@@ -1,0 +1,25 @@
+{
+  "validation": {
+    "nameRequired": "Please fill in your name and phone number.",
+    "phoneRequired": "Please enter a valid 10-digit Indian mobile number.",
+    "consentRequired": "Please provide your consent to be contacted for your appointment.",
+    "treatmentRequired": "Please select a treatment.",
+    "branchRequired": "Please select a clinic location.",
+    "messageRequired": "Please provide your message (at least 5 characters)."
+  },
+  "feedback": {
+    "bookingSuccess": "Consultation request submitted successfully.",
+    "contactSuccess": "Inquiry submitted successfully.",
+    "rateLimitExceeded": "Too many requests from this network. Please wait a moment before trying again.",
+    "genericError": "Unable to process your request at this moment. Please try again.",
+    "bookingSuccessTitle": "Thank You — Request Received",
+    "bookingSuccessBody": "Our team will contact you shortly to discuss your appointment request and confirm availability.",
+    "contactSuccessTitle": "Thank You — Request Received",
+    "contactSuccessBody": "Your consultation request has been received. Our team will contact you shortly to assist with your request."
+  },
+  "whatsApp": {
+    "clinicNumber": "917591055566",
+    "bookingMessage": "Hello Truly Derma Clinic, I have submitted an appointment consultation request on your website. My Reference Code is: {referenceCode}.",
+    "contactMessage": "Hello Truly Derma Clinic, I have submitted a general enquiry on your website. My Reference Code is: {referenceCode}."
+  }
+}

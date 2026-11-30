@@ -12,7 +12,23 @@ import {
   UserIcon,
 } from "./LuxuryIcons";
 import AnimatedCheckmark from "./AnimatedCheckmark";
-import { allTreatments, clinicContact, doctorProfile, clinicInfo } from "../../data/siteContent";
+import { allTreatments, clinicContact, doctorProfile, clinicInfo, messagesContent } from "../../lib/content";
+
+function generateClientUuid() {
+  const cryptoApi = typeof globalThis !== "undefined" ? globalThis.crypto : null;
+  if (cryptoApi && typeof cryptoApi.randomUUID === "function") return cryptoApi.randomUUID();
+  // RFC 4122 version-4 fallback for runtimes without crypto.randomUUID().
+  const bytes = new Uint8Array(16);
+  if (cryptoApi && typeof cryptoApi.getRandomValues === "function") {
+    cryptoApi.getRandomValues(bytes);
+  } else {
+    throw new Error("A secure random number generator is required to submit this form.");
+  }
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
 
 export default function BookingModal({ isOpen, onClose, initialTreatment = "" }) {
   const branches = clinicContact.branches || [];
@@ -28,11 +44,19 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
     timeSlot: "Morning (10:30 AM - 1:00 PM)",
     concerns: "",
     honeypot: "",
+    consent: false,
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [bookingResult, setBookingResult] = useState(null);
+  const [idempotencyKey, setIdempotencyKey] = useState(generateClientUuid);
+
+  useEffect(() => {
+    if (isOpen) {
+      setIdempotencyKey(generateClientUuid());
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (initialTreatment) {
@@ -70,6 +94,11 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
       return;
     }
 
+    if (!formData.consent) {
+      setErrorMessage("Please provide your consent to be contacted for your appointment.");
+      return;
+    }
+
     setIsSubmitting(true);
     setErrorMessage("");
 
@@ -79,8 +108,12 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
     try {
       const response = await fetch("/api/v1/bookings", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Idempotency-Key": idempotencyKey,
+        },
         body: JSON.stringify({
+          idempotencyKey,
           patientName: formData.name.trim(),
           phone: formData.phone.trim(),
           email: formData.email.trim() || undefined,
@@ -90,7 +123,7 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
           timeSlot: formData.timeSlot,
           concerns: formData.concerns.trim() || undefined,
           honeypot: formData.honeypot || undefined,
-          consent: true,
+          consent: formData.consent,
         }),
       });
 
@@ -117,6 +150,7 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
   const resetAndClose = () => {
     setBookingResult(null);
     setErrorMessage("");
+    setIdempotencyKey(generateClientUuid());
     onClose();
   };
 
@@ -170,13 +204,13 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                     <AnimatedCheckmark size={72} color="#C98294" />
                   </div>
                   <h4 className="text-2xl font-serif font-normal text-charcoal-900 pt-2">
-                    Appointment Request Recorded
+                    {messagesContent.feedback.bookingSuccessTitle}
                   </h4>
                   <div className="inline-block px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-brand-rose font-mono text-sm font-semibold">
                     Reference Code: {bookingResult.referenceCode}
                   </div>
                   <p className="text-sm max-w-md mx-auto text-charcoal-600 font-sans font-light">
-                    Thank you, <span className="font-semibold text-charcoal-900">{bookingResult.patientName}</span>. Your request has been stored in our clinical database. Our team will contact you shortly to confirm your time slot.
+                    Thank you, <span className="font-semibold text-charcoal-900">{bookingResult.patientName || formData.name}</span>. {messagesContent.feedback.bookingSuccessBody}
                   </p>
                   <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
                     <button
@@ -358,6 +392,25 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                       placeholder="e.g. Mild pigmentation, want review before upcoming wedding"
                       className="w-full px-4 py-2.5 bg-rose-50/30 border border-rose-200/80 rounded-xl text-sm focus:outline-none focus:border-brand-rose focus:ring-1 focus:ring-brand-rose text-charcoal-900 resize-none placeholder:text-charcoal-400"
                     ></textarea>
+                  </div>
+
+                  {/* Explicit Consent Checkbox */}
+                  <div className="flex items-start gap-2.5 pt-1 pb-1">
+                    <input
+                      type="checkbox"
+                      id="booking-consent"
+                      name="consent"
+                      checked={formData.consent}
+                      onChange={(e) => {
+                        setFormData((prev) => ({ ...prev, consent: e.target.checked }));
+                        if (errorMessage) setErrorMessage("");
+                      }}
+                      disabled={isSubmitting}
+                      className="mt-0.5 h-4 w-4 rounded border-rose-300 text-brand-rose focus:ring-brand-rose cursor-pointer"
+                    />
+                    <label htmlFor="booking-consent" className="text-xs text-charcoal-700 leading-snug cursor-pointer select-none">
+                      I give my explicit consent to be contacted by TrulyDerma for consultation scheduling and appointment details. <span className="text-brand-rose font-bold">*</span>
+                    </label>
                   </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">

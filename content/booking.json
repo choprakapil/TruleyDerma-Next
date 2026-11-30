@@ -1,0 +1,54 @@
+{
+  "modalTitle": "Book Clinical Consultation",
+  "modalSubtitle": "Select your preferred clinic branch, procedure, and consultation slot.",
+  "fields": {
+    "name": {
+      "label": "Full Name",
+      "placeholder": "Enter your full name"
+    },
+    "phone": {
+      "label": "Mobile Number",
+      "placeholder": "+91 98765 43210"
+    },
+    "email": {
+      "label": "Email Address (Optional)",
+      "placeholder": "name@example.com"
+    },
+    "branch": {
+      "label": "Clinic Branch"
+    },
+    "treatment": {
+      "label": "Select Treatment"
+    },
+    "date": {
+      "label": "Preferred Date"
+    },
+    "timeSlot": {
+      "label": "Preferred Time Slot",
+      "options": [
+        "Morning (10:30 AM - 1:00 PM)",
+        "Afternoon (1:30 PM - 4:30 PM)",
+        "Evening (5:00 PM - 7:30 PM)"
+      ]
+    },
+    "concerns": {
+      "label": "Skin / Hair Concerns (Optional)",
+      "placeholder": "Briefly describe your skin or hair goals..."
+    },
+    "consent": {
+      "label": "I consent to Truly Derma contacting me regarding my appointment via phone, SMS, and WhatsApp in accordance with the Privacy Policy."
+    }
+  },
+  "buttons": {
+    "submit": "Confirm Consultation Request",
+    "submitting": "Securing Consultation...",
+    "whatsAppDirect": "Connect via WhatsApp"
+  },
+  "success": {
+    "title": "Consultation Request Confirmed",
+    "subtitle": "Your appointment request has been securely registered in our clinical management system.",
+    "referenceLabel": "Your Reference Code",
+    "whatsAppButton": "Open WhatsApp Confirmation",
+    "closeButton": "Done"
+  }
+}

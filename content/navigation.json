@@ -1,0 +1,172 @@
+{
+  "headerNav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About Us",
+      "href": "/about-us"
+    },
+    {
+      "label": "Treatments",
+      "href": "/treatments",
+      "isDropdown": true,
+      "categories": [
+        {
+          "title": "Skin",
+          "href": "/treatments?category=skin",
+          "items": [
+            {
+              "name": "Mesotherapy",
+              "slug": "mesotherapy",
+              "tag": "Nutrient Infusion"
+            },
+            {
+              "name": "Hydra Facial",
+              "slug": "hydra-facial",
+              "tag": "Vortex Hydration"
+            },
+            {
+              "name": "Medi Facial",
+              "slug": "medi-facial",
+              "tag": "Doctor Curated"
+            },
+            {
+              "name": "Party Pop Facial",
+              "slug": "party-pop-facial",
+              "tag": "Instant Glow"
+            },
+            {
+              "name": "Photo Facial",
+              "slug": "photo-facial",
+              "tag": "Light Therapy"
+            },
+            {
+              "name": "Laser Toning",
+              "slug": "laser-toning",
+              "tag": "Q-Switch Laser"
+            },
+            {
+              "name": "Under-Eye Dark Circle",
+              "slug": "under-eye-dark-circle",
+              "tag": "Eye Rejuvenation"
+            }
+          ]
+        },
+        {
+          "title": "Hair",
+          "href": "/treatments?category=hair",
+          "items": [
+            {
+              "name": "Laser Hair Reduction",
+              "slug": "laser-hair-reduction",
+              "tag": "FDA Approved"
+            },
+            {
+              "name": "Hair Rejuvenation",
+              "slug": "hair-rejuvenation",
+              "tag": "PRP & Follicle Growth"
+            },
+            {
+              "name": "Hair Transplant",
+              "slug": "hair-transplant",
+              "tag": "Permanent FUE"
+            },
+            {
+              "name": "Hair Detox Therapy",
+              "slug": "hair-detox-therapy",
+              "tag": "Scalp Purification"
+            }
+          ]
+        },
+        {
+          "title": "Fat Loss",
+          "href": "/treatments/fat-loss",
+          "items": [
+            {
+              "name": "Non-Surgical Fat Loss & Contouring",
+              "slug": "fat-loss",
+              "tag": "Zero Surgery"
+            }
+          ]
+        },
+        {
+          "title": "Laser Treatment",
+          "href": "/treatments/laser-toning",
+          "items": [
+            {
+              "name": "Laser Toning",
+              "slug": "laser-toning",
+              "tag": "Melasma & Pigment Removal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blogs",
+      "href": "/blogs"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "footerLinks": {
+    "navigation": [
+      {
+        "name": "Home",
+        "href": "/"
+      },
+      {
+        "name": "About Us",
+        "href": "/about-us"
+      },
+      {
+        "name": "Treatments",
+        "href": "/treatments"
+      },
+      {
+        "name": "Blogs",
+        "href": "/blogs"
+      },
+      {
+        "name": "Contact Us",
+        "href": "/contact"
+      }
+    ],
+    "treatments": [
+      {
+        "name": "Hydra Facial",
+        "href": "/treatments/hydra-facial"
+      },
+      {
+        "name": "Laser Hair Reduction",
+        "href": "/treatments/laser-hair-reduction"
+      },
+      {
+        "name": "Hair Rejuvenation",
+        "href": "/treatments/hair-rejuvenation"
+      },
+      {
+        "name": "Laser Toning",
+        "href": "/treatments/laser-toning"
+      },
+      {
+        "name": "Non-Surgical Fat Loss",
+        "href": "/treatments/fat-loss"
+      }
+    ],
+    "legal": [
+      {
+        "name": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "name": "Terms of Service",
+        "href": "/terms-of-service"
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
 import { WhatsAppIcon, CalendarIcon } from "../ui/LuxuryIcons";
 import { motion, AnimatePresence } from "framer-motion";
-import { clinicContact, doctorProfile } from "../../data/siteContent";
+import { clinicContact, doctorProfile } from "../../lib/content";
 import { useBooking } from "../providers/BookingContext";
 
 export default function StickyCTA() {

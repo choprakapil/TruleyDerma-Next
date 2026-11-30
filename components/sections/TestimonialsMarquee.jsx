@@ -10,7 +10,7 @@ import {
   siteMeta,
   clinicContact,
   doctorProfile,
-} from "../../data/siteContent";
+} from "../../lib/content";
 
 // Official Google Multicolored Icon Component
 function GoogleIcon({ className = "w-5 h-5" }) {

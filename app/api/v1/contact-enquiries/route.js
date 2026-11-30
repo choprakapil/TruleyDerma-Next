@@ -1,12 +1,24 @@
 import { NextResponse } from "next/server";
+import crypto from "crypto";
 import prisma from "@/lib/prisma";
 import { contactEnquirySubmissionSchema } from "@/lib/validations";
 import { generateReferenceCode } from "@/lib/referenceCode";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { readJsonBody } from "@/lib/readJsonBody";
+import { clinicContact, messagesContent } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
+const MAX_BODY_BYTES = 100 * 1024; // 100KB payload limit
+
 export async function POST(request) {
+  let idempotencyKey = null;
+  let payloadHash = null;
+  const clinicWhatsAppNumber = clinicContact?.whatsapp || messagesContent?.whatsApp?.clinicNumber || "917591055566";
+  const waText = (refCode) =>
+    messagesContent?.whatsApp?.contactMessage?.replace("{referenceCode}", refCode) ||
+    `Hello Truly Derma Clinic, I have submitted a general enquiry on your website. My Reference Code is: ${refCode}.`;
+
   try {
     // 1. Client IP & Trusted Proxy Extraction
     const ipAddress = getClientIp(request);
@@ -29,9 +41,32 @@ export async function POST(request) {
       );
     }
 
-    const body = await request.json();
+    // 2. Enforce the body limit while streaming; never buffer an unbounded body.
+    const parsedBody = await readJsonBody(request, MAX_BODY_BYTES);
+    if (!parsedBody.ok) {
+      return NextResponse.json(
+        { success: false, error: { code: parsedBody.code, message: parsedBody.message } },
+        { status: parsedBody.status }
+      );
+    }
+    const body = parsedBody.data;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json(
+        { success: false, error: { code: "VALIDATION_FAILED", message: "The request body must be a JSON object." } },
+        { status: 400 }
+      );
+    }
 
-    // 2. Server-Side Zod Validation
+    // The header is authoritative when present, but must pass the same UUID validation.
+    const headerKey = request.headers.get("x-idempotency-key");
+    if (headerKey !== null && headerKey !== body.idempotencyKey) {
+      return NextResponse.json(
+        { success: false, error: { code: "INVALID_IDEMPOTENCY_KEY", message: "The idempotency header and body key must match." } },
+        { status: 400 }
+      );
+    }
+
+    // 3. Server-Side Zod Validation
     const validationResult = contactEnquirySubmissionSchema.safeParse(body);
     if (!validationResult.success) {
       const issues = validationResult.error?.issues || validationResult.error?.errors || [];
@@ -53,14 +88,13 @@ export async function POST(request) {
 
     const data = validationResult.data;
 
-    // 3. Honeypot Anti-Spam Check (Tarpit / Shadow Drop)
+    // 4. Honeypot Anti-Spam Check (Tarpit / Shadow Drop)
     if (data.honeypot && data.honeypot.trim().length > 0) {
       return NextResponse.json(
         {
           success: true,
           data: {
             referenceCode: generateReferenceCode("TC"),
-            name: data.name,
             status: "NEW",
           },
         },
@@ -68,37 +102,54 @@ export async function POST(request) {
       );
     }
 
-    // 4. Duplicate Submission Guard (Deduplicate submissions within 10s window)
-    const recentDuplicate = await prisma.contactEnquiry.findFirst({
-      where: {
-        phone: data.phone,
-        message: data.message,
-        createdAt: { gte: new Date(Date.now() - 10000) },
-      },
+    // 5. Client Idempotency Key & Canonical Payload Hash
+    const clientKey = headerKey ?? body.idempotencyKey;
+    idempotencyKey = clientKey;
+
+    const canonicalPayload = {
+      name: data.name,
+      phone: data.phone,
+      email: data.email || null,
+      subject: data.subject || null,
+      message: data.message,
+    };
+    payloadHash = crypto
+      .createHash("sha256")
+      .update(JSON.stringify(canonicalPayload))
+      .digest("hex");
+
+    // Check for prior submission with identical idempotency key
+    const existingEnquiry = await prisma.contactEnquiry.findUnique({
+      where: { idempotencyKey },
     });
 
-    const clinicWhatsAppNumber = "919999086100";
-    const waText = (refCode) =>
-      `*General Enquiry — Truly Derma Clinic*\n\n` +
-      `🔖 *Ref ID:* ${refCode}\n` +
-      `👤 *Name:* ${data.name}\n` +
-      `📞 *Phone:* ${data.phone}\n` +
-      (data.subject ? `📌 *Subject:* ${data.subject}\n` : "") +
-      `📝 *Message:* ${data.message}\n\n` +
-      `_Saved & verified via Truly Derma Contact Portal_`;
+    if (existingEnquiry) {
+      // If same key but different payload -> HTTP 409 Conflict
+      if (existingEnquiry.payloadHash && existingEnquiry.payloadHash !== payloadHash) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: {
+              code: "IDEMPOTENCY_KEY_REUSE_WITH_DIFFERENT_PAYLOAD",
+              message: "This idempotency key has already been used with different enquiry details.",
+            },
+          },
+          { status: 409 }
+        );
+      }
 
-    if (recentDuplicate) {
+      // If same key and identical payload -> HTTP 200 Duplicate Response
       return NextResponse.json(
         {
           success: true,
           data: {
-            id: recentDuplicate.id,
-            referenceCode: recentDuplicate.referenceCode,
-            name: recentDuplicate.name,
-            status: recentDuplicate.status,
+            id: existingEnquiry.id,
+            referenceCode: existingEnquiry.referenceCode,
+            name: existingEnquiry.name,
+            status: existingEnquiry.status,
             isDuplicate: true,
             whatsAppContinuationUrl: `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(
-              waText(recentDuplicate.referenceCode)
+              waText(existingEnquiry.referenceCode)
             )}`,
           },
         },
@@ -106,38 +157,62 @@ export async function POST(request) {
       );
     }
 
-    // 5. Generate unique reference code
-    let referenceCode = generateReferenceCode("TC");
-    let exists = await prisma.contactEnquiry.findUnique({ where: { referenceCode } });
-    while (exists) {
-      referenceCode = generateReferenceCode("TC");
-      exists = await prisma.contactEnquiry.findUnique({ where: { referenceCode } });
+    // 6. Bounded Reference Code Generation (max 5 attempts)
+    let referenceCode = null;
+    const MAX_REF_RETRIES = 5;
+    for (let attempt = 1; attempt <= MAX_REF_RETRIES; attempt++) {
+      const candidate = generateReferenceCode("TC");
+      const exists = await prisma.contactEnquiry.findUnique({ where: { referenceCode: candidate } });
+      if (!exists) {
+        referenceCode = candidate;
+        break;
+      }
     }
 
-    // 6. Store in database
-    const enquiry = await prisma.contactEnquiry.create({
-      data: {
-        referenceCode,
-        name: data.name,
-        phone: data.phone,
-        email: data.email || null,
-        subject: data.subject || null,
-        message: data.message,
-        status: "NEW",
-        source: "WEBSITE_CONTACT_PAGE",
-      },
-    });
+    if (!referenceCode) {
+      console.error("CRITICAL: Failed to generate a unique contact reference code after 5 attempts");
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "REFERENCE_CODE_GENERATION_FAILED",
+            message: "Unable to allocate a unique enquiry reference. Please try submitting again.",
+          },
+        },
+        { status: 500 }
+      );
+    }
 
-    // 7. Audit log (sanitized)
-    await prisma.auditLog.create({
-      data: {
-        action: "PUBLIC_CONTACT_ENQUIRY_CREATED",
-        entityType: "ContactEnquiry",
-        entityId: enquiry.id,
-        details: { referenceCode },
-        ipAddress,
-      },
-    }).catch(() => {});
+    // 7. Atomic Transaction: Persist ContactEnquiry + Mandatory Audit Record
+    // If audit logging fails, the mutation rolls back cleanly
+    const enquiry = await prisma.$transaction(async (tx) => {
+      const created = await tx.contactEnquiry.create({
+        data: {
+          referenceCode,
+          idempotencyKey,
+          payloadHash,
+          name: data.name,
+          phone: data.phone,
+          email: data.email || null,
+          subject: data.subject || null,
+          message: data.message,
+          status: "NEW",
+          source: "WEBSITE_CONTACT_PAGE",
+        },
+      });
+
+      await tx.auditLog.create({
+        data: {
+          action: "PUBLIC_CONTACT_ENQUIRY_CREATED",
+          entityType: "ContactEnquiry",
+          entityId: created.id,
+          details: { referenceCode },
+          ipAddress,
+        },
+      });
+
+      return created;
+    });
 
     return NextResponse.json(
       {
@@ -155,6 +230,60 @@ export async function POST(request) {
       { status: 201 }
     );
   } catch (error) {
+    // 8. Concurrent Race Condition Handler: Catch Database Unique Constraint Collision
+    if (error?.code === "P2002") {
+      const targetStr = String(error?.meta?.target || "") + " " + String(error?.message || "");
+
+      if (idempotencyKey && targetStr.includes("idempotencyKey")) {
+        const concurrentEnquiry = await prisma.contactEnquiry.findUnique({
+          where: { idempotencyKey },
+        });
+        if (concurrentEnquiry) {
+          if (concurrentEnquiry.payloadHash && concurrentEnquiry.payloadHash !== payloadHash) {
+            return NextResponse.json(
+              {
+                success: false,
+                error: {
+                  code: "IDEMPOTENCY_KEY_REUSE_WITH_DIFFERENT_PAYLOAD",
+                  message: "This idempotency key has already been used with different enquiry details.",
+                },
+              },
+              { status: 409 }
+            );
+          }
+          return NextResponse.json(
+            {
+              success: true,
+              data: {
+                id: concurrentEnquiry.id,
+                referenceCode: concurrentEnquiry.referenceCode,
+                name: concurrentEnquiry.name,
+                status: concurrentEnquiry.status,
+                isDuplicate: true,
+                whatsAppContinuationUrl: `https://wa.me/${clinicWhatsAppNumber}?text=${encodeURIComponent(
+                  waText(concurrentEnquiry.referenceCode)
+                )}`,
+              },
+            },
+            { status: 200 }
+          );
+        }
+      }
+
+      if (targetStr.includes("referenceCode")) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: {
+              code: "REFERENCE_CODE_COLLISION",
+              message: "A reference code collision occurred. Please retry your submission.",
+            },
+          },
+          { status: 500 }
+        );
+      }
+    }
+
     console.error("Contact Enquiry API error:", error?.message || "Internal error");
     return NextResponse.json(
       {

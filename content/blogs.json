@@ -1,0 +1,149 @@
+{
+  "hub": {
+    "meta": {
+      "title": "Blogs | Truly Derma Clinic",
+      "description": "Read our blogs on skin care, hair restoration, and clinical treatments from Dr. Megha Aggarwal."
+    },
+    "hero": {
+      "badge": "BLOGS",
+      "title": "Blogs",
+      "subtitle": "Helpful skin care tips, guides, and advice directly from Dr. Megha Aggarwal."
+    }
+  },
+  "blogs": [
+    {
+      "id": "hair-restoration-vs-transplant",
+      "slug": "nonsurgical-hair-restoration-vs-hair-transplant",
+      "title": "Nonsurgical Hair Restoration vs. Hair Transplant: Choosing the Right Solution for You",
+      "category": "Hair Restoration",
+      "date": "November 13, 2023",
+      "readTime": "5 min read",
+      "author": "Dr. Megha Aggarwal",
+      "authorTitle": "Founder, Truly Derma",
+      "image": "/images/treatments/hair-transplant.png",
+      "excerpt": "Hair loss is a common concern affecting men and women across various ages. Explore the key differences between nonsurgical hair restoration and hair transplants to determine the best clinical approach for your needs.",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Hair loss is a common concern for many individuals, affecting men and women of various ages. As technology advances, so do the options for addressing hair loss. Two popular approaches are nonsurgical hair restoration and hair transplants. In this blog post, we’ll explore the differences between these two methods and help you determine the best solution for you."
+        },
+        {
+          "type": "heading",
+          "text": "Nonsurgical Hair Restoration"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nonsurgical hair restoration encompasses a variety of treatments and products designed to slow down hair loss and promote hair regrowth without the need for surgery. These approaches are often more accessible, less invasive, and suitable for individuals in the early stages of hair loss."
+        },
+        {
+          "type": "subheading",
+          "text": "1. Oral & Topical Medications"
+        },
+        {
+          "type": "paragraph",
+          "text": "Prescription medications such as Finasteride inhibit dihydrotestosterone (DHT), the hormone strongly linked to follicular miniaturization. Topically, Minoxidil stimulates blood flow and cellular activity around hair roots, helping to preserve and thicken existing hairs when used consistently."
+        },
+        {
+          "type": "subheading",
+          "text": "2. Low-Level Laser Therapy (LLLT)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Low-level light therapy and medical laser diodes stimulate cellular respiration in follicular mitochondria, promoting active anagen phase prolongation and improving overall hair shaft caliber."
+        },
+        {
+          "type": "subheading",
+          "text": "3. Autologous Growth Factor (GFC) & PRP Therapy"
+        },
+        {
+          "type": "paragraph",
+          "text": "Platelet-Rich Plasma and concentrated Growth Factor Concentrate (GFC) therapies isolate natural biostimulatory proteins from the patient's own blood. Injected directly into the scalp around weakened follicles, they awaken dormant hair bulbs, boost microcirculation, and significantly reduce active hair shedding."
+        },
+        {
+          "type": "heading",
+          "text": "Surgical Hair Transplantation (FUE & FUT)"
+        },
+        {
+          "type": "paragraph",
+          "text": "For individuals with established, permanent baldness or a receded hairline where follicles have entirely ceased production, surgical hair transplantation offers a definitive solution. Follicular Unit Extraction (FUE) harvests individual healthy grafts from the genetic donor zone at the back of the head and transplants them artistically into the thinning recipient area for permanent, natural regrowth."
+        },
+        {
+          "type": "heading",
+          "text": "Which Approach Is Right For You?"
+        },
+        {
+          "type": "paragraph",
+          "text": "If you have mild to moderate thinning or diffuse hair fall with surviving follicles, non-surgical therapies such as PRP, GFC, and mesotherapy are ideal first-line treatments. If you have permanent bald patches, a receded hairline, or mature Norwood 3-6 patterns, an FUE transplant provides the permanent, natural density you desire."
+        }
+      ]
+    },
+    {
+      "id": "hydra-facial-vs-regular-facial-guide",
+      "slug": "hydra-facial-vs-regular-facial-benefits",
+      "title": "Hydra Facial vs. Regular Facial: Why Medical Vortex Exfoliation Gives Lasting Glow",
+      "category": "Skin Rejuvenation",
+      "date": "December 4, 2023",
+      "readTime": "5 min read",
+      "author": "Dr. Megha Aggarwal",
+      "authorTitle": "Founder, Truly Derma",
+      "image": "/images/treatments/hydra-facial.png",
+      "excerpt": "Discover why medical vortex hydro-exfoliation and antioxidant infusion in Hydra Facial outperforms regular salon facials for deep pore cleansing, hydration, and long-lasting glass skin.",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Traditional salon facials often provide only fleeting, superficial hydration. A medical Hydra Facial at Truly Derma represents a revolutionary clinical standard by combining painless vortex extraction with intense serum hydration."
+        },
+        {
+          "type": "heading",
+          "text": "The Power of 3-Step Vortex Technology"
+        },
+        {
+          "type": "paragraph",
+          "text": "Using specialized spiral tips and vacuum suction, the Hydra Facial system gently dislodges sebum, dead skin cells, and blackheads without manual squeezing or painful redness."
+        },
+        {
+          "type": "heading",
+          "text": "Deep Hyaluronic & Antioxidant Infusion"
+        },
+        {
+          "type": "paragraph",
+          "text": "Simultaneously, active nourishing serums containing hyaluronic acid and peptides saturate the epidermal layers. The result is an instant glass-skin radiance, improved elasticity, and zero recovery downtime."
+        }
+      ]
+    },
+    {
+      "id": "hyperpigmentation-and-melasma-guide",
+      "slug": "what-really-works-for-hyperpigmentation-and-melasma",
+      "title": "Hyperpigmentation & Melasma: What Really Works According to Evidence-Based Dermatology",
+      "category": "Pigmentation & Laser",
+      "date": "January 18, 2024",
+      "readTime": "7 min read",
+      "author": "Dr. Megha Aggarwal",
+      "authorTitle": "Founder, Truly Derma",
+      "image": "/images/treatments/laser-toning.png",
+      "excerpt": "Stubborn dark patches on Indian skin require careful clinical handling. Learn why aggressive peels can worsen melasma and why low-fluence Q-Switch laser toning combined with barrier repair is the gold standard.",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Melasma and sunspots are among the most frequent clinical concerns seen at our Delhi suites. Indian skin is rich in reactive melanocytes, making it susceptible to Post-Inflammatory Hyperpigmentation (PIH) when exposed to aggressive acids or heat."
+        },
+        {
+          "type": "heading",
+          "text": "Why Low-Fluence Q-Switch Nd:YAG Laser Is Superior"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rather than generating burning thermal heat, Q-Switch lasers use photoacoustic shockwaves. These sub-nanosecond pulses shatter melanin granules into microscopic dust that your body's immune cells naturally eliminate, preserving the epidermal barrier intact."
+        },
+        {
+          "type": "heading",
+          "text": "The Role of Sunscreen and Barrier Support"
+        },
+        {
+          "type": "paragraph",
+          "text": "No laser treatment is complete without meticulous photoprotection. We recommend mineral iron-oxide broad-spectrum sunscreens that block both UV rays and high-energy visible blue light."
+        }
+      ]
+    }
+  ]
+}

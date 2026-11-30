@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, X, Calendar, ArrowRight, Maximize2, Pause, Play } from "lucide-react";
 import { CalendarIcon, SparklesIcon } from "../ui/LuxuryIcons";
-import { beforeAfterCases } from "../../data/siteContent";
+import { beforeAfterCases } from "../../lib/content";
 import { SingleBloom } from "../ui/BotanicalMotifs";
 import { BeforeAfterLuxuryBg } from "../ui/LuxuryBackgrounds";
 import { useBooking } from "../providers/BookingContext";

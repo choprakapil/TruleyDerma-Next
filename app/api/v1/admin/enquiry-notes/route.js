@@ -45,30 +45,34 @@ export async function POST(request) {
       }
     }
 
-    const createdNote = await prisma.enquiryNote.create({
-      data: {
-        bookingId: bookingId || null,
-        contactEnquiryId: contactEnquiryId || null,
-        adminUserId: user.id,
-        note,
-      },
-      include: {
-        adminUser: {
-          select: { id: true, name: true, email: true, role: true },
+    // Atomic Transaction: Create Enquiry Note + Mandatory Audit Record
+    const createdNote = await prisma.$transaction(async (tx) => {
+      const noteRecord = await tx.enquiryNote.create({
+        data: {
+          bookingId: bookingId || null,
+          contactEnquiryId: contactEnquiryId || null,
+          adminUserId: user.id,
+          note,
         },
-      },
-    });
+        include: {
+          adminUser: {
+            select: { id: true, name: true, email: true, role: true },
+          },
+        },
+      });
 
-    // Audit log
-    await prisma.auditLog.create({
-      data: {
-        userId: user.id,
-        action: "NOTE_ADDED",
-        entityType: bookingId ? "Booking" : "ContactEnquiry",
-        entityId: bookingId || contactEnquiryId,
-        details: { noteLength: note.length },
-      },
-    }).catch(() => {});
+      await tx.auditLog.create({
+        data: {
+          userId: user.id,
+          action: "NOTE_ADDED",
+          entityType: bookingId ? "Booking" : "ContactEnquiry",
+          entityId: bookingId || contactEnquiryId,
+          details: { noteLength: note.length },
+        },
+      });
+
+      return noteRecord;
+    });
 
     return NextResponse.json({ success: true, data: { note: createdNote } }, { status: 201 });
   } catch (error) {
