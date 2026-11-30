@@ -89,7 +89,7 @@ export default function TechnologyShowcase() {
                       <span>Certified Protocol</span>
                     </span>
                     <span className="text-[9px] uppercase text-charcoal-400 font-semibold tracking-wider">
-                      US-FDA Cleared
+                      FDA Cleared
                     </span>
                   </div>
                 </div>

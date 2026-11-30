@@ -118,7 +118,7 @@ export default function WhyChooseUs() {
               <div className="pt-5 mt-6 border-t border-blush-200/80 flex items-center justify-between text-xs font-semibold text-charcoal-700">
                 <span className="flex items-center gap-1.5 text-blush-600">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>{idx === 0 ? "Painless & Zero Downtime" : idx === 1 ? "US-FDA Approved Protocols" : "Founder Supervision"}</span>
+                  <span>{idx === 0 ? "Painless & Zero Downtime" : idx === 1 ? "FDA Approved Protocols" : "Founder Supervision"}</span>
                 </span>
                 <span className="text-[11px] font-mono text-charcoal-600">0{idx + 1}</span>
               </div>

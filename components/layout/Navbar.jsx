@@ -374,7 +374,7 @@ export default function Navbar() {
                           className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500"
                         />
                         <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[9.5px] font-bold uppercase tracking-wider text-brand-rose shadow-2xs">
-                          US-FDA Approved
+                          FDA Approved
                         </span>
                       </div>
                       <h4 className="text-xs font-bold text-charcoal-900 group-hover/card:text-brand-rose transition-colors leading-tight">

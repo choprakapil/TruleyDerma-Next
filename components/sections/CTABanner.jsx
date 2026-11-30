@@ -15,7 +15,7 @@ export default function CTABanner() {
   const cta = pagesContent?.home?.ctaBanner || {};
   const badges = cta.badges || [
     "Zero Wait Times With Advance Booking",
-    "US-FDA Cleared Technologies",
+    "FDA Cleared Technologies",
     "Personalized Clinical Roadmaps",
   ];
 
