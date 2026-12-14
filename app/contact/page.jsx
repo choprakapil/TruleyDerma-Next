@@ -150,7 +150,7 @@ export default function ContactPage() {
           {/* Real-time Status Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Open Today: 10:30 AM – 7:30 PM (Mon – Sat)</span>
+            <span>Open Today: 10:30 AM – 8:00 PM (Mon – Sat)</span>
           </div>
         </div>
 

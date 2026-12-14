@@ -53,7 +53,7 @@ export default function DoctorBio() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* =================================================================
-              LEFT COLUMN: GRAND DOCTOR PORTRAIT (Using Doctor.png)
+              LEFT COLUMN: GRAND DOCTOR PORTRAIT
               ================================================================= */}
           <div className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
@@ -64,7 +64,7 @@ export default function DoctorBio() {
               {/* High-Resolution Doctor Image Container */}
               <div className="relative rounded-[28px] overflow-hidden shadow-[0_20px_50px_-10px_rgba(122,70,85,0.2)] bg-gradient-to-b from-[#FFF5F7] to-white h-[420px] sm:h-[480px] lg:h-[530px] border-2 border-blush-200/90 z-10 group">
                 <img
-                  src="/images/Doctor.png"
+                  src={doc.aboutImage || "/images/DrMeghaAggarwal.jpeg"}
                   alt="Dr. Megha Aggarwal - Founder of Truly Derma"
                   className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-700 ease-out"
                 />

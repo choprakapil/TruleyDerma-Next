@@ -132,7 +132,7 @@ export default function AboutUsClient() {
 
               <div className="relative rounded-[28px] overflow-hidden shadow-2xl border-2 border-blush-200/90 bg-rose-50 h-[420px] sm:h-[480px] lg:h-[520px] group">
                 <img
-                  src={doc.image || "/images/Doctor.png"}
+                  src={doc.aboutImage || "/images/DrMeghaAggarwal.jpeg"}
                   alt={doc.name}
                   className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-700 ease-out"
                 />

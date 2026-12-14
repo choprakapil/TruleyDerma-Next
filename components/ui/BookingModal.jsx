@@ -373,7 +373,7 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                         >
                           <option>Morning (10:30 AM - 1:00 PM)</option>
                           <option>Afternoon (1:30 PM - 4:30 PM)</option>
-                          <option>Evening (4:30 PM - 7:30 PM)</option>
+                          <option>Evening (4:30 PM - 8:00 PM)</option>
                         </select>
                       </div>
                     </div>

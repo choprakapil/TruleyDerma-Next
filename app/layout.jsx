@@ -74,7 +74,7 @@ export default function RootLayout({ children }) {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         opens: "10:30",
-        closes: "19:30",
+        closes: "20:00",
       },
     ],
     priceRange: "$$",

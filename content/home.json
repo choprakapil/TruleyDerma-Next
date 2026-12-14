@@ -534,6 +534,7 @@
       ],
       "experience": "13+ Years of Clinical Excellence",
       "image": "/images/Doctor.png",
+      "aboutImage": "/images/DrMeghaAggarwal.jpeg",
       "imageAlt": "Dr. Megha Aggarwal - Founder of Truly Derma Clinic",
       "secondaryImage": "/images/dr-megha.jpg",
       "stats": [
@@ -566,12 +567,12 @@
         {
           "branch": "Pitampura Clinic",
           "days": "Monday, Wednesday, Friday, Saturday",
-          "time": "10:30 AM - 7:30 PM"
+          "time": "10:30 AM - 8:00 PM"
         },
         {
           "branch": "Rajouri Garden Clinic",
           "days": "Tuesday, Thursday, Saturday",
-          "time": "10:30 AM - 7:30 PM"
+          "time": "10:30 AM - 8:00 PM"
         }
       ]
     }
