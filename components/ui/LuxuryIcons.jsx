@@ -666,3 +666,131 @@ export function HairCareIcon({ className = "w-6 h-6" }) {
     </svg>
   );
 }
+
+// ---------------------------------------------------------------------------
+// 4. SPECIALTY TREATMENT & CLINICAL PROCEDURE ICONS
+// ---------------------------------------------------------------------------
+
+/**
+ * Aesthetic Injectable / Dermal Filler & Biostimulator Icon
+ */
+export function InjectableSyringeIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#FDF2F8" />
+      <path d="M25.5 9.5L30.5 14.5M28 12L24.5 15.5M14.5 19.5L22.5 11.5L28.5 17.5L20.5 25.5L14.5 19.5Z" stroke="#C98294" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="#FCE7F3" />
+      <path d="M16.5 21.5L11 27L9 31L13 29L18.5 23.5" stroke="#A45D71" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M19 15L21 17M21.5 12.5L23.5 14.5" stroke="#A45D71" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/**
+ * PDO Mono & Cog Thread Lift Icon
+ */
+export function ThreadLiftIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#FAF5FF" />
+      <path d="M11 28C15 24 20 18 28 11" stroke="#8B5CF6" strokeWidth="2.3" strokeLinecap="round" />
+      <path d="M11 22C16 19 20 15 26 10" stroke="#C084FC" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 3" />
+      <path d="M22 11H28V17" stroke="#7C3AED" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="14" cy="25" r="2" fill="#8B5CF6" />
+      <circle cx="20" cy="19" r="2" fill="#A855F7" />
+    </svg>
+  );
+}
+
+/**
+ * MnRF & Dermapen Microneedling Device Icon
+ */
+export function MicroneedlingDeviceIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#FFF7ED" />
+      <rect x="16" y="8" width="8" height="14" rx="3" fill="#EA580C" />
+      <rect x="14" y="21" width="12" height="4" rx="1.5" fill="#F59E0B" />
+      <path d="M16 25V30M20 25V31M24 25V30" stroke="#DC2626" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="20" cy="14" r="1.8" fill="#FDE047" />
+    </svg>
+  );
+}
+
+/**
+ * IV Drip Wellness Infusion Icon
+ */
+export function IVInfusionIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#ECFEFF" />
+      <rect x="14" y="9" width="12" height="15" rx="4" fill="#06B6D4" />
+      <path d="M16 16H24" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M20 24V28C20 30 22 31 24 31H27" stroke="#0891B2" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="20" cy="13" r="1.5" fill="#CFFAFE" />
+    </svg>
+  );
+}
+
+/**
+ * Medical Chemical Peel & Acne Buster Icon
+ */
+export function ChemicalPeelIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#F0FDF4" />
+      <path d="M20 9C14.5 9 11 13.5 11 19C11 25 15 30 20 31C25 30 29 25 29 19C29 13.5 25.5 9 20 9Z" fill="#10B981" />
+      <path d="M15 17C16.5 15 18.5 14 20 14C22.5 14 24.5 16 25 18" stroke="white" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="17" cy="23" r="1.5" fill="#D1FAE5" />
+      <circle cx="22.5" cy="21.5" r="1.5" fill="#D1FAE5" />
+    </svg>
+  );
+}
+
+/**
+ * Exosomes, PRP & GFC Cellular Regeneration Icon
+ */
+export function ExosomeRegenIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#FEF2F2" />
+      <circle cx="20" cy="20" r="8" fill="#E11D48" opacity="0.18" />
+      <circle cx="20" cy="20" r="4.5" fill="#E11D48" />
+      <circle cx="12" cy="14" r="2.5" fill="#FB7185" />
+      <circle cx="28" cy="14" r="2.5" fill="#FB7185" />
+      <circle cx="13" cy="27" r="2.2" fill="#F43F5E" />
+      <circle cx="27" cy="27" r="2.2" fill="#F43F5E" />
+    </svg>
+  );
+}
+
+/**
+ * Resolves the appropriate luxury icon component for any treatment slug or category
+ */
+export function TreatmentIcon({ slug = "", categoryKey = "", className = "w-5 h-5" }) {
+  const s = String(slug).toLowerCase();
+  if (s.includes("thread")) return <ThreadLiftIcon className={className} />;
+  if (s.includes("iv-drip")) return <IVInfusionIcon className={className} />;
+  if (s.includes("peel") || s.includes("acne")) return <ChemicalPeelIcon className={className} />;
+  if (s.includes("mnrf") || s.includes("rf-need") || s.includes("dermapen")) {
+    return <MicroneedlingDeviceIcon className={className} />;
+  }
+  if (s.includes("exosome") || s.includes("prp") || s.includes("gfc")) {
+    return <ExosomeRegenIcon className={className} />;
+  }
+  if (
+    s.includes("filler") ||
+    s.includes("botox") ||
+    s.includes("profhilo") ||
+    s.includes("sculptra") ||
+    s.includes("plla") ||
+    s.includes("booster") ||
+    s.includes("lipolytic")
+  ) {
+    return <InjectableSyringeIcon className={className} />;
+  }
+  if (categoryKey === "hair") return <HairCareIcon className={className} />;
+  if (categoryKey === "anti-aging") return <FaceLiftIcon className={className} />;
+  if (categoryKey === "laser") return <LaserPulseIcon className={className} />;
+  if (categoryKey === "fat-loss") return <ScarRemodelIcon className={className} />;
+  return <SerumDropletIcon className={className} />;
+}

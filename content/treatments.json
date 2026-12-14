@@ -25,49 +25,105 @@
       "description": "From Hydra Facials and Medi Facials to Photo Facials and Mesotherapy, experience deep pore cleansing, pigmentation reduction, and natural skin glow.",
       "image": "/images/treatments/hydra-facial.png",
       "bgBanner": "/banners/banner-facial.orig.jpg",
-      "badge": "6 Treatments",
+      "badge": "14 Treatments",
       "treatments": [
         {
           "name": "Mesotherapy",
           "slug": "mesotherapy",
-          "tag": "Nutrient Infusion",
+          "tag": "Cellular Nutrition",
           "image": "/images/treatments/mesotherapy.png",
-          "description": "Vitamins, amino acids & growth factor micro-infusion for skin renewal & hair loss."
+          "description": "Nutrient Injection into Mesoderm for Hair Loss & Skin Rejuvenation"
         },
         {
           "name": "Hydra Facial",
           "slug": "hydra-facial",
-          "tag": "Vortex Hydration",
+          "tag": "Most Popular",
           "image": "/images/treatments/hydra-facial.png",
-          "description": "Vortex exfoliation, gentle extraction & deep hyaluronic serum hydration."
+          "description": "Exfoliation, Extraction, and Hydration Using Specialized Vortex Technology"
         },
         {
           "name": "Medi Facial",
           "slug": "medi-facial",
-          "tag": "Doctor Curated",
+          "tag": "Doctor Formulated",
           "image": "/images/treatments/medi-facial.png",
-          "description": "Customized medical-grade facials for acne, pigmentation & luminous glow."
+          "description": "Customized Medical-Grade Facials Tailored for Specific Skin Conditions"
         },
         {
           "name": "Party Pop Facial",
           "slug": "party-pop-facial",
           "tag": "Instant Glow",
           "image": "/images/treatments/party-pop-facial.png",
-          "description": "Fun, refreshing facial for instant radiance, lip renewal & pre-event glow."
+          "description": "Fun and Refreshing Facial Treatment Designed for an Instant Radiant Glow"
         },
         {
           "name": "Photo Facial",
           "slug": "photo-facial",
-          "tag": "Light Therapy",
+          "tag": "Clinical Phototherapy",
           "image": "/images/treatments/photo-facial.png",
-          "description": "Specialized light wavelengths targeting sun damage, age spots & fine lines."
+          "description": "Targeting Sun Damage, Age Spots, Redness & Fine Lines with Specialized Light"
         },
         {
           "name": "Under-Eye Dark Circle",
           "slug": "under-eye-dark-circle",
-          "tag": "Eye Rejuvenation",
+          "tag": "Clinic Speciality",
           "image": "/images/treatments/under-eye-dark-circle.png",
-          "description": "Vanishing dark circles & eye shadows while restoring brightness and tone."
+          "description": "Vanishing Under-Eye Dark Circles & Restoring Brightness to the Eye Area"
+        },
+        {
+          "name": "Exosomes (Face & Hair)",
+          "slug": "exosomes-face-hair",
+          "tag": "Regenerative Medicine",
+          "image": "/images/treatments/exosomes-face-hair.png",
+          "description": "Billions of Regenerative Growth Signals for Collagen, Glow & Hair Density"
+        },
+        {
+          "name": "Face PRP",
+          "slug": "face-prp",
+          "tag": "100% Natural Growth",
+          "image": "/images/treatments/face-prp.png",
+          "description": "Harness Your Body’s Own Growth Factors for Natural Glow, Firmness & Scar Repair"
+        },
+        {
+          "name": "Dermapen 4",
+          "slug": "dermapen-4",
+          "tag": "Original Dermapen 4",
+          "image": "/images/treatments/dermapen-4.png",
+          "description": "1,920 Micro-Channels Per Second for Acne Scars, Melasma, Pores & Glass Skin"
+        },
+        {
+          "name": "IV Drips",
+          "slug": "iv-drips",
+          "tag": "Clinical Wellness",
+          "image": "/images/treatments/iv-drips.png",
+          "description": "100% Bioavailable Antioxidant Infusion for Full-Body Radiance & Immunity"
+        },
+        {
+          "name": "Chemical Peels",
+          "slug": "chemical-peels",
+          "tag": "Pigment & Acne",
+          "image": "/images/treatments/chemical-peels.png",
+          "description": "Targeted Glycolic, Salicylic, Mandelic, Yellow & TCA Peels for Clear, Even Skin"
+        },
+        {
+          "name": "Algotherm Facial",
+          "slug": "algotherm-facial",
+          "tag": "Marine Bio-Science",
+          "image": "/images/treatments/algotherm-facial.png",
+          "description": "Deep Cellular Oxygenation, Hydration & Barrier Repair Powered by Marine Actives"
+        },
+        {
+          "name": "Acne Buster Treatment",
+          "slug": "acne-buster-treatment",
+          "tag": "Acne Protocol",
+          "image": "/images/treatments/acne-buster-treatment.png",
+          "description": "Target Active Breakouts, Sebum Overload & Post-Acne Redness Simultaneously"
+        },
+        {
+          "name": "Meso Facial by Etrelume",
+          "slug": "meso-facial-etrelume",
+          "tag": "Etrelume Signature",
+          "image": "/images/treatments/meso-facial-etrelume.png",
+          "description": "Targeted Peptide, Glutathione & Vitamin Infusion for Instant Luminous Clarity"
         }
       ]
     },
@@ -80,35 +136,125 @@
       "description": "Permanent 4D laser hair reduction, PRP hair rejuvenation, FUE hair transplants, and scalp detox therapies tailored to restore hair density.",
       "image": "/images/treatments/laser-hair-reduction.png",
       "bgBanner": "/banners/banner-laser.orig.jpg",
-      "badge": "4 Treatments",
+      "badge": "6 Treatments",
       "treatments": [
         {
           "name": "Laser Hair Reduction",
           "slug": "laser-hair-reduction",
           "tag": "FDA Approved",
           "image": "/images/treatments/laser-hair-reduction.png",
-          "description": "FDA approved 4D Tec LASER with 4 wavelengths for smooth, hair-free skin."
+          "description": "FDA Approved 4D Tec LASER with 4 Wavelengths for Smooth, Hair-Free Skin"
         },
         {
           "name": "Hair Rejuvenation",
           "slug": "hair-rejuvenation",
-          "tag": "PRP & Follicle Growth",
+          "tag": "Follicle Revival",
           "image": "/images/treatments/hair-rejuvenation.png",
-          "description": "PRP & growth factors to stimulate hair follicles, control fall & revitalize scalp."
+          "description": "Stimulating Hair Follicles, Growth & Scalp Revitalization with PRP Therapy"
         },
         {
           "name": "Hair Transplant",
           "slug": "hair-transplant",
-          "tag": "Permanent FUE",
+          "tag": "Permanent Results",
           "image": "/images/treatments/hair-transplant.png",
-          "description": "Transformative FUE follicle transplantation for full, permanent hair."
+          "description": "Transformative Advanced Follicular Transplantation for Full, Lush, Permanent Hair"
         },
         {
           "name": "Hair Detox Therapy",
           "slug": "hair-detox-therapy",
           "tag": "Scalp Purification",
           "image": "/images/treatments/hair-detox-therapy.jpg",
-          "description": "Deep scalp cleanse removing toxic buildup & restoring scalp balance."
+          "description": "Deeply Cleansing & Fortifying Hair and Scalp, Removing Buildup & Impurities"
+        },
+        {
+          "name": "Hair Filler",
+          "slug": "hair-filler",
+          "tag": "7-Peptide Complex",
+          "image": "/images/treatments/hair-filler.png",
+          "description": "Revitalize Dormant Follicles, Halt Shedding & Boost Strand Thickness"
+        },
+        {
+          "name": "GFC (Face & Hair)",
+          "slug": "gfc-face-hair",
+          "tag": "Next-Gen PRP",
+          "image": "/images/treatments/gfc-face-hair.png",
+          "description": "Next-Generation Pure Growth Factors — Painless, Zero-RBC & Higher Concentration"
+        }
+      ]
+    },
+    {
+      "id": "anti-aging",
+      "name": "Anti-Aging & Injectables",
+      "title": "Anti-Aging & Injectables",
+      "slug": "anti-aging",
+      "tagline": "Precision dermal fillers, biostimulators, BOTOX & PDO thread lifts",
+      "description": "Doctor-performed non-surgical facial sculpting, collagen biostimulation, skin boosters, and thread lifts engineered for natural, balanced rejuvenation.",
+      "image": "/images/treatments/dermal-fillers.png",
+      "bgBanner": "/banners/banner-facial.jpg",
+      "badge": "9 Treatments",
+      "treatments": [
+        {
+          "name": "Dermal Fillers",
+          "slug": "dermal-fillers",
+          "tag": "FDA Approved HA",
+          "image": "/images/treatments/dermal-fillers.png",
+          "description": "Natural, Physician-Sculpted Facial Harmony Without Surgery"
+        },
+        {
+          "name": "PLLA",
+          "slug": "plla-biostimulator",
+          "tag": "Collagen Biostimulator",
+          "image": "/images/treatments/plla-biostimulator.png",
+          "description": "Stimulate Your Skin’s Own Type-1 Collagen for Gradual, Long-Lasting Firmness"
+        },
+        {
+          "name": "Skin Booster",
+          "slug": "skin-boosters",
+          "tag": "Deep Hydration",
+          "image": "/images/treatments/skin-boosters.png",
+          "description": "Lit-From-Within Glass Skin Radiance, Elasticity & Fine-Line Smoothing"
+        },
+        {
+          "name": "Eye Booster",
+          "slug": "eye-booster",
+          "tag": "Periorbital Specialist",
+          "image": "/images/treatments/eye-booster.png",
+          "description": "Brighten Hollows, Fine Crow’s Feet & Tired Under-Eyes Without Puffiness"
+        },
+        {
+          "name": "Profhilo",
+          "slug": "profhilo",
+          "tag": "Bio-Remodeling",
+          "image": "/images/treatments/profhilo.png",
+          "description": "Thermal-Crosslinked HA That Tightens, Hydrates & Remodels Aging Skin"
+        },
+        {
+          "name": "Sculptra",
+          "slug": "sculptra",
+          "tag": "Global Gold Standard",
+          "image": "/images/treatments/sculptra.png",
+          "description": "Restore Youthful Facial Structure & Firmness That Lasts 2+ Years"
+        },
+        {
+          "name": "Mono Threads",
+          "slug": "mono-threads",
+          "tag": "Collagen Mesh",
+          "image": "/images/treatments/mono-threads.png",
+          "description": "Fine Dissolvable PDO Threads for Firming Cheeks, Under-Chin & Neck"
+        },
+        {
+          "name": "Cog Threads",
+          "slug": "cog-threads",
+          "tag": "Non-Surgical Lift",
+          "image": "/images/treatments/cog-threads.png",
+          "description": "Instant Mechanical Lifting & Crisp Jawline Contouring Without Surgery"
+        },
+        {
+          "name": "BOTOX",
+          "slug": "botox",
+          "tag": "US-FDA Cleared",
+          "image": "/images/treatments/botox.png",
+          "description": "Smooth Dynamic Lines, Lift Brows & Slim Jawlines While Looking Like Yourself"
         }
       ]
     },
@@ -121,14 +267,21 @@
       "description": "Safe, non-surgical body contouring treatments designed to help you achieve your desired shape with zero surgery and zero downtime.",
       "image": "/images/treatments/fat-loss.png",
       "bgBanner": "/images/after-contour.jpg",
-      "badge": "1 Treatment",
+      "badge": "2 Treatments",
       "treatments": [
         {
           "name": "Non-Surgical Fat Loss & Contouring",
           "slug": "fat-loss",
-          "tag": "Zero Surgery",
+          "tag": "Physique Contouring",
           "image": "/images/treatments/fat-loss.png",
-          "description": "Safe body contouring targeting stubborn fat deposits with zero downtime."
+          "description": "Result-Oriented Treatments Targeting Stubborn Fat Deposits & Sculpting Physique"
+        },
+        {
+          "name": "Lipolytic Injections",
+          "slug": "lipolytic-injections",
+          "tag": "Targeted Fat Dissolve",
+          "image": "/images/treatments/lipolytic-injections.png",
+          "description": "Permanently Break Down Submental & Localized Fat Pockets Without Surgery"
         }
       ]
     },
@@ -141,14 +294,35 @@
       "description": "Advanced photoacoustic Q-Switch Nd:YAG laser toning to shatter deep melanin, remove pigmentation, and refine skin texture with zero downtime.",
       "image": "/images/treatments/laser-toning.png",
       "bgBanner": "/banners/banner-laser.jpg",
-      "badge": "1 Treatment",
+      "badge": "4 Treatments",
       "treatments": [
         {
           "name": "Laser Toning",
           "slug": "laser-toning",
-          "tag": "Melasma & Pigment Removal",
+          "tag": "Clinical Gold Standard",
           "image": "/images/treatments/laser-toning.png",
-          "description": "Q-Switch laser and carbon peel to improve tone, texture, melasma & acne scars."
+          "description": "Advanced Q-Switch LASER & Carbon Peel for Sunspots, Melasma & Acne Scars"
+        },
+        {
+          "name": "MnRF (Microneedling Radio Frequency)",
+          "slug": "mnrf",
+          "tag": "Scar & Tightening",
+          "image": "/images/treatments/mnrf.png",
+          "description": "Deep Dermal Remodeling for Acne Scars, Open Pores, Stretch Marks & Skin Tightening"
+        },
+        {
+          "name": "RF Needling",
+          "slug": "rf-needling",
+          "tag": "Precision RF",
+          "image": "/images/treatments/rf-needling.png",
+          "description": "Targeted Thermal Collagen Contraction for Fine Lines, Skin Firming & Spot Lesions"
+        },
+        {
+          "name": "Dermotechnology",
+          "slug": "dermotechnology",
+          "tag": "Advanced Devices",
+          "image": "/images/treatments/dermotechnology.png",
+          "description": "FDA-Approved Energy, Ultrasound, Cryo & Light Platforms Customized to Your Skin"
         }
       ]
     }
@@ -681,6 +855,1036 @@
       ],
       "postCareTips": [
         "Increase daily water intake to help lymphatic clearance"
+      ]
+    },
+    {
+      "id": "dermal-fillers",
+      "slug": "dermal-fillers",
+      "name": "Dermal Fillers",
+      "category": "Anti-Aging & Injectables",
+      "categoryKey": "anti-aging",
+      "plainHeadline": "Hyaluronic Acid Contouring & Volume Restoration",
+      "tagline": "Natural, Physician-Sculpted Facial Harmony Without Surgery",
+      "badge": "FDA Approved HA",
+      "description": "Our dermal filler protocols utilize medical-grade, FDA-approved hyaluronic acid gels to gently restore lost facial volume, sculpt cheekbones and jawlines, soften nasolabial folds, and enhance lip hydration while preserving completely natural facial expressions.",
+      "heroImage": "/images/treatments/dermal-fillers.png",
+      "sessionDuration": "30 - 45 Mins",
+      "downtime": "Minimal (24-48 hrs mild swelling)",
+      "suitableFor": "Cheek Volume Loss, Nasolabial Folds, Jawline Sculpting, Lip Enhancement, Chin Projection",
+      "highlights": [
+        "Reversible, biocompatible hyaluronic acid formulations",
+        "Micro-cannula precision for minimal bruising and natural contours",
+        "Immediate aesthetic lift with progressive hydration",
+        "Tailored to Indian facial anatomy by Dr. Megha Aggarwal"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Facial Proportion Mapping",
+          "description": "Detailed anatomical assessment of facial balance and volume symmetry."
+        },
+        {
+          "step": 2,
+          "title": "Comfort Numbing & Micro-Placement",
+          "description": "Topical anesthetic followed by micro-cannula or fine-needle hyaluronic gel placement."
+        },
+        {
+          "step": 3,
+          "title": "Contour Molding & Aftercare",
+          "description": "Gentle sculpting and cooling care for smooth, natural-looking integration."
+        }
+      ],
+      "preCareTips": [
+        "Avoid blood-thinning supplements (fish oil, aspirin) 48 hours prior unless medically prescribed"
+      ],
+      "postCareTips": [
+        "Avoid strenuous exercise and facial massages for 48 hours",
+        "Sleep elevated on the first night"
+      ]
+    },
+    {
+      "id": "plla-biostimulator",
+      "slug": "plla-biostimulator",
+      "name": "PLLA",
+      "category": "Anti-Aging & Injectables",
+      "categoryKey": "anti-aging",
+      "plainHeadline": "Poly-L-Lactic Acid Collagen Biostimulator",
+      "tagline": "Stimulate Your Skin’s Own Type-1 Collagen for Gradual, Long-Lasting Firmness",
+      "badge": "Collagen Biostimulator",
+      "description": "PLLA (Poly-L-Lactic Acid) therapy works deep within the dermis to awaken dormant fibroblasts and rebuild your body’s own natural collagen framework. Rather than adding instant artificial bulk, PLLA delivers progressive, firmer, thicker, and younger-acting skin lasting up to 24 months.",
+      "heroImage": "/images/treatments/plla-biostimulator.png",
+      "sessionDuration": "45 Mins",
+      "downtime": "Minimal (1-2 days mild fullness)",
+      "suitableFor": "Skin Laxity, Diffuse Volume Depletion, Hollow Temples, Smile Lines, Neck & Jawline Firming",
+      "highlights": [
+        "Biodegradable PLLA microparticles trigger endogenous collagen synthesis",
+        "Gradual, undetectable transformation over 6–12 weeks",
+        "Improves dermal thickness, elasticity, and skin luminosity",
+        "Long-lasting structural rejuvenation up to 2 years"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Dermal Laxity Assessment",
+          "description": "Evaluating structural collagen loss across mid-face, temples, and lower face."
+        },
+        {
+          "step": 2,
+          "title": "Deep Dermal Biostimulation",
+          "description": "Uniform micro-cannula fanning of reconstituted PLLA suspension."
+        },
+        {
+          "step": 3,
+          "title": "5-5-5 Massage Protocol",
+          "description": "Guided clinical massage and follow-up schedule for even collagen distribution."
+        }
+      ],
+      "preCareTips": [
+        "Arrive with clean skin free of makeup",
+        "Avoid alcohol 24 hours prior"
+      ],
+      "postCareTips": [
+        "Follow the 5-5-5 massage rule (5 minutes, 5 times a day, for 5 days)",
+        "Stay well hydrated"
+      ]
+    },
+    {
+      "id": "skin-boosters",
+      "slug": "skin-boosters",
+      "name": "Skin Booster",
+      "category": "Anti-Aging & Injectables",
+      "categoryKey": "anti-aging",
+      "plainHeadline": "Injectable Micro-Droplet Deep Dermal Hydration",
+      "tagline": "Lit-From-Within Glass Skin Radiance, Elasticity & Fine-Line Smoothing",
+      "badge": "Deep Hydration",
+      "description": "Skin boosters deliver micro-droplets of stabilized non-cross-linked hyaluronic acid, amino acids, and antioxidants directly into the mid-dermis where topical creams cannot reach. Ideal for dehydrated, crepey, or dull skin, restoring supple bounce and luminous glow across face, neck, and hands.",
+      "heroImage": "/images/treatments/skin-boosters.png",
+      "sessionDuration": "30 - 40 Mins",
+      "downtime": "24 hours tiny micro-bumps",
+      "suitableFor": "Dehydrated Skin, Fine Crepey Lines, Enlarged Pores, Dullness, Sun-Damaged Texture",
+      "highlights": [
+        "Binds water deep inside the dermis without changing facial shape",
+        "Smoothes fine lines on cheeks, neck, and perioral skin",
+        "Boosts skin elasticity and glass-skin luminosity",
+        "Safe across all Fitzpatrick skin types"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Topical Numbing & Cleanse",
+          "description": "Medical antiseptic prep and 20-minute comfort anesthetic cream."
+        },
+        {
+          "step": 2,
+          "title": "Micro-Droplet Dermal Infusion",
+          "description": "Uniform micro-deposits of hyaluronic skin booster across target zones."
+        },
+        {
+          "step": 3,
+          "title": "Soothing Peptide Mask",
+          "description": "Cooling post-procedure recovery mask to calm redness rapidly."
+        }
+      ],
+      "preCareTips": [
+        "Avoid active exfoliating acids 48 hours before session"
+      ],
+      "postCareTips": [
+        "Avoid makeup for 12 hours",
+        "Apply broad-spectrum SPF 50 daily"
+      ]
+    },
+    {
+      "id": "eye-booster",
+      "slug": "eye-booster",
+      "name": "Eye Booster",
+      "category": "Anti-Aging & Injectables",
+      "categoryKey": "anti-aging",
+      "plainHeadline": "Polynucleotide & Peptide Under-Eye Rejuvenation",
+      "tagline": "Brighten Hollows, Fine Crow’s Feet & Tired Under-Eyes Without Puffiness",
+      "badge": "Periorbital Specialist",
+      "description": "Specifically formulated for the fragile periorbital zone, our Eye Booster uses low-viscosity hyaluronic acid, polynucleotides (PN), and brightening peptides to thicken thin under-eye skin, diminish vascular dark shadows, and smooth crepey lines without the risk of water-retention puffiness.",
+      "heroImage": "/images/treatments/eye-booster.png",
+      "sessionDuration": "30 Mins",
+      "downtime": "24-48 hours minimal swelling",
+      "suitableFor": "Under-Eye Crepiness, Tired Tear Troughs, Dark Vascular Shadows, Fine Periorbital Lines",
+      "highlights": [
+        "Zero-puffiness formula tailored specifically for delicate eye tissue",
+        "Stimulates periorbital micro-circulation and collagen",
+        "Softens fine under-eye wrinkles and tired appearance",
+        "Quick walk-in physician procedure"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Periorbital Evaluation",
+          "description": "Distinguishing pigment, hollowing, and skin laxity around the eyes."
+        },
+        {
+          "step": 2,
+          "title": "Precision Micro-Placement",
+          "description": "Ultra-gentle dermal delivery of polynucleotide and HA eye booster."
+        },
+        {
+          "step": 3,
+          "title": "Cooling Cryo Compress",
+          "description": "Gentle cold compress to minimize swelling and maximize comfort."
+        }
+      ],
+      "preCareTips": [
+        "Avoid salty meals and alcohol the night before"
+      ],
+      "postCareTips": [
+        "Do not rub eyes for 24 hours",
+        "Use gentle hydrating eye cream after 48 hours"
+      ]
+    },
+    {
+      "id": "profhilo",
+      "slug": "profhilo",
+      "name": "Profhilo",
+      "category": "Anti-Aging & Injectables",
+      "categoryKey": "anti-aging",
+      "plainHeadline": "Pure Bio-Remodeling Hyaluronic Acid (5-Point BAP)",
+      "tagline": "Thermal-Crosslinked HA That Tightens, Hydrates & Remodels Aging Skin",
+      "badge": "Bio-Remodeling",
+      "description": "Profhilo is one of the highest-concentration pure hyaluronic acid treatments worldwide (64mg/2ml) engineered with NAHYCO technology. Placed at 5 precise Bio Aesthetic Points (BAP) per side, it diffuses evenly to remodel elastin and four types of collagen without adding artificial volume.",
+      "heroImage": "/images/treatments/profhilo.png",
+      "sessionDuration": "20 - 30 Mins",
+      "downtime": "Minimal (12-24 hrs BAP bumps)",
+      "suitableFor": "Facial Skin Laxity, Loss of Elasticity, Crepey Cheeks, Neck Aging, Dull Dehydrated Skin",
+      "highlights": [
+        "Only 5 strategic Bio Aesthetic injection points per side",
+        "Stimulates 4 different types of collagen and elastin simultaneously",
+        "Zero chemical cross-linking agents (BDDE-free pure HA)",
+        "Visible lift, bounce, and glow after 2 sessions spaced 4 weeks apart"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "5-Point BAP Mapping",
+          "description": "Physician marks the 5 anatomically optimal Bio Aesthetic Points per cheek."
+        },
+        {
+          "step": 2,
+          "title": "Bio-Remodeling Infusion",
+          "description": "Slow, gentle placement allowing effortless subdermal diffusion."
+        },
+        {
+          "step": 3,
+          "title": "Natural Integration",
+          "description": "Minimal post-care; bumps flatten naturally within 12–24 hours."
+        }
+      ],
+      "preCareTips": [
+        "Pause NSAIDs/aspirin 24 hours before if medically safe"
+      ],
+      "postCareTips": [
+        "Avoid sauna, steam, and gym for 24 hours",
+        "Keep skin clean for 12 hours"
+      ]
+    },
+    {
+      "id": "sculptra",
+      "slug": "sculptra",
+      "name": "Sculptra",
+      "category": "Anti-Aging & Injectables",
+      "categoryKey": "anti-aging",
+      "plainHeadline": "Original FDA-Approved Collagen Biostimulator",
+      "tagline": "Restore Youthful Facial Structure & Firmness That Lasts 2+ Years",
+      "badge": "Global Gold Standard",
+      "description": "Sculptra is the original FDA-approved poly-L-lactic acid injectable clinically proven to restore deep facial volume loss and boost natural Type-1 collagen production by up to 66.5%. Ideal for patients seeking refined, natural lifting across the jawline, cheeks, and temples.",
+      "heroImage": "/images/treatments/sculptra.png",
+      "sessionDuration": "45 Mins",
+      "downtime": "Minimal (1-2 days mild tenderness)",
+      "suitableFor": "Age-Related Volume Loss, Pre-Jowl Sagging, Cheek Hollowing, Temple Thinning",
+      "highlights": [
+        "Clinically proven collagen regeneration lasting over 24 months",
+        "Never looks overfilled—enhances your own facial architecture",
+        "Improves skin firmness, glow, and jawline definition",
+        "Performed exclusively by certified medical aesthetics physician"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Structural Vector Planning",
+          "description": "Mapping deep support zones along zygoma, pre-auricular cheek, and jawline."
+        },
+        {
+          "step": 2,
+          "title": "Sculptra Biostimulation",
+          "description": "Comfortable cannula placement in deep dermal/supraperiosteal planes."
+        },
+        {
+          "step": 3,
+          "title": "Post-Care Massage Guidance",
+          "description": "Scheduled review at 4–6 weeks to assess progressive collagen remodeling."
+        }
+      ],
+      "preCareTips": [
+        "Avoid blood thinners and vitamin E for 48 hours prior"
+      ],
+      "postCareTips": [
+        "Massage treated areas 5 minutes, 5 times daily for 5 days",
+        "Avoid direct sun/heat for 48 hours"
+      ]
+    },
+    {
+      "id": "mono-threads",
+      "slug": "mono-threads",
+      "name": "Mono Threads",
+      "category": "Anti-Aging & Injectables",
+      "categoryKey": "anti-aging",
+      "plainHeadline": "PDO Collagen-Mesh Skin Tightening Threads",
+      "tagline": "Fine Dissolvable PDO Threads for Firming Cheeks, Under-Chin & Neck",
+      "badge": "Collagen Mesh",
+      "description": "PDO Mono Threads are ultra-fine, smooth, absorbable surgical sutures placed in a supportive mesh beneath the skin. Over 3–6 months as the threads dissolve safely, they stimulate dense neocollagenesis—tightening mild laxity along the jawline, cheeks, accordion lines, and double chin.",
+      "heroImage": "/images/treatments/mono-threads.png",
+      "sessionDuration": "45 Mins",
+      "downtime": "2-3 days mild bruising/swelling",
+      "suitableFor": "Mild Jowl Laxity, Under-Chin Tightening, Crepey Cheeks, Neck Lines, Smile Folds",
+      "highlights": [
+        "100% absorbable medical-grade Polydioxanone (PDO) sutures",
+        "Creates a supportive collagen scaffold for tighter skin",
+        "No incisions, scars, or general anesthesia required",
+        "Pairs seamlessly with Skin Boosters and HIFU/MnRF"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Numbing & Vector Grid",
+          "description": "Topical/local anesthesia and precise cross-hatch grid design."
+        },
+        {
+          "step": 2,
+          "title": "PDO Mesh Placement",
+          "description": "Insertion of smooth mono threads into the subdermal plane."
+        },
+        {
+          "step": 3,
+          "title": "Antiseptic Seal & Recovery",
+          "description": "Antibiotic soothing balm and post-care recovery instructions."
+        }
+      ],
+      "preCareTips": [
+        "Avoid aspirin/omega-3 supplements 3 days prior"
+      ],
+      "postCareTips": [
+        "Sleep on your back for 5 nights",
+        "Avoid heavy chewing or facials for 2 weeks"
+      ]
+    },
+    {
+      "id": "cog-threads",
+      "slug": "cog-threads",
+      "name": "Cog Threads",
+      "category": "Anti-Aging & Injectables",
+      "categoryKey": "anti-aging",
+      "plainHeadline": "Non-Surgical Barbed PDO Thread Face & Jawline Lift",
+      "tagline": "Instant Mechanical Lifting & Crisp Jawline Contouring Without Surgery",
+      "badge": "Non-Surgical Lift",
+      "description": "Cog Threads feature microscopic, bi-directional 3D barbs along medical-grade PDO sutures that gently anchor and mechanically lift sagging mid-face, jowl, and brow tissue instantly. As the threads dissolve over months, newly formed collagen locks the lifted contour in place.",
+      "heroImage": "/images/treatments/cog-threads.png",
+      "sessionDuration": "45 - 60 Mins",
+      "downtime": "3-5 days mild tightness/swelling",
+      "suitableFor": "Sagging Jowls, Nasolabial Fold Droop, Mid-Face Descent, Blurred Jawline, Fox-Eye Lift",
+      "highlights": [
+        "Immediate mechanical tissue lift visible right after procedure",
+        "Sharpens jawline and elevates sagging cheeks without surgery",
+        "Dual action: instant elevation + long-term collagen stimulation",
+        "Performed under local comfort anesthesia by Dr. Megha Aggarwal"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Lift Vector Design",
+          "description": "Marking upward suspension vectors tailored to facial symmetry."
+        },
+        {
+          "step": 2,
+          "title": "Local Comfort & Cannula Lift",
+          "description": "Gentle blunt-cannula insertion and calibrated barbed tissue anchoring."
+        },
+        {
+          "step": 3,
+          "title": "Contour Set & Follow-Up",
+          "description": "Final tension balancing and protective dressing over entry points."
+        }
+      ],
+      "preCareTips": [
+        "Avoid alcohol and blood-thinning medications 72 hours prior"
+      ],
+      "postCareTips": [
+        "Avoid wide yawning, dental visits, and gym workouts for 2 weeks",
+        "Sleep elevated on back for 1 week"
+      ]
+    },
+    {
+      "id": "lipolytic-injections",
+      "slug": "lipolytic-injections",
+      "name": "Lipolytic Injections",
+      "category": "Fat Loss",
+      "categoryKey": "fat-loss",
+      "plainHeadline": "Targeted Double-Chin & Stubborn Pocket Fat Dissolving",
+      "tagline": "Permanently Break Down Submental & Localized Fat Pockets Without Surgery",
+      "badge": "Targeted Fat Dissolve",
+      "description": "Lipolytic injections use clinically tested deoxycholic acid / phosphatidylcholine formulations to safely disrupt stubborn fat cell membranes—most famously under the chin (double chin), jowl pockets, bra bulge, and small abdominal pouches. The body naturally clears destroyed fat cells via lymphatic drainage.",
+      "heroImage": "/images/treatments/lipolytic-injections.png",
+      "sessionDuration": "30 Mins",
+      "downtime": "3-5 days localized swelling",
+      "suitableFor": "Double Chin (Submental Fat), Jowl Pockets, Upper Arm Bulge, Bra Rolls, Lower Belly Pouch",
+      "highlights": [
+        "Permanently destroys targeted fat cells in treated pockets",
+        "Creates a sharper jawline and sculpted neck profile",
+        "Non-surgical walk-in procedure with no general anesthesia",
+        "Custom session plan (typically 2–4 sessions)"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Fat Pocket Grid Mapping",
+          "description": "Pinpointing localized fat pad boundaries while protecting surrounding anatomy."
+        },
+        {
+          "step": 2,
+          "title": "Targeted Lipolytic Micro-Deposits",
+          "description": "Evenly spaced micro-injections after topical/ice comfort numbing."
+        },
+        {
+          "step": 3,
+          "title": "Lymphatic Recovery Plan",
+          "description": "Hydration and gentle aftercare guidance to support fat clearance."
+        }
+      ],
+      "preCareTips": [
+        "Hydrate well before your appointment",
+        "Avoid anti-inflammatory painkillers 48 hours prior"
+      ],
+      "postCareTips": [
+        "Expect mild swelling for 2–4 days (sign of active fat breakdown)",
+        "Drink 2–3L water daily"
+      ]
+    },
+    {
+      "id": "hair-filler",
+      "slug": "hair-filler",
+      "name": "Hair Filler",
+      "category": "Hair",
+      "categoryKey": "hair",
+      "plainHeadline": "Sustained-Release Peptide Complex for Hair Density",
+      "tagline": "Revitalize Dormant Follicles, Halt Shedding & Boost Strand Thickness",
+      "badge": "7-Peptide Complex",
+      "description": "Our Peptide Hair Filler (DR.CYJ / biomimetic peptide complex with hyaluronic acid) delivers a sustained-release formula of 7 patented growth peptides directly to hair follicles. Unlike standard mesotherapy, peptides continue stimulating follicle angiogenesis and inhibiting hair fall for up to 2 weeks per session.",
+      "heroImage": "/images/treatments/hair-filler.png",
+      "sessionDuration": "30 Mins",
+      "downtime": "None",
+      "suitableFor": "Female Pattern Hair Loss, Early Male Thinning, Post-Partum Shedding, Weak Transplant Grafts",
+      "highlights": [
+        "Patented sustained-release hyaluronic + 7-peptide formulation",
+        "Inhibits follicle miniaturization and hair cell apoptosis",
+        "Boosts scalp microcirculation and thicker hair shaft diameter",
+        "Ideal standalone or post-hair-transplant booster"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Trichoscopy Scalp Scan",
+          "description": "Mapping thinning zones and follicle density across crown and parting."
+        },
+        {
+          "step": 2,
+          "title": "Peptide Micro-Injection",
+          "description": "Rapid, low-discomfort intradermal delivery along scalp thinning lines."
+        },
+        {
+          "step": 3,
+          "title": "Follicle Activation Care",
+          "description": "Gentle scalp soothing and schedule for 4 bi-weekly sessions."
+        }
+      ],
+      "preCareTips": [
+        "Wash hair cleanly on the morning of your visit without styling gels"
+      ],
+      "postCareTips": [
+        "Avoid shampooing or hair dye for 24 hours",
+        "Avoid steam rooms for 48 hours"
+      ]
+    },
+    {
+      "id": "botox",
+      "slug": "botox",
+      "name": "BOTOX",
+      "category": "Anti-Aging & Injectables",
+      "categoryKey": "anti-aging",
+      "plainHeadline": "Precision Anti-Wrinkle & Facial Slimming Neuromodulator",
+      "tagline": "Smooth Dynamic Lines, Lift Brows & Slim Jawlines While Looking Like Yourself",
+      "badge": "US-FDA Cleared",
+      "description": "Administered with anatomical precision by Dr. Megha Aggarwal, BOTOX relaxes hyperactive facial muscles responsible for frown lines, forehead creases, crow’s feet, bunny lines, gummy smiles, and square masseter jawlines—while also treating excessive underarm or palm sweating (hyperhidrosis).",
+      "heroImage": "/images/treatments/botox.png",
+      "sessionDuration": "15 - 20 Mins",
+      "downtime": "Zero downtime",
+      "suitableFor": "Forehead Lines, Glabellar Frown Lines, Crow’s Feet, Masseter Jaw Slimming, Gummy Smile, Hyperhidrosis",
+      "highlights": [
+        "Genuine, authentic FDA-cleared botulinum toxin vials",
+        "‘Baby Botox’ micro-dosing options for completely natural movement",
+        "Also effective for jawline slimming and Nefertiti neck lift",
+        "Results onset in 4–7 days, peak at 14 days, last 4–6 months"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Dynamic Expression Mapping",
+          "description": "Assessing muscle strength during smile, frown, and brow raise."
+        },
+        {
+          "step": 2,
+          "title": "Micro-Unit Precision Placement",
+          "description": "Virtually painless insulin-fine needle placement in minutes."
+        },
+        {
+          "step": 3,
+          "title": "Post-Session Review",
+          "description": "14-day complimentary physician check-in for balanced symmetry."
+        }
+      ],
+      "preCareTips": [
+        "Avoid alcohol 24 hours prior to minimize pinpoint bruising"
+      ],
+      "postCareTips": [
+        "Stay upright for 4 hours post-treatment",
+        "Do not rub or massage treated areas for 24 hours"
+      ]
+    },
+    {
+      "id": "exosomes-face-hair",
+      "slug": "exosomes-face-hair",
+      "name": "Exosomes (Face & Hair)",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Next-Gen Cellular Exosome Regeneration for Skin & Scalp",
+      "tagline": "Billions of Regenerative Growth Signals for Collagen, Glow & Hair Density",
+      "badge": "Regenerative Medicine",
+      "description": "Exosome therapy represents the cutting edge of regenerative dermatology. Packed with billions of purified extracellular vesicles rich in growth factors, peptides, and mRNA signals, exosomes dramatically accelerate skin healing, calm inflammation/rosacea, fade scars, and reactivate sluggish hair follicles—often paired with Dermapen 4 or MnRF.",
+      "heroImage": "/images/treatments/exosomes-face-hair.png",
+      "sessionDuration": "45 Mins",
+      "downtime": "24 hours mild redness (when microneedled)",
+      "suitableFor": "Acne Scars, Aging Skin, Rosacea/Inflammation, Hair Thinning, Post-Laser Recovery",
+      "highlights": [
+        "10x higher regenerative signaling concentration than standard PRP",
+        "Completely needle-free options available via micro-channeling",
+        "Calms redness and cuts post-procedure recovery time in half",
+        "Dual-indicated for facial glass-skin repair and scalp regrowth"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Skin or Scalp Micro-Channeling",
+          "description": "Creating microscopic delivery pathways using Dermapen 4 or gentle prep."
+        },
+        {
+          "step": 2,
+          "title": "Active Exosome Infusion",
+          "description": "Applying concentrated sterile exosome serum for deep cellular uptake."
+        },
+        {
+          "step": 3,
+          "title": "LED Photobiomodulation",
+          "description": "Soothing clinical light therapy to amplify regenerative cellular activity."
+        }
+      ],
+      "preCareTips": [
+        "Stop topical retinoids 48 hours before facial exosome sessions"
+      ],
+      "postCareTips": [
+        "Use only gentle barrier cream and mineral sunscreen for 48 hours"
+      ]
+    },
+    {
+      "id": "face-prp",
+      "slug": "face-prp",
+      "name": "Face PRP",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Autologous Platelet-Rich Plasma Facial Rejuvenation",
+      "tagline": "Harness Your Body’s Own Growth Factors for Natural Glow, Firmness & Scar Repair",
+      "badge": "100% Natural Growth",
+      "description": "Also known as the Vampire Facial, Face PRP isolates concentrated healing platelets from a small sample of your own blood via double-spin medical centrifugation. Infused through micro-needling or targeted micro-deposits, it stimulates natural collagen, brightens dull under-eyes, and refines acne scars with zero risk of allergic reaction.",
+      "heroImage": "/images/treatments/face-prp.png",
+      "sessionDuration": "45 - 60 Mins",
+      "downtime": "24-48 hours mild pink glow",
+      "suitableFor": "Dull Complexion, Early Fine Lines, Shallow Acne Scars, Dark Under-Eyes, Uneven Texture",
+      "highlights": [
+        "100% autologous—derived solely from your own plasma",
+        "Double-spin closed centrifugation for pure platelet yield",
+        "Boosts collagen remodeling, elasticity, and luminous skin tone",
+        "Safe, chemical-free regenerative anti-aging protocol"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Blood Draw & Double Centrifugation",
+          "description": "Sterile sample draw spun in medical centrifuge to isolate golden PRP."
+        },
+        {
+          "step": 2,
+          "title": "Topical Numbing & Infusion",
+          "description": "Precision microneedling or micro-infusion of active platelet plasma."
+        },
+        {
+          "step": 3,
+          "title": "Plasma Seal Mask",
+          "description": "Leaving growth factors to absorb deeply for maximum dermal renewal."
+        }
+      ],
+      "preCareTips": [
+        "Drink plenty of water before your appointment",
+        "Avoid anti-inflammatory painkillers 48 hours prior"
+      ],
+      "postCareTips": [
+        "Do not wash face for 8 hours",
+        "Avoid sun exposure and makeup for 24 hours"
+      ]
+    },
+    {
+      "id": "gfc-face-hair",
+      "slug": "gfc-face-hair",
+      "name": "GFC (Face & Hair)",
+      "category": "Hair",
+      "categoryKey": "hair",
+      "plainHeadline": "Acellular Growth Factor Concentrate for Hair & Skin",
+      "tagline": "Next-Generation Pure Growth Factors — Painless, Zero-RBC & Higher Concentration",
+      "badge": "Next-Gen PRP",
+      "description": "Growth Factor Concentrate (GFC) is an advanced, purely acellular evolution of PRP using specialized activating tubes that release high concentrations of PDGF, VEGF, EGF, and IGF-1 without unwanted red blood cells or inflammatory debris. Used on the scalp to stop hair fall and thicken hair, and on the face for scar and glow rejuvenation.",
+      "heroImage": "/images/treatments/gfc-face-hair.png",
+      "sessionDuration": "45 Mins",
+      "downtime": "Minimal (few hours)",
+      "suitableFor": "Androgenetic Alopecia, Diffuse Hair Fall, Facial Acne Scars, Dullness & Fine Lines",
+      "highlights": [
+        "Pure acellular concentrate with zero RBCs (significantly less soreness)",
+        "Higher standardized growth factor yield than conventional PRP",
+        "Requires fewer sessions with faster visible hair-fall reduction",
+        "Dual clinical protocols for scalp density and facial skin renewal"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "GFC Tube Activation",
+          "description": "Small blood sample processed in specialized GFC activator tubes."
+        },
+        {
+          "step": 2,
+          "title": "Pure Supernatant Extraction",
+          "description": "Isolating crystal-clear, growth-factor-rich concentrate."
+        },
+        {
+          "step": 3,
+          "title": "Precision Scalp or Facial Delivery",
+          "description": "Gentle micro-delivery into target hair follicles or facial dermis."
+        }
+      ],
+      "preCareTips": [
+        "Wash hair cleanly on appointment day",
+        "Hydrate well beforehand"
+      ],
+      "postCareTips": [
+        "Avoid washing treated area for 12 hours",
+        "Avoid heavy sweating/sauna for 24 hours"
+      ]
+    },
+    {
+      "id": "mnrf",
+      "slug": "mnrf",
+      "name": "MnRF (Microneedling Radio Frequency)",
+      "category": "Laser Treatment",
+      "categoryKey": "laser",
+      "plainHeadline": "Gold-Tipped Fractional RF Microneedling",
+      "tagline": "Deep Dermal Remodeling for Acne Scars, Open Pores, Stretch Marks & Skin Tightening",
+      "badge": "Scar & Tightening",
+      "description": "MnRF combines ultra-fine gold-plated insulated microneedles with controlled radiofrequency thermal energy delivered directly into the deep dermis while sparing the top epidermis. This triggers intense collagen and elastin tightening—making it a gold-standard choice for rolling/boxcar acne scars, enlarged pores, jawline laxity, and stretch marks on Indian skin tones.",
+      "heroImage": "/images/treatments/mnrf.png",
+      "sessionDuration": "45 - 60 Mins",
+      "downtime": "24-48 hours mild erythema",
+      "suitableFor": "Acne Scars, Enlarged Pores, Facial & Neck Laxity, Stretch Marks, Uneven Texture",
+      "highlights": [
+        "Insulated gold microneedles protect surface pigment (safe for Indian skin)",
+        "Customizable depth (0.5mm to 3.5mm) for scars and skin lifting",
+        "Significantly shrinks open pores and firms sagging contours",
+        "Can be enhanced with Exosomes or PRP for accelerated results"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Topical Comfort Numbing",
+          "description": "40-minute medical anesthetic cream for a comfortable session."
+        },
+        {
+          "step": 2,
+          "title": "Calibrated MnRF Passes",
+          "description": "Multi-depth fractional RF pulses tailored to cheek scars, pores, and jawline."
+        },
+        {
+          "step": 3,
+          "title": "Cryo-Soothing & Barrier Care",
+          "description": "Peptide calming serum and cooling recovery mask."
+        }
+      ],
+      "preCareTips": [
+        "Stop retinoids and exfoliants 5 days before procedure"
+      ],
+      "postCareTips": [
+        "Apply soothing repair moisturizer and SPF 50 strictly for 1 week"
+      ]
+    },
+    {
+      "id": "rf-needling",
+      "slug": "rf-needling",
+      "name": "RF Needling",
+      "category": "Laser Treatment",
+      "categoryKey": "laser",
+      "plainHeadline": "Precision Radiofrequency Needle Tightening & Resurfacing",
+      "tagline": "Targeted Thermal Collagen Contraction for Fine Lines, Skin Firming & Spot Lesions",
+      "badge": "Precision RF",
+      "description": "RF Needling utilizes precision radiofrequency micro-needle probes to deliver focused thermal remodeling to stubborn skin laxity, fine periorbital/perioral wrinkles, dilated pores, and localized skin imperfections—tightening dermal fibers immediately while stimulating months of fresh collagen renewal.",
+      "heroImage": "/images/treatments/rf-needling.png",
+      "sessionDuration": "30 - 45 Mins",
+      "downtime": "24-48 hours mild redness",
+      "suitableFor": "Fine Wrinkles, Mild Laxity, Focal Acne Scars, Pore Refinement, Targeted Skin Tightening",
+      "highlights": [
+        "Controlled micro-thermal RF energy stimulates deep elastin fibers",
+        "Safe for delicate zones around eyes, mouth, and neck",
+        "Minimal surface disruption with rapid social recovery",
+        "Tailored energy settings per anatomical zone"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Skin Prep & Anesthesia",
+          "description": "Cleansing and topical anesthetic application for total comfort."
+        },
+        {
+          "step": 2,
+          "title": "Targeted RF Needle Application",
+          "description": "Controlled energy pulses across target tightening or scar zones."
+        },
+        {
+          "step": 3,
+          "title": "Soothing Post-Care Serum",
+          "description": "Cooling botanical-peptide application to calm skin immediately."
+        }
+      ],
+      "preCareTips": [
+        "Avoid sunburn or harsh peels 1 week before session"
+      ],
+      "postCareTips": [
+        "Keep skin hydrated with gentle barrier cream and daily sunscreen"
+      ]
+    },
+    {
+      "id": "dermapen-4",
+      "slug": "dermapen-4",
+      "name": "Dermapen 4",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Original Digital Automated Collagen Induction Therapy",
+      "tagline": "1,920 Micro-Channels Per Second for Acne Scars, Melasma, Pores & Glass Skin",
+      "badge": "Original Dermapen 4",
+      "description": "Dermapen 4 is the world’s most advanced digital microneedling device, creating up to 1,920 vertical micro-channels per second with zero skin dragging. Combined with clinical mesoceuticals, tranexamic acid, or exosomes, it dramatically improves acne scars, stubborn melasma, stretch marks, and fine lines with minimal downtime.",
+      "heroImage": "/images/treatments/dermapen-4.png",
+      "sessionDuration": "40 Mins",
+      "downtime": "24 hours mild flush",
+      "suitableFor": "Acne Scars, Melasma & Pigment, Open Pores, Fine Lines, Stretch Marks, Dull Skin",
+      "highlights": [
+        "Genuine Australian Dermapen 4 with dedicated scar-setting calibration",
+        "Vertical oscillation eliminates tearing or surface trauma",
+        "Infuses targeted actives 80% deeper into the dermis",
+        "Safe year-round across all Indian skin tones"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Antiseptic Cleanse & Numbing",
+          "description": "Gentle medical cleanse and optional numbing cream."
+        },
+        {
+          "step": 2,
+          "title": "Precision Dermapen 4 Gliding",
+          "description": "Calibrated depth passes with active hyaluronic, peptide, or brightening serums."
+        },
+        {
+          "step": 3,
+          "title": "Über Peel or Recovery Mask",
+          "description": "Optional targeted finishing mask for enhanced clarity and rapid calming."
+        }
+      ],
+      "preCareTips": [
+        "Pause retinol and AHA/BHA serums 3 days prior"
+      ],
+      "postCareTips": [
+        "Avoid direct sun, steam, and active serums for 48 hours"
+      ]
+    },
+    {
+      "id": "iv-drips",
+      "slug": "iv-drips",
+      "name": "IV Drips",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Medical Glutathione, Vitamin C & Skin-Glow IV Wellness",
+      "tagline": "100% Bioavailable Antioxidant Infusion for Full-Body Radiance & Immunity",
+      "badge": "Clinical Wellness",
+      "description": "Oral skin supplements lose much of their potency during digestion. Our physician-supervised IV Drips deliver pharmaceutical-grade Glutathione, Vitamin C, Biotin, B-Complex, and essential amino acids directly into the bloodstream for 100% cellular absorption—brightening overall complexion, reducing oxidative dullness, and boosting hair and energy wellness.",
+      "heroImage": "/images/treatments/iv-drips.png",
+      "sessionDuration": "30 - 45 Mins",
+      "downtime": "Zero downtime",
+      "suitableFor": "Overall Skin Brightening, Tan & Oxidative Dullness, Pre-Bridal Glow, Hair & Nail Support, Fatigue",
+      "highlights": [
+        "100% bioavailability bypassing digestive breakdown",
+        "Pharmaceutical-grade Glutathione + Vitamin C antioxidant synergy",
+        "Administered in sterile, relaxing luxury wellness suites",
+        "Pre-screened and supervised by medical doctors"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Medical & Hydration Screening",
+          "description": "Physician review of wellness goals, medical history, and vitals."
+        },
+        {
+          "step": 2,
+          "title": "Custom IV Infusion",
+          "description": "Comfortable 30-minute drip tailored to glow, detox, or hair vitality."
+        },
+        {
+          "step": 3,
+          "title": "Walk-Out Glow Maintenance",
+          "description": "Immediate return to daily routine with oral maintenance advice."
+        }
+      ],
+      "preCareTips": [
+        "Eat a light meal and drink water 1 hour before your drip"
+      ],
+      "postCareTips": [
+        "Continue 2–3L daily hydration and daily sun protection"
+      ]
+    },
+    {
+      "id": "chemical-peels",
+      "slug": "chemical-peels",
+      "name": "Chemical Peels",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Medical-Grade Custom Exfoliation & Pigment Correction",
+      "tagline": "Targeted Glycolic, Salicylic, Mandelic, Yellow & TCA Peels for Clear, Even Skin",
+      "badge": "Pigment & Acne",
+      "description": "Far beyond salon scrubs, our dermatologist-selected medical peels use calibrated concentrations of Glycolic, Salicylic, Mandelic, Lactic, Azelaic, Retinol (Yellow Peel), or TCA to accelerate healthy cell turnover, clear stubborn active acne, fade post-acne marks and melasma, and brighten uneven underarms, neck, or back skin.",
+      "heroImage": "/images/treatments/chemical-peels.png",
+      "sessionDuration": "20 - 30 Mins",
+      "downtime": "None to 3-5 days light flaking (peel-dependent)",
+      "suitableFor": "Active Acne, Post-Acne Marks, Melasma, Sun Tan, Rough Texture, Body Pigmentation",
+      "highlights": [
+        "Customized peel strength from zero-peel party glow to deep pigment correction",
+        "Controls excess sebum and clears comedonal breakouts",
+        "Safe for face, underarms, neck, knees, and back",
+        "Formulated for melanin-rich Indian skin safety"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Degrease & Sensitivity Check",
+          "description": "Medical skin prep to ensure uniform peel penetration."
+        },
+        {
+          "step": 2,
+          "title": "Calibrated Peel Layering",
+          "description": "Timed clinical application neutralized precisely by our specialists."
+        },
+        {
+          "step": 3,
+          "title": "Barrier Seal & SPF",
+          "description": "Soothing post-peel moisturizer and broad-spectrum sun shield."
+        }
+      ],
+      "preCareTips": [
+        "Stop retinoids, scrubs, and waxing 5 days before peel"
+      ],
+      "postCareTips": [
+        "Never pick peeling skin",
+        "Apply moisturizer and SPF 50 every 3–4 hours outdoors"
+      ]
+    },
+    {
+      "id": "algotherm-facial",
+      "slug": "algotherm-facial",
+      "name": "Algotherm Facial",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "French Marine Bio-Active Clinical Facial",
+      "tagline": "Deep Cellular Oxygenation, Hydration & Barrier Repair Powered by Marine Actives",
+      "badge": "Marine Bio-Science",
+      "description": "Algotherm brings over 60 years of French marine cosmeceutical science into a clinical aesthetic ritual. Rich in bio-available marine algae, trace minerals, and botanical extracts, this soothing facial deeply detoxifies congested urban skin, calms redness and sensitivity, restores moisture balance, and leaves an instant, refreshed radiance.",
+      "heroImage": "/images/treatments/algotherm-facial.png",
+      "sessionDuration": "45 - 60 Mins",
+      "downtime": "Zero downtime",
+      "suitableFor": "Sensitive Skin, Urban Pollution Stress, Dehydration, Redness, Pre-Event Glow",
+      "highlights": [
+        "Authentic French Algotherm marine bio-active formulations",
+        "Safe even for reactive, rosacea-prone, or post-procedure skin",
+        "Mineral-rich algae infusion restores skin barrier resilience",
+        "Relaxing clinical-spa experience with immediate luminous softness"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Marine Enzymatic Cleanse",
+          "description": "Gentle purification removing pollution particles without stripping lipids."
+        },
+        {
+          "step": 2,
+          "title": "Bio-Marine Concentrate & Massage",
+          "description": "Lymphatic facial drainage with mineral-rich marine serum concentrates."
+        },
+        {
+          "step": 3,
+          "title": "Algae Cryo-Peel Mask",
+          "description": "Cooling marine mask sealing intense hydration and soothing glow."
+        }
+      ],
+      "preCareTips": [
+        "No special preparation required"
+      ],
+      "postCareTips": [
+        "Enjoy immediate glow; apply gentle sunscreen during the day"
+      ]
+    },
+    {
+      "id": "acne-buster-treatment",
+      "slug": "acne-buster-treatment",
+      "name": "Acne Buster Treatment",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Comprehensive Anti-Acne, Pore & Mark Clearing Protocol",
+      "tagline": "Target Active Breakouts, Sebum Overload & Post-Acne Redness Simultaneously",
+      "badge": "Acne Protocol",
+      "description": "Designed for teenagers and adults battling recurring breakouts, hormonal jawline acne, whiteheads, or congested pores, our Acne Buster Treatment combines gentle medical extraction, antibacterial salicylic/azelaic resurfacing, soothing high-frequency or LED light therapy, and customized prescription skincare to stop active flares fast.",
+      "heroImage": "/images/treatments/acne-buster-treatment.png",
+      "sessionDuration": "45 Mins",
+      "downtime": "Minimal (few hours mild redness)",
+      "suitableFor": "Active Acne, Blackheads & Whiteheads, Oily T-Zone, Hormonal Breakouts, Post-Acne Erythema",
+      "highlights": [
+        "Addresses bacteria, clogged pores, and excess oil in one session",
+        "Prevents deep cystic scarring through safe sterile extraction",
+        "Calms active inflammation with dual blue/red clinical LED",
+        "Backed by doctor-guided home care plan"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Deep Sebum Dissolve & Sterile Extraction",
+          "description": "Ultrasonic loosening and hygienic comedone extraction."
+        },
+        {
+          "step": 2,
+          "title": "Antibacterial Resurfacing",
+          "description": "Medical salicylic/azelaic active application to shrink active lesions."
+        },
+        {
+          "step": 3,
+          "title": "Acne-Calming LED Therapy",
+          "description": "Blue-red phototherapy to eliminate acne bacteria and soothe redness."
+        }
+      ],
+      "preCareTips": [
+        "Avoid squeezing pimples or using harsh scrubs before visit"
+      ],
+      "postCareTips": [
+        "Use non-comedogenic cleanser/moisturizer and oil-free SPF"
+      ]
+    },
+    {
+      "id": "meso-facial-etrelume",
+      "slug": "meso-facial-etrelume",
+      "name": "Meso Facial by Etrelume",
+      "category": "Skin",
+      "categoryKey": "skin",
+      "plainHeadline": "Precision Meso-Infusion Brightening & Glass-Skin Facial",
+      "tagline": "Targeted Peptide, Glutathione & Vitamin Infusion for Instant Luminous Clarity",
+      "badge": "Etrelume Signature",
+      "description": "Our Meso Facial by Etrelume pairs luxury medical facial prep with targeted trans-epidermal delivery of Etrelume’s concentrated brightening, peptide, and hyaluronic meso-cocktails. Ideal for uneven tone, early dullness, and bridal/red-carpet prep, it delivers glass-like clarity and bouncy hydration without needle bruising.",
+      "heroImage": "/images/treatments/meso-facial-etrelume.png",
+      "sessionDuration": "45 - 60 Mins",
+      "downtime": "Zero downtime",
+      "suitableFor": "Uneven Skin Tone, Tanning, Bridal & Event Glow, Fine Dehydration Lines, Dullness",
+      "highlights": [
+        "Concentrated Etrelume brightening & peptide meso-serums",
+        "Painless electroporation/micro-infusion absorption",
+        "Instant even-toned clarity and silky skin texture",
+        "Zero downtime—walk straight out to any event"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "Gentle Micro-Exfoliation",
+          "description": "Clearing dead surface corneocytes for unobstructed serum uptake."
+        },
+        {
+          "step": 2,
+          "title": "Etrelume Meso-Cocktail Infusion",
+          "description": "Deep delivery of brightening peptides, antioxidants, and hyaluronic acid."
+        },
+        {
+          "step": 3,
+          "title": "Radiance Lock Mask",
+          "description": "Soothing biocellulose finish locking in multi-day luminosity."
+        }
+      ],
+      "preCareTips": [
+        "Avoid waxing or harsh facials 48 hours prior"
+      ],
+      "postCareTips": [
+        "Apply SPF daily to preserve brightening results"
+      ]
+    },
+    {
+      "id": "dermotechnology",
+      "slug": "dermotechnology",
+      "name": "Dermotechnology",
+      "category": "Laser Treatment",
+      "categoryKey": "laser",
+      "plainHeadline": "Multi-Modality Clinical Aesthetic Device Therapies",
+      "tagline": "FDA-Approved Energy, Ultrasound, Cryo & Light Platforms Customized to Your Skin",
+      "badge": "Advanced Devices",
+      "description": "Dermotechnology brings together Truly Derma’s suite of medical-grade dermatological devices—including 3D digital skin diagnostics, Q-Switch laser, diode/IPL phototherapy, ultrasound lifting, electroporation, and cryo-cooling—combining multiple modalities into one customized, non-invasive clinical session tailored to your exact skin profile.",
+      "heroImage": "/images/treatments/dermotechnology.png",
+      "sessionDuration": "45 - 60 Mins",
+      "downtime": "Zero to minimal downtime",
+      "suitableFor": "Multi-Concern Skin Aging, Pigment + Laxity, Pores, Texture & Comprehensive Maintenance",
+      "highlights": [
+        "Combines multiple FDA-cleared technologies in one tailored protocol",
+        "Guided by high-resolution digital dermal imaging",
+        "Zero surgery with measurable improvements in tone and firmness",
+        "Personalized energy parameters for Indian skin safety"
+      ],
+      "procedureSteps": [
+        {
+          "step": 1,
+          "title": "3D Digital Dermal Analysis",
+          "description": "Mapping subsurface pigment, vascularity, pores, and elasticity."
+        },
+        {
+          "step": 2,
+          "title": "Multi-Modality Device Protocol",
+          "description": "Sequenced laser, RF/ultrasound, or cryo-electroporation energy passes."
+        },
+        {
+          "step": 3,
+          "title": "Cellular Recovery Finish",
+          "description": "Barrier peptides and photoprotection for sustained results."
+        }
+      ],
+      "preCareTips": [
+        "Arrive with clean skin free of heavy creams or makeup"
+      ],
+      "postCareTips": [
+        "Maintain hydration and daily broad-spectrum sunscreen"
       ]
     }
   ]

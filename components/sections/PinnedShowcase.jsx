@@ -32,50 +32,59 @@ function buildTreatmentCategories(treatmentCategories, allTreatments) {
   const groups = {
     skin: "Skin & Aesthetics",
     hair: "Hair & Trichology",
+    "anti-aging": "Anti-Aging & Injectables",
     "fat-loss": "Body Contouring",
-    laser: "Clinical Laser",
+    laser: "Clinical Laser & Devices",
   };
   const durations = {
     skin: "45 - 60 min",
     hair: "45 - 90 min",
-    "fat-loss": "60 min",
+    "anti-aging": "30 - 45 min",
+    "fat-loss": "45 - 60 min",
     laser: "30 - 45 min",
   };
   const idealFors = {
-    skin: "Acne, Pigmentation, Dullness, Large Pores & Under-Eye Circles",
-    hair: "Hair Thinning, Excessive Shedding, Unwanted Body Hair, Scalp Buildup",
-    "fat-loss": "Stubborn Belly Fat, Love Handles, Thighs & Body Contouring",
-    laser: "Stubborn Melasma, Sun Spots, Tanning & Pigmentation",
+    skin: "Acne, Pigmentation, Dullness, Large Pores, Scars & Hydration",
+    hair: "Hair Thinning, Shedding, Baldness, Unwanted Hair & Scalp Buildup",
+    "anti-aging": "Fine Lines, Volume Loss, Sagging Jawline, Under-Eye Hollows & Laxity",
+    "fat-loss": "Stubborn Belly Fat, Double Chin, Love Handles & Contouring",
+    laser: "Melasma, Acne Scars, Open Pores, Texture & Skin Tightening",
   };
   const highlightsMap = {
     skin: [
-      "Hydra Facial, Medi Facial & Mesotherapy",
-      "Party Pop Facial, Photo Facial & Under-Eye Care",
+      "Hydra Facial, Medi Facial, Chemical Peels & Algotherm",
+      "Exosomes, Face PRP, Dermapen 4, IV Drips & Acne Buster",
     ],
     hair: [
-      "FDA Approved 4D Tec Laser Hair Reduction",
-      "PRP Hair Rejuvenation, FUE Transplant & Scalp Detox",
+      "4D Laser Hair Reduction, Hair Transplant & Scalp Detox",
+      "GFC, Peptide Hair Filler, Exosomes & PRP Rejuvenation",
+    ],
+    "anti-aging": [
+      "BOTOX, Dermal Fillers, Profhilo, Sculptra & PLLA",
+      "PDO Mono/Cog Threads, Skin Boosters & Eye Boosters",
     ],
     "fat-loss": [
-      "Non-Surgical Cryolipolysis & Cavitation",
-      "Non-invasive, painless fat reduction with zero downtime",
+      "Non-Surgical Cryolipolysis & Ultrasound Cavitation",
+      "Targeted Lipolytic Fat-Dissolving Injections",
     ],
     laser: [
-      "FDA Cleared Q-Switch Nd:YAG Laser",
-      "Photoacoustic melanin shatter with zero thermal damage",
+      "Q-Switch Laser Toning, MnRF & RF Needling",
+      "Multi-Modality Dermotechnology Protocols",
     ],
   };
   const bookingSlugs = {
     skin: "hydra-facial",
     hair: "laser-hair-reduction",
+    "anti-aging": "dermal-fillers",
     "fat-loss": "fat-loss",
     laser: "laser-toning",
   };
   const targetUrls = {
     skin: "/treatments?category=skin",
     hair: "/treatments?category=hair",
-    "fat-loss": "/treatments/fat-loss",
-    laser: "/treatments/laser-toning",
+    "anti-aging": "/treatments?category=anti-aging",
+    "fat-loss": "/treatments?category=fat-loss",
+    laser: "/treatments?category=laser",
   };
 
   return {

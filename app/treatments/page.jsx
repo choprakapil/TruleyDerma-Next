@@ -20,6 +20,7 @@ import {
   CalendarIcon,
   CheckCircleIcon,
   LaserPulseIcon,
+  TreatmentIcon,
 } from "../../components/ui/LuxuryIcons";
 import { SingleBloom, BotanicalFrameCorner } from "../../components/ui/BotanicalMotifs";
 
@@ -41,41 +42,49 @@ function buildMainCategoryCards(treatmentCategories, allTreatments) {
   const groups = {
     skin: "Skin & Aesthetics",
     hair: "Hair & Trichology",
+    "anti-aging": "Anti-Aging & Injectables",
     "fat-loss": "Body Contouring",
-    laser: "Clinical Laser",
+    laser: "Clinical Laser & Devices",
   };
   const durations = {
     skin: "45 - 60 min",
     hair: "45 - 90 min",
-    "fat-loss": "60 min",
+    "anti-aging": "30 - 45 min",
+    "fat-loss": "45 - 60 min",
     laser: "30 - 45 min",
   };
   const bookingSlugs = {
     skin: "hydra-facial",
     hair: "laser-hair-reduction",
+    "anti-aging": "dermal-fillers",
     "fat-loss": "fat-loss",
     laser: "laser-toning",
   };
   const includedLists = {
     skin: [
-      "Hydra Facial & Medi Facial",
-      "Mesotherapy & Photo Facial",
-      "Party Pop Facial & Under-Eye Care",
+      "Hydra Facial, Medi Facial & Chemical Peels",
+      "Exosomes, Face PRP & Dermapen 4",
+      "IV Drips, Acne Buster & Meso Facials",
     ],
     hair: [
-      "FDA Approved 4D Tec Laser Hair Reduction",
-      "PRP Hair Rejuvenation & FUE Hair Transplant",
-      "Deep Scalp Detox Therapy",
+      "4D Laser Hair Reduction & Hair Transplant",
+      "GFC, Exosomes & Peptide Hair Filler",
+      "PRP Hair Rejuvenation & Scalp Detox",
+    ],
+    "anti-aging": [
+      "BOTOX, Dermal Fillers & Profhilo",
+      "Sculptra, PLLA, Skin & Eye Boosters",
+      "PDO Mono & Cog Thread Lifts",
     ],
     "fat-loss": [
       "Non-Surgical Cryolipolysis (Fat Freezing)",
+      "Lipolytic Fat-Dissolving Injections",
       "Ultrasound Cavitation Contouring",
-      "Targeted Stubborn Fat Reduction",
     ],
     laser: [
-      "FDA Cleared Q-Switch Nd:YAG Laser",
-      "Photoacoustic Melanin Shatter (No Heat Damage)",
-      "Melasma, Sun Spots & Carbon Laser Peel",
+      "Q-Switch Laser Toning & Dermotechnology",
+      "MnRF (Microneedling Radio Frequency)",
+      "RF Needling & Scar Remodeling",
     ],
   };
 
@@ -392,7 +401,7 @@ export default function TreatmentsPage() {
                         {/* Top Badge & Number */}
                         <div className="flex items-center justify-between pb-3 border-b border-blush-100 relative z-10">
                           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-charcoal-800 border border-blush-200/80 text-[10.5px] font-semibold uppercase tracking-wider">
-                            <LaserPulseIcon className="w-3.5 h-3.5" />
+                            <TreatmentIcon slug={t.slug} categoryKey={t.categoryKey} className="w-4 h-4 shrink-0" />
                             <span>{t.badge || "Doctor Supervised"}</span>
                             <span className="mx-1 text-blush-300">•</span>
                             <span className="text-blush-600 font-bold">{t.category}</span>

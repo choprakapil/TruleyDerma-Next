@@ -86,8 +86,10 @@ branches.forEach((b, idx) => {
 
 // 2.3 treatments.json
 const treatmentsData = loadedContent["treatments.json"] || {};
-assert(Array.isArray(treatmentsData.categories) && treatmentsData.categories.length >= 4, "treatments.json: categories count >= 4");
-assert(Array.isArray(treatmentsData.treatments) && treatmentsData.treatments.length === 12, "treatments.json: contains all 12 treatments", `Count: ${treatmentsData.treatments?.length}`);
+assert(Array.isArray(treatmentsData.categories) && treatmentsData.categories.length >= 5, "treatments.json: categories count >= 5");
+assert(Array.isArray(treatmentsData.treatments) && treatmentsData.treatments.length >= 35, "treatments.json: contains all 35 treatments", `Count: ${treatmentsData.treatments?.length}`);
+const treatmentSlugSet = new Set(treatmentsData.treatments?.map((t) => t.slug) || []);
+assert(treatmentSlugSet.size === treatmentsData.treatments?.length, "treatments.json: zero duplicate treatment slugs");
 treatmentsData.treatments?.forEach((t, idx) => {
   assert(t.slug && t.name && t.category && t.description, `treatments.json: treatment[${idx}] '${t.name}' has slug, category, description`);
 });

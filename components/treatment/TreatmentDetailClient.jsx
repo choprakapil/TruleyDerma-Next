@@ -9,6 +9,7 @@ import {
   AwardMedalIcon,
   CalendarIcon,
   WhatsAppIcon,
+  TreatmentIcon,
 } from "../ui/LuxuryIcons";
 import { useBooking } from "../providers/BookingContext";
 import { useSiteContent } from "../providers/SiteContentProvider";
@@ -40,12 +41,15 @@ export default function TreatmentDetailClient({ treatment, relatedTreatments }) 
           {/* Left info */}
           <div className="lg:col-span-7 space-y-6">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="px-3.5 py-1.5 rounded-full bg-rose-100 text-brand-rose text-xs font-semibold tracking-wider uppercase">
-                {treatment.category}
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100 text-brand-rose text-xs font-semibold tracking-wider uppercase">
+                <TreatmentIcon slug={treatment.slug} categoryKey={treatment.categoryKey} className="w-4 h-4" />
+                <span>{treatment.category}</span>
               </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-white text-brand-rose text-xs font-semibold tracking-wider uppercase border border-rose-200 shadow-sm">
-                {treatment.badge}
-              </span>
+              {treatment.badge && (
+                <span className="px-3.5 py-1.5 rounded-full bg-white text-brand-rose text-xs font-semibold tracking-wider uppercase border border-rose-200 shadow-sm">
+                  {treatment.badge}
+                </span>
+              )}
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-charcoal-900 leading-tight">

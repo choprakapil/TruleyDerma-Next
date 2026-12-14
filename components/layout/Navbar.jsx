@@ -49,6 +49,7 @@ export default function Navbar() {
 
   const skinCategory = treatmentCategories.find((c) => c.id === "skin");
   const hairCategory = treatmentCategories.find((c) => c.id === "hair");
+  const antiAgingCategory = treatmentCategories.find((c) => c.id === "anti-aging");
   const fatLossCategory = treatmentCategories.find((c) => c.id === "fat-loss");
   const laserCategory = treatmentCategories.find((c) => c.id === "laser");
 
@@ -195,10 +196,10 @@ export default function Navbar() {
             >
               <div
                 style={{ backgroundColor: "#ffffff", opacity: 1 }}
-                className="w-full max-w-[1140px] mx-auto bg-white rounded-3xl shadow-[0_25px_70px_rgba(43,19,61,0.25)] border border-rose-200/90 p-6 sm:p-7 relative z-50"
+                className="w-full max-w-[1220px] mx-auto bg-white rounded-3xl shadow-[0_25px_70px_rgba(43,19,61,0.25)] border border-rose-200/90 p-5 sm:p-6 relative z-50"
               >
-                {/* 4 Category Columns */}
-                <div className="grid grid-cols-4 gap-6">
+                {/* 5 Category Columns */}
+                <div className="grid grid-cols-5 gap-5">
                   {/* Column 1: Skin */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between pb-2 border-b border-rose-100">
@@ -215,11 +216,11 @@ export default function Navbar() {
                         </Link>
                       </div>
                       <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-rose-50 text-brand-rose border border-rose-100">
-                        7 Treatments
+                        {skinCategory?.treatments?.length || 0}
                       </span>
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="space-y-1 max-h-[270px] overflow-y-auto pr-1">
                       {skinCategory?.treatments.map((t) => (
                         <Link
                           key={t.slug}
@@ -241,7 +242,49 @@ export default function Navbar() {
                     </div>
                   </div>
 
-                  {/* Column 2: Hair */}
+                  {/* Column 2: Anti-Aging & Injectables */}
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between pb-2 border-b border-rose-100">
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-5 h-5 rounded-full bg-rose-100 flex items-center justify-center text-brand-rose">
+                          <Sparkles className="w-3 h-3" />
+                        </div>
+                        <Link
+                          href="/treatments?category=anti-aging"
+                          onClick={() => setActiveDropdown(null)}
+                          className="text-xs font-bold tracking-wider uppercase text-charcoal-900 hover:text-brand-rose transition-colors"
+                        >
+                          Injectables
+                        </Link>
+                      </div>
+                      <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-rose-50 text-brand-rose border border-rose-100">
+                        {antiAgingCategory?.treatments?.length || 0}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1 max-h-[270px] overflow-y-auto pr-1">
+                      {(antiAgingCategory?.treatments || []).map((t) => (
+                        <Link
+                          key={t.slug}
+                          href={`/treatments/${t.slug}`}
+                          onClick={() => setActiveDropdown(null)}
+                          className="group/item flex items-center justify-between p-1.5 px-2 rounded-xl hover:bg-rose-50/80 transition-all duration-200"
+                        >
+                          <div className="min-w-0">
+                            <span className="block text-xs font-medium text-charcoal-800 group-hover/item:text-brand-rose group-hover/item:translate-x-0.5 transition-all truncate">
+                              {t.name}
+                            </span>
+                            <span className="block text-[10px] text-charcoal-400 font-light truncate">
+                              {t.tag}
+                            </span>
+                          </div>
+                          <ChevronRight className="w-3 h-3 text-blush-400 group-hover/item:text-brand-rose group-hover/item:translate-x-0.5 transition-all opacity-0 group-hover/item:opacity-100 shrink-0 ml-1" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Column 3: Hair */}
                   <div className="space-y-3 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between pb-2 border-b border-rose-100">
@@ -258,11 +301,11 @@ export default function Navbar() {
                           </Link>
                         </div>
                         <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-rose-50 text-brand-rose border border-rose-100">
-                          4 Treatments
+                          {hairCategory?.treatments?.length || 0}
                         </span>
                       </div>
 
-                      <div className="space-y-1 mt-3">
+                      <div className="space-y-1 mt-3 max-h-[210px] overflow-y-auto pr-1">
                         {hairCategory?.treatments.map((t) => (
                           <Link
                             key={t.slug}
@@ -285,65 +328,17 @@ export default function Navbar() {
                     </div>
 
                     {/* Clinical Trichology Tip Card */}
-                    <div className="p-3 rounded-2xl bg-gradient-to-br from-rose-50/70 to-pink-50/40 border border-rose-100/80 mt-2">
+                    <div className="p-2.5 rounded-2xl bg-gradient-to-br from-rose-50/70 to-pink-50/40 border border-rose-100/80">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-brand-rose block">
                         Clinical Trichology
                       </span>
-                      <p className="text-[11px] text-charcoal-600 font-light leading-snug mt-1">
-                        PRP & FUE restoration designed to stop shedding and restore natural hair density.
+                      <p className="text-[10.5px] text-charcoal-600 font-light leading-snug mt-0.5">
+                        GFC, Hair Fillers, PRP & FUE hair restoration.
                       </p>
                     </div>
                   </div>
 
-                  {/* Column 3: Fat Loss (Visual Feature Card) */}
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-rose-100">
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-5 h-5 rounded-full bg-rose-100 flex items-center justify-center text-brand-rose">
-                          <Flame className="w-3 h-3" />
-                        </div>
-                        <Link
-                          href="/treatments/fat-loss"
-                          onClick={() => setActiveDropdown(null)}
-                          className="text-xs font-bold tracking-wider uppercase text-charcoal-900 hover:text-brand-rose transition-colors"
-                        >
-                          Fat Loss
-                        </Link>
-                      </div>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-rose-50 text-brand-rose border border-rose-100">
-                        1 Treatment
-                      </span>
-                    </div>
-
-                    <Link
-                      href="/treatments/fat-loss"
-                      onClick={() => setActiveDropdown(null)}
-                      className="group/card block bg-[#FFF6F8] hover:bg-[#FCECEF] rounded-2xl p-3 border border-rose-200/70 transition-all duration-200 shadow-2xs hover:shadow-md"
-                    >
-                      <div className="relative h-28 rounded-xl overflow-hidden bg-rose-100/60 mb-2.5">
-                        <img
-                          src="/images/treatments/fat-loss.png"
-                          alt="Non-Surgical Fat Loss"
-                          className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500"
-                        />
-                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[9.5px] font-bold uppercase tracking-wider text-brand-rose shadow-2xs">
-                          Zero Surgery
-                        </span>
-                      </div>
-                      <h4 className="text-xs font-bold text-charcoal-900 group-hover/card:text-brand-rose transition-colors leading-tight">
-                        Non-Surgical Fat Loss & Contouring
-                      </h4>
-                      <p className="text-[11px] text-charcoal-600 font-light leading-snug mt-1 line-clamp-2">
-                        Cryolipolysis & ultrasound cavitation destroying stubborn fat deposits with no incisions.
-                      </p>
-                      <div className="mt-2 flex items-center gap-1 text-[11px] font-semibold text-brand-rose">
-                        <span>View Inner Page</span>
-                        <ArrowRight className="w-3 h-3 group-hover/card:translate-x-1 transition-transform" />
-                      </div>
-                    </Link>
-                  </div>
-
-                  {/* Column 4: Laser Treatment (Visual Feature Card) */}
+                  {/* Column 4: Laser & Devices */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between pb-2 border-b border-rose-100">
                       <div className="flex items-center gap-1.5">
@@ -351,41 +346,95 @@ export default function Navbar() {
                           <Zap className="w-3 h-3" />
                         </div>
                         <Link
-                          href="/treatments/laser-toning"
+                          href="/treatments?category=laser"
                           onClick={() => setActiveDropdown(null)}
                           className="text-xs font-bold tracking-wider uppercase text-charcoal-900 hover:text-brand-rose transition-colors"
                         >
-                          Laser Treatment
+                          Laser & RF
                         </Link>
                       </div>
                       <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-rose-50 text-brand-rose border border-rose-100">
-                        1 Treatment
+                        {laserCategory?.treatments?.length || 0}
                       </span>
                     </div>
 
+                    <div className="space-y-1 max-h-[270px] overflow-y-auto pr-1">
+                      {(laserCategory?.treatments || []).map((t) => (
+                        <Link
+                          key={t.slug}
+                          href={`/treatments/${t.slug}`}
+                          onClick={() => setActiveDropdown(null)}
+                          className="group/item flex items-center justify-between p-1.5 px-2 rounded-xl hover:bg-rose-50/80 transition-all duration-200"
+                        >
+                          <div className="min-w-0">
+                            <span className="block text-xs font-medium text-charcoal-800 group-hover/item:text-brand-rose group-hover/item:translate-x-0.5 transition-all truncate">
+                              {t.name}
+                            </span>
+                            <span className="block text-[10px] text-charcoal-400 font-light truncate">
+                              {t.tag}
+                            </span>
+                          </div>
+                          <ChevronRight className="w-3 h-3 text-blush-400 group-hover/item:text-brand-rose group-hover/item:translate-x-0.5 transition-all opacity-0 group-hover/item:opacity-100 shrink-0 ml-1" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Column 5: Fat Loss & Contouring */}
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between pb-2 border-b border-rose-100">
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-5 h-5 rounded-full bg-rose-100 flex items-center justify-center text-brand-rose">
+                          <Flame className="w-3 h-3" />
+                        </div>
+                        <Link
+                          href="/treatments?category=fat-loss"
+                          onClick={() => setActiveDropdown(null)}
+                          className="text-xs font-bold tracking-wider uppercase text-charcoal-900 hover:text-brand-rose transition-colors"
+                        >
+                          Fat Loss
+                        </Link>
+                      </div>
+                      <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-rose-50 text-brand-rose border border-rose-100">
+                        {fatLossCategory?.treatments?.length || 0}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      {(fatLossCategory?.treatments || []).map((t) => (
+                        <Link
+                          key={t.slug}
+                          href={`/treatments/${t.slug}`}
+                          onClick={() => setActiveDropdown(null)}
+                          className="group/item flex items-center justify-between p-1.5 px-2 rounded-xl hover:bg-rose-50/80 transition-all duration-200"
+                        >
+                          <div className="min-w-0">
+                            <span className="block text-xs font-medium text-charcoal-800 group-hover/item:text-brand-rose group-hover/item:translate-x-0.5 transition-all truncate">
+                              {t.name}
+                            </span>
+                            <span className="block text-[10px] text-charcoal-400 font-light truncate">
+                              {t.tag}
+                            </span>
+                          </div>
+                          <ChevronRight className="w-3 h-3 text-blush-400 group-hover/item:text-brand-rose group-hover/item:translate-x-0.5 transition-all opacity-0 group-hover/item:opacity-100 shrink-0 ml-1" />
+                        </Link>
+                      ))}
+                    </div>
+
                     <Link
-                      href="/treatments/laser-toning"
+                      href="/treatments/fat-loss"
                       onClick={() => setActiveDropdown(null)}
-                      className="group/card block bg-[#FFF6F8] hover:bg-[#FCECEF] rounded-2xl p-3 border border-rose-200/70 transition-all duration-200 shadow-2xs hover:shadow-md"
+                      className="group/card block bg-[#FFF6F8] hover:bg-[#FCECEF] rounded-2xl p-2.5 border border-rose-200/70 transition-all duration-200 shadow-2xs"
                     >
-                      <div className="relative h-28 rounded-xl overflow-hidden bg-rose-100/60 mb-2.5">
+                      <div className="relative h-24 rounded-xl overflow-hidden bg-rose-100/60 mb-2">
                         <img
-                          src="/images/treatments/laser-toning.png"
-                          alt="Laser Toning"
+                          src="/images/treatments/fat-loss.png"
+                          alt="Non-Surgical Fat Loss"
                           className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500"
                         />
-                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[9.5px] font-bold uppercase tracking-wider text-brand-rose shadow-2xs">
-                          FDA Approved
-                        </span>
                       </div>
-                      <h4 className="text-xs font-bold text-charcoal-900 group-hover/card:text-brand-rose transition-colors leading-tight">
-                        Laser Toning (Q-Switch)
-                      </h4>
-                      <p className="text-[11px] text-charcoal-600 font-light leading-snug mt-1 line-clamp-2">
-                        Sub-nanosecond pulses shatter deep melanin, clear stubborn melasma, and refine skin texture.
-                      </p>
-                      <div className="mt-2 flex items-center gap-1 text-[11px] font-semibold text-brand-rose">
-                        <span>View Inner Page</span>
+                      <div className="flex items-center gap-1 text-[11px] font-semibold text-brand-rose">
+                        <span>Explore Body Contouring</span>
                         <ArrowRight className="w-3 h-3 group-hover/card:translate-x-1 transition-transform" />
                       </div>
                     </Link>

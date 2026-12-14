@@ -9,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const { PrismaClient } = require("@prisma/client");
 
-const prisma = new PrismaClient();
+let prisma;
 const CONTENT_DIR = path.join(__dirname, "..", "content");
 const PUBLIC_IMAGES_DIR = path.join(__dirname, "..", "public", "images");
 
@@ -94,7 +94,9 @@ function walkImages(dir, baseUrl = "/images") {
   return results;
 }
 
-async function seedCms() {
+async function seedCms(client) {
+  const ownsClient = !client;
+  prisma = client || new PrismaClient();
   console.log("Starting TrulyDerma CMS seed from /content/*.json...");
 
   const site = readJson("site.json");
@@ -520,6 +522,9 @@ async function seedCms() {
   console.log(`✓ MediaAssets seeded (${images.length} images scanned)`);
 
   console.log("TrulyDerma CMS seed completed cleanly.");
+  if (ownsClient) {
+    await prisma.$disconnect();
+  }
 }
 
 if (require.main === module) {
@@ -527,9 +532,6 @@ if (require.main === module) {
     .catch((err) => {
       console.error("CMS Seed Error:", err);
       process.exit(1);
-    })
-    .finally(async () => {
-      await prisma.$disconnect();
     });
 }
 

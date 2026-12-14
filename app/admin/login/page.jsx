@@ -7,7 +7,11 @@ import { Lock, Mail, AlertCircle, ArrowRight, Sparkles } from "lucide-react";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const from = searchParams.get("from") || "/admin/dashboard";
+  const rawFrom = searchParams.get("from");
+  const from =
+    !rawFrom || rawFrom === "/admin" || rawFrom === "/admin/" || rawFrom.startsWith("/admin/login")
+      ? "/admin/dashboard"
+      : rawFrom;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

@@ -45,7 +45,7 @@ async function main() {
   }
 
   // Idempotently populate CMS tables from live /content/*.json (never overwrites edited CMS data)
-  await seedCms();
+  await seedCms(prisma);
 
   console.log("TrulyDerma database seed completed (no dummy bookings/enquiries inserted).");
 }
