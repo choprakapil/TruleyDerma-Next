@@ -314,9 +314,3 @@ ALTER TABLE `Treatment` ADD CONSTRAINT `Treatment_categoryId_fkey` FOREIGN KEY (
 -- AddForeignKey
 ALTER TABLE `PageSection` ADD CONSTRAINT `PageSection_pageId_fkey` FOREIGN KEY (`pageId`) REFERENCES `Page`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
--- RenameIndex
-ALTER TABLE `Booking` RENAME INDEX `idempotencyKey` TO `Booking_idempotencyKey_key`;
-
--- RenameIndex
-ALTER TABLE `ContactEnquiry` RENAME INDEX `idempotencyKey` TO `ContactEnquiry_idempotencyKey_key`;
-
