@@ -3,12 +3,13 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, X, Calendar, ArrowRight, Maximize2, Pause, Play } from "lucide-react";
 import { CalendarIcon, SparklesIcon } from "../ui/LuxuryIcons";
-import { beforeAfterCases } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { SingleBloom } from "../ui/BotanicalMotifs";
 import { BeforeAfterLuxuryBg } from "../ui/LuxuryBackgrounds";
 import { useBooking } from "../providers/BookingContext";
 
 export default function BeforeAfterSlider() {
+  const { beforeAfterCases } = useSiteContent();
   const allCases = beforeAfterCases || [];
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedPhoto, setSelectedPhoto] = useState(null);

@@ -11,7 +11,7 @@ import {
   CheckCircleIcon,
   SparklesIcon,
 } from "../ui/LuxuryIcons";
-import { doctorProfile, clinicInfo } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { useBooking } from "../providers/BookingContext";
 import { Reveal, StaggerReveal, StaggerItem } from "../animation/Reveal";
 import CountUp from "../ui/CountUp";
@@ -20,6 +20,7 @@ import { SingleBloom, FloralBranch, BotanicalFrameCorner } from "../ui/Botanical
 import { MapPin, Star, ShieldCheck, HeartHandshake, ArrowRight } from "lucide-react";
 
 export default function DoctorBio() {
+  const { doctorProfile, clinicInfo } = useSiteContent();
   const { openBooking } = useBooking();
   const doc = doctorProfile;
   const sectionRef = useRef(null);

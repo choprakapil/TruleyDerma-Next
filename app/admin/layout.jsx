@@ -13,6 +13,13 @@ import {
   X,
   Sparkles,
   ExternalLink,
+  Layers,
+  FileEdit,
+  Stethoscope,
+  Image as ImageIcon,
+  Settings,
+  Database,
+  Eye,
 } from "lucide-react";
 
 export default function AdminLayout({ children }) {
@@ -49,12 +56,35 @@ export default function AdminLayout({ children }) {
     return <>{children}</>;
   }
 
-  const navItems = [
+  const opsNavItems = [
     { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
     { label: "Bookings", href: "/admin/bookings", icon: CalendarCheck },
     { label: "Contact Enquiries", href: "/admin/enquiries", icon: MessageSquare },
     { label: "My Profile", href: "/admin/profile", icon: UserCheck },
   ];
+
+  const cmsNavItems = [
+    { label: "CMS Overview", href: "/admin/cms", icon: Database },
+    { label: "Pages & Sections", href: "/admin/pages", icon: Layers },
+    { label: "Treatments", href: "/admin/treatments", icon: Stethoscope },
+    { label: "Blogs & Articles", href: "/admin/blogs", icon: FileEdit },
+    { label: "Clinic & Proof", href: "/admin/collections", icon: Sparkles },
+    { label: "Media Library", href: "/admin/media", icon: ImageIcon },
+    { label: "Global Settings", href: "/admin/settings", icon: Settings },
+  ];
+
+  const handleOpenPreview = async () => {
+    try {
+      await fetch("/api/v1/admin/cms/preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enable: true }),
+      });
+      window.open("/", "_blank", "noopener,noreferrer");
+    } catch {
+      window.open("/", "_blank", "noopener,noreferrer");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] flex flex-col font-sans text-charcoal-900">
@@ -84,7 +114,16 @@ export default function AdminLayout({ children }) {
           </Link>
         </div>
 
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={handleOpenPreview}
+            className="hidden sm:flex items-center gap-1.5 text-xs text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 font-semibold px-3 py-1.5 rounded-lg transition-colors"
+          >
+            <Eye className="w-3.5 h-3.5" />
+            <span>Preview Site</span>
+          </button>
+
           <Link
             href="/"
             target="_blank"
@@ -122,12 +161,36 @@ export default function AdminLayout({ children }) {
 
       <div className="flex-1 flex overflow-hidden">
         {/* Desktop Sidebar */}
-        <aside className="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 shrink-0 p-4">
+        <aside className="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 shrink-0 p-4 overflow-y-auto">
           <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">
-            Operations Menu
+            Operations
+          </div>
+          <nav className="space-y-1 mb-5">
+            {opsNavItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all ${
+                    isActive
+                      ? "bg-[#C98294] text-white shadow-sm shadow-rose-900/10"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">
+            Website CMS
           </div>
           <nav className="space-y-1">
-            {navItems.map((item) => {
+            {cmsNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = pathname === item.href;
               return (
@@ -151,10 +214,10 @@ export default function AdminLayout({ children }) {
             <div className="p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 to-pink-50/40 border border-rose-100">
               <div className="flex items-center gap-2 text-xs font-semibold text-charcoal-900 mb-1">
                 <Sparkles className="w-3.5 h-3.5 text-[#C98294]" />
-                <span>Phase 1 Live Engine</span>
+                <span>Live Dynamic CMS</span>
               </div>
               <p className="text-[11px] text-slate-600 leading-relaxed font-light">
-                Direct MariaDB persistence for appointments & contact enquiries.
+                Database-driven content with instant draft preview and publish.
               </p>
             </div>
           </div>
@@ -177,8 +240,8 @@ export default function AdminLayout({ children }) {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <nav className="space-y-1">
-                {navItems.map((item) => {
+              <nav className="space-y-1 overflow-y-auto">
+                {[...opsNavItems, ...cmsNavItems].map((item) => {
                   const Icon = item.icon;
                   const isActive = pathname === item.href;
                   return (

@@ -12,7 +12,7 @@ import {
   UserIcon,
 } from "./LuxuryIcons";
 import AnimatedCheckmark from "./AnimatedCheckmark";
-import { allTreatments, clinicContact, doctorProfile, clinicInfo, messagesContent } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 
 function generateClientUuid() {
   const cryptoApi = typeof globalThis !== "undefined" ? globalThis.crypto : null;
@@ -31,7 +31,13 @@ function generateClientUuid() {
 }
 
 export default function BookingModal({ isOpen, onClose, initialTreatment = "" }) {
+  const { allTreatments, clinicContact, messagesContent, bookingContent } = useSiteContent();
   const branches = clinicContact.branches || [];
+  const timeSlots = bookingContent?.fields?.timeSlot?.options || [
+    "Morning (10:30 AM - 1:00 PM)",
+    "Afternoon (1:30 PM - 4:30 PM)",
+    "Evening (4:30 PM - 8:00 PM)",
+  ];
   const defaultBranchName = branches[0]?.name || "Pitampura Clinic";
 
   const [formData, setFormData] = useState({
@@ -371,9 +377,9 @@ export default function BookingModal({ isOpen, onClose, initialTreatment = "" })
                           disabled={isSubmitting}
                           className="w-full pl-10 pr-4 py-2.5 bg-rose-50/30 border border-rose-200/80 rounded-xl text-sm focus:outline-none focus:border-brand-rose focus:ring-1 focus:ring-brand-rose text-charcoal-900"
                         >
-                          <option>Morning (10:30 AM - 1:00 PM)</option>
-                          <option>Afternoon (1:30 PM - 4:30 PM)</option>
-                          <option>Evening (4:30 PM - 8:00 PM)</option>
+                          {timeSlots.map((slot) => (
+                            <option key={slot}>{slot}</option>
+                          ))}
                         </select>
                       </div>
                     </div>

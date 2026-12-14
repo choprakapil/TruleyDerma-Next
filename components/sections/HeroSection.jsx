@@ -17,16 +17,16 @@ import {
   CalendarIcon,
   WhatsAppIcon,
 } from "../ui/LuxuryIcons";
-import { clinicInfo, pagesContent, clinicContact } from "../../lib/content";
-
-const HERO_SLIDES = pagesContent.home.hero.slides.map((s) => ({
-  ...s,
-  alt: s.title,
-}));
-
-const SLIDE_DURATION = pagesContent?.home?.hero?.slideDurationMs || 9000; // Slower duration from dynamic JSON (9 seconds)
+import { useSiteContent } from "../providers/SiteContentProvider";
 
 export default function HeroSection() {
+  const { clinicInfo, pagesContent, clinicContact } = useSiteContent();
+  const HERO_SLIDES = (pagesContent?.home?.hero?.slides || []).map((s) => ({
+    ...s,
+    alt: s.title,
+  }));
+  const SLIDE_DURATION = pagesContent?.home?.hero?.slideDurationMs || 9000;
+
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 

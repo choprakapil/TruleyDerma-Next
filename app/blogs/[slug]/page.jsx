@@ -13,33 +13,27 @@ import {
   Award,
   ArrowRight,
 } from "lucide-react";
-import { allBlogs as blogs, clinicContact, doctorProfile } from "../../../lib/content";
+import { getSiteBundle } from "../../../lib/cms";
 import {
   WhatsAppIcon,
-  PhoneIcon,
-  AwardMedalIcon,
-  CalendarIcon,
-  SparklesIcon,
 } from "../../../components/ui/LuxuryIcons";
 
-export async function generateStaticParams() {
-  return blogs.map((b) => ({
-    slug: b.slug,
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const blog = blogs.find((b) => b.slug === slug);
+  const { allBlogs } = await getSiteBundle();
+  const blog = allBlogs.find((b) => b.slug === slug);
   if (!blog) return { title: "Article Not Found | Truly Derma Clinic" };
   return {
-    title: `${blog.title} | Truly Derma Blogs`,
-    description: blog.excerpt,
+    title: blog.metaTitle || `${blog.title} | Truly Derma Blogs`,
+    description: blog.metaDescription || blog.excerpt,
   };
 }
 
 export default async function BlogDetailPage({ params }) {
   const { slug } = await params;
+  const { allBlogs: blogs, clinicContact, doctorProfile } = await getSiteBundle();
   const blog = blogs.find((b) => b.slug === slug);
 
   if (!blog) {

@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, Clock, ArrowRight, BookOpen } from "lucide-react";
-import { allBlogs, pagesContent } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { SlideUp } from "../ui/MotionWrappers";
 import { SingleBloom, FloralBranch } from "../ui/BotanicalMotifs";
 
 export default function BlogSection() {
+  const { allBlogs, pagesContent } = useSiteContent();
   const bContent = pagesContent?.home?.blogSection || {};
   const blogList = allBlogs.slice(0, 3);
 

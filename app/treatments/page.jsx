@@ -13,11 +13,7 @@ import {
   Phone,
   ArrowLeft,
 } from "lucide-react";
-import {
-  allTreatments,
-  treatmentCategories,
-  clinicContact,
-} from "../../lib/content";
+import { useSiteContent } from "../../components/providers/SiteContentProvider";
 import { useBooking } from "../../components/providers/BookingContext";
 import {
   WhatsAppIcon,
@@ -27,17 +23,20 @@ import {
 } from "../../components/ui/LuxuryIcons";
 import { SingleBloom, BotanicalFrameCorner } from "../../components/ui/BotanicalMotifs";
 
-const CATEGORY_TABS = [
-  { id: "all", label: "All Categories", count: treatmentCategories.length },
-  ...treatmentCategories.map((cat) => ({
-    id: cat.id,
-    label: cat.name,
-    count: allTreatments.filter((t) => t.categoryKey === cat.id).length,
-  })),
-];
+function buildCategoryTabs(treatmentCategories, allTreatments) {
+  return [
+    { id: "all", label: "All Categories", count: treatmentCategories.length },
+    ...treatmentCategories.map((cat) => ({
+      id: cat.id,
+      label: cat.name,
+      count: allTreatments.filter((t) => t.categoryKey === cat.id).length,
+    })),
+  ];
+}
 
 // The 4 Core Treatment Category Cards (computed dynamically)
-const MAIN_CATEGORY_CARDS = treatmentCategories.map((cat, idx) => {
+function buildMainCategoryCards(treatmentCategories, allTreatments) {
+  return treatmentCategories.map((cat, idx) => {
   const count = allTreatments.filter((t) => t.categoryKey === cat.id).length;
   const groups = {
     skin: "Skin & Aesthetics",
@@ -95,9 +94,13 @@ const MAIN_CATEGORY_CARDS = treatmentCategories.map((cat, idx) => {
     count,
     bookingSlug: bookingSlugs[cat.id] || cat.id,
   };
-});
+  });
+}
 
 export default function TreatmentsPage() {
+  const { allTreatments, treatmentCategories, clinicContact } = useSiteContent();
+  const CATEGORY_TABS = useMemo(() => buildCategoryTabs(treatmentCategories, allTreatments), [treatmentCategories, allTreatments]);
+  const MAIN_CATEGORY_CARDS = useMemo(() => buildMainCategoryCards(treatmentCategories, allTreatments), [treatmentCategories, allTreatments]);
   const [selectedCat, setSelectedCat] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const { openBooking } = useBooking();

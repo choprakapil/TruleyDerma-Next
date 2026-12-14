@@ -5,7 +5,7 @@ import { bookingSubmissionSchema } from "@/lib/validations";
 import { generateReferenceCode } from "@/lib/referenceCode";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { readJsonBody } from "@/lib/readJsonBody";
-import { clinicContact, messagesContent } from "@/lib/content";
+import { getSiteBundle } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +14,7 @@ const MAX_BODY_BYTES = 100 * 1024; // 100KB payload limit
 export async function POST(request) {
   let idempotencyKey = null;
   let payloadHash = null;
+  const { clinicContact, messagesContent } = await getSiteBundle();
   const clinicWhatsAppNumber = clinicContact?.whatsapp || messagesContent?.whatsApp?.clinicNumber || "917591055566";
   const waText = (refCode) =>
     messagesContent?.whatsApp?.bookingMessage?.replace("{referenceCode}", refCode) ||

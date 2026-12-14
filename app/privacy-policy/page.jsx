@@ -1,15 +1,19 @@
 import Link from "next/link";
-import { ShieldCheck, ArrowLeft, Lock, FileText, Mail, Phone, CheckCircle2 } from "lucide-react";
-import { pagesContent, clinicContact } from "../../lib/content";
-import { SingleBloom } from "../../components/ui/BotanicalMotifs";
-import { WhatsAppIcon, PhoneIcon } from "../../components/ui/LuxuryIcons";
+import { ShieldCheck, ArrowLeft, Lock, FileText, Mail } from "lucide-react";
+import { getSiteBundle } from "../../lib/cms";
 
-export const metadata = {
-  title: pagesContent.privacyPolicy.meta.title,
-  description: pagesContent.privacyPolicy.meta.description,
-};
+export const dynamic = "force-dynamic";
 
-export default function PrivacyPolicyPage() {
+export async function generateMetadata() {
+  const { pagesContent } = await getSiteBundle();
+  return {
+    title: pagesContent.privacyPolicy?.meta?.title || "Privacy Policy | Truly Derma Clinic",
+    description: pagesContent.privacyPolicy?.meta?.description || "",
+  };
+}
+
+export default async function PrivacyPolicyPage() {
+  const { pagesContent, clinicContact } = await getSiteBundle();
   const policy = pagesContent.privacyPolicy;
 
   return (

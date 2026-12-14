@@ -4,10 +4,11 @@ import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
 import { WhatsAppIcon, CalendarIcon } from "../ui/LuxuryIcons";
 import { motion, AnimatePresence } from "framer-motion";
-import { clinicContact, doctorProfile } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { useBooking } from "../providers/BookingContext";
 
 export default function StickyCTA() {
+  const { clinicContact, doctorProfile } = useSiteContent();
   const { openBooking } = useBooking();
   const [showBackToTop, setShowBackToTop] = useState(false);
 

@@ -19,12 +19,7 @@ import {
   CalendarCheck,
   Star,
 } from "lucide-react";
-import {
-  pagesContent,
-  doctorProfile,
-  clinicContact,
-  siteMeta,
-} from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { useBooking } from "../providers/BookingContext";
 import WhyChooseUs from "../sections/WhyChooseUs";
 import TestimonialsMarquee from "../sections/TestimonialsMarquee";
@@ -39,6 +34,7 @@ import {
 import { SingleBloom, FloralBranch, BotanicalFrameCorner } from "../ui/BotanicalMotifs";
 
 export default function AboutUsClient() {
+  const { pagesContent, doctorProfile, clinicContact, siteMeta } = useSiteContent();
   const { openBooking } = useBooking();
   const about = pagesContent.about;
   const doc = doctorProfile;

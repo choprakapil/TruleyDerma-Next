@@ -1,15 +1,19 @@
 import Link from "next/link";
-import { FileText, ArrowLeft, ShieldAlert, Award, Phone, Mail, CheckCircle2 } from "lucide-react";
-import { pagesContent, clinicContact } from "../../lib/content";
-import { SingleBloom } from "../../components/ui/BotanicalMotifs";
-import { PhoneIcon } from "../../components/ui/LuxuryIcons";
+import { FileText, ArrowLeft, Award, Phone } from "lucide-react";
+import { getSiteBundle } from "../../lib/cms";
 
-export const metadata = {
-  title: pagesContent.termsOfService.meta.title,
-  description: pagesContent.termsOfService.meta.description,
-};
+export const dynamic = "force-dynamic";
 
-export default function TermsOfServicePage() {
+export async function generateMetadata() {
+  const { pagesContent } = await getSiteBundle();
+  return {
+    title: pagesContent.termsOfService?.meta?.title || "Terms of Service | Truly Derma Clinic",
+    description: pagesContent.termsOfService?.meta?.description || "",
+  };
+}
+
+export default async function TermsOfServicePage() {
+  const { pagesContent, clinicContact } = await getSiteBundle();
   const terms = pagesContent.termsOfService;
 
   return (

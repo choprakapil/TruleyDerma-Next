@@ -1,15 +1,12 @@
 import { notFound } from "next/navigation";
-import { allTreatments as treatments } from "../../../lib/content";
+import { getSiteBundle } from "../../../lib/cms";
 import TreatmentDetailClient from "../../../components/treatment/TreatmentDetailClient";
 
-export async function generateStaticParams() {
-  return treatments.map((t) => ({
-    slug: t.slug,
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
-  const treatment = treatments.find((t) => t.slug === params.slug);
+  const { allTreatments } = await getSiteBundle();
+  const treatment = allTreatments.find((t) => t.slug === params.slug);
 
   if (!treatment) {
     return {
@@ -18,8 +15,10 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${treatment.name} in Delhi | Truly Derma Clinic`,
-    description: `${treatment.name}: ${treatment.tagline}. Performed by Dr. Megha Aggarwal at Truly Derma (Pitampura & Rajouri Garden, New Delhi).`,
+    title: treatment.metaTitle || `${treatment.name} in Delhi | Truly Derma Clinic`,
+    description:
+      treatment.metaDescription ||
+      `${treatment.name}: ${treatment.tagline}. Performed by Dr. Megha Aggarwal at Truly Derma (Pitampura & Rajouri Garden, New Delhi).`,
     openGraph: {
       title: `${treatment.name} | Truly Derma Clinic`,
       description: treatment.description,
@@ -28,14 +27,15 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function TreatmentPage({ params }) {
-  const treatment = treatments.find((t) => t.slug === params.slug);
+export default async function TreatmentPage({ params }) {
+  const { allTreatments } = await getSiteBundle();
+  const treatment = allTreatments.find((t) => t.slug === params.slug);
 
   if (!treatment) {
     notFound();
   }
 
-  const relatedTreatments = treatments
+  const relatedTreatments = allTreatments
     .filter((t) => t.slug !== treatment.slug)
     .slice(0, 3);
 

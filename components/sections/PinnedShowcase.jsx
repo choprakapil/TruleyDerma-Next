@@ -23,10 +23,11 @@ import { useBooking } from "../providers/BookingContext";
 import MagneticButton from "../ui/MagneticButton";
 import { SingleBloom, BotanicalFrameCorner } from "../ui/BotanicalMotifs";
 import { PinnedShowcaseLuxuryBg } from "../ui/LuxuryBackgrounds";
-import { treatmentCategories, allTreatments } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 
 // The 4 Core Treatment Categories from Truly Derma (dynamically derived)
-const TREATMENT_CATEGORIES = treatmentCategories.map((cat, idx) => {
+function buildTreatmentCategories(treatmentCategories, allTreatments) {
+  return treatmentCategories.map((cat, idx) => {
   const count = allTreatments.filter((t) => t.categoryKey === cat.id).length;
   const groups = {
     skin: "Skin & Aesthetics",
@@ -95,9 +96,12 @@ const TREATMENT_CATEGORIES = treatmentCategories.map((cat, idx) => {
     targetUrl: targetUrls[cat.id] || `/treatments?category=${cat.id}`,
     bookingSlug: bookingSlugs[cat.id] || cat.id,
   };
-});
+  });
+}
 
 export default function PinnedShowcase() {
+  const { treatmentCategories, allTreatments } = useSiteContent();
+  const TREATMENT_CATEGORIES = buildTreatmentCategories(treatmentCategories, allTreatments);
   const containerRef = useRef(null);
   const trackRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);

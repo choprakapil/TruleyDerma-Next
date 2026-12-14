@@ -1,7 +1,7 @@
 "use client";
 
 import { DigitalSkinScanIcon, ResonanceChipIcon, CryoSealIcon, SparklesIcon, CheckCircleIcon } from "../ui/LuxuryIcons";
-import { clinicInfo, pagesContent } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { SlideDown, StaggerContainer, StaggerItemSlide } from "../ui/MotionWrappers";
 import { SingleBloom } from "../ui/BotanicalMotifs";
 
@@ -12,6 +12,7 @@ const stepIcons = {
 };
 
 export default function TechnologyShowcase() {
+  const { clinicInfo, pagesContent } = useSiteContent();
   const steps = clinicInfo.techSteps;
   const techData = pagesContent.home.technologyShowcase;
 

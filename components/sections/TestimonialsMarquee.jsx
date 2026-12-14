@@ -4,13 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { Star, ExternalLink, ChevronLeft, ChevronRight, CheckCircle2, X } from "lucide-react";
 import { SingleBloom } from "../ui/BotanicalMotifs";
 import { InstagramIcon, FacebookIcon, WhatsAppIcon } from "../ui/LuxuryIcons";
-import {
-  testimonialsList,
-  pagesContent,
-  siteMeta,
-  clinicContact,
-  doctorProfile,
-} from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 
 // Official Google Multicolored Icon Component
 function GoogleIcon({ className = "w-5 h-5" }) {
@@ -44,6 +38,7 @@ const CATEGORIES = [
 ];
 
 export default function TestimonialsMarquee() {
+  const { testimonialsList, pagesContent, siteMeta, clinicContact, doctorProfile } = useSiteContent();
   const [selectedCat, setSelectedCat] = useState("all");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(3);

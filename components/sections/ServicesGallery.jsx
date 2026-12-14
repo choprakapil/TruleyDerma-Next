@@ -5,13 +5,14 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { ClockIcon, ShieldCheckIcon, CalendarIcon } from "../ui/LuxuryIcons";
-import { allTreatments } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { useBooking } from "../providers/BookingContext";
 import { Reveal } from "../animation/Reveal";
 import TiltSpotlightCard from "../ui/TiltSpotlightCard";
 import { SingleBloom, BotanicalFrameCorner } from "../ui/BotanicalMotifs";
 
 export default function ServicesGallery() {
+  const { allTreatments } = useSiteContent();
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [isPaused, setIsPaused] = useState(false);
   const scrollContainerRef = useRef(null);

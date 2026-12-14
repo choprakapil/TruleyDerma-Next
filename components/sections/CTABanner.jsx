@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { CalendarIcon, WhatsAppIcon, PhoneIcon, SparklesIcon, CheckCircleIcon, ShieldCheckIcon } from "../ui/LuxuryIcons";
-import { clinicContact, doctorProfile, pagesContent } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { useBooking } from "../providers/BookingContext";
 import { ZoomIn } from "../ui/MotionWrappers";
 import MagneticButton from "../ui/MagneticButton";
@@ -11,6 +11,7 @@ import { SingleBloom } from "../ui/BotanicalMotifs";
 import { CTABannerLuxuryBg } from "../ui/LuxuryBackgrounds";
 
 export default function CTABanner() {
+  const { clinicContact, doctorProfile, pagesContent } = useSiteContent();
   const { openBooking } = useBooking();
   const cta = pagesContent?.home?.ctaBanner || {};
   const badges = cta.badges || [

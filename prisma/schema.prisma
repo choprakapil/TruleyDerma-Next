@@ -137,3 +137,292 @@ model AuditLog {
   @@index([entityType, entityId])
   @@index([createdAt])
 }
+
+// =============================================================================
+// PHASE 2: FULL DYNAMIC CMS MODELS
+// =============================================================================
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model WebsiteSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  label     String
+  data      Json
+  draftData Json?
+  updatedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([key])
+}
+
+model NavigationItem {
+  id         String   @id @default(uuid())
+  location   String   // HEADER | FOOTER_NAV | FOOTER_TREATMENTS | FOOTER_LEGAL
+  label      String
+  href       String
+  sortOrder  Int      @default(0)
+  isExternal Boolean  @default(false)
+  isVisible  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([location, sortOrder])
+}
+
+model Branch {
+  id           String   @id @default(uuid())
+  slug         String   @unique
+  name         String
+  fullName     String
+  city         String
+  address      String   @db.Text
+  shortAddress String
+  landmark     String?
+  pincode      String?
+  phone        String
+  mapQuery     String?  @db.Text
+  mapEmbedUrl  String?  @db.Text
+  metroStation String?
+  parking      String?
+  hours        String?
+  sortOrder    Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([slug])
+  @@index([sortOrder])
+}
+
+model Doctor {
+  id             String   @id @default(uuid())
+  slug           String   @unique
+  name           String
+  honorific      String?
+  role           String
+  title          String?
+  experience     String?
+  image          String?
+  aboutImage     String?
+  secondaryImage String?
+  imageAlt       String?
+  qualifications Json?
+  credentials    Json?
+  stats          Json?
+  philosophy     String?  @db.Text
+  bio            String?  @db.Text
+  personalNote   String?  @db.Text
+  signatureTitle String?
+  availability   Json?
+  sortOrder      Int      @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([slug])
+}
+
+model TreatmentCategory {
+  id          String      @id @default(uuid())
+  slug        String      @unique
+  name        String
+  title       String
+  tagline     String?     @db.Text
+  description String?     @db.Text
+  image       String?
+  bgBanner    String?
+  badge       String?
+  sortOrder   Int         @default(0)
+  isActive    Boolean     @default(true)
+  treatments  Treatment[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([slug])
+  @@index([sortOrder])
+}
+
+model Treatment {
+  id              String             @id @default(uuid())
+  slug            String             @unique
+  name            String
+  categoryId      String?
+  category        TreatmentCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  categoryKey     String
+  categoryName    String
+  plainHeadline   String?            @db.Text
+  tagline         String?            @db.Text
+  badge           String?
+  description     String             @db.Text
+  heroImage       String?
+  sessionDuration String?
+  downtime        String?
+  suitableFor     Json?
+  highlights      Json?
+  procedureSteps  Json?
+  preCareTips     Json?
+  postCareTips    Json?
+  metaTitle       String?
+  metaDescription String?            @db.Text
+  status          PublishStatus      @default(PUBLISHED)
+  draftData       Json?
+  sortOrder       Int                @default(0)
+  isFeatured      Boolean            @default(false)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@index([slug])
+  @@index([categoryKey])
+  @@index([status, sortOrder])
+}
+
+model BlogPost {
+  id              String        @id @default(uuid())
+  slug            String        @unique
+  title           String
+  category        String
+  dateLabel       String
+  readTime        String?
+  author          String
+  authorTitle     String?
+  image           String?
+  excerpt         String        @db.Text
+  content         Json
+  metaTitle       String?
+  metaDescription String?       @db.Text
+  status          PublishStatus @default(PUBLISHED)
+  draftData       Json?
+  sortOrder       Int           @default(0)
+  publishedAt     DateTime      @default(now())
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([slug])
+  @@index([status, sortOrder])
+}
+
+model Testimonial {
+  id            String        @id @default(uuid())
+  legacyId      Int?
+  author        String
+  patientName   String
+  category      String
+  badge         String?
+  treatment     String?
+  treatmentSlug String?
+  rating        Int           @default(5)
+  branch        String?
+  city          String?
+  relativeTime  String?
+  dateLabel     String?
+  reviewCount   String?
+  isLocalGuide  Boolean       @default(false)
+  avatarBg      String?
+  comment       String        @db.Text
+  doctorReply   String?       @db.Text
+  ownerReply    Json?
+  status        PublishStatus @default(PUBLISHED)
+  sortOrder     Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([category])
+  @@index([status, sortOrder])
+}
+
+model BeforeAfterCase {
+  id            String        @id @default(uuid())
+  slug          String        @unique
+  title         String
+  treatment     String
+  treatmentSlug String?
+  category      String
+  beforeImage   String
+  afterImage    String
+  combinedImage String?
+  concern       String?       @db.Text
+  result        String?       @db.Text
+  timeframe     String?
+  sessions      String?
+  badge         String?
+  notes         String?       @db.Text
+  showInSlider  Boolean       @default(true)
+  showInGallery Boolean       @default(true)
+  status        PublishStatus @default(PUBLISHED)
+  sortOrder     Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([category])
+  @@index([status, sortOrder])
+}
+
+model FaqItem {
+  id        String   @id @default(uuid())
+  category  String
+  question  String   @db.Text
+  answer    String   @db.Text
+  sortOrder Int      @default(0)
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category, sortOrder])
+}
+
+model Page {
+  id              String        @id @default(uuid())
+  slug            String        @unique
+  title           String
+  metaTitle       String?
+  metaDescription String?       @db.Text
+  status          PublishStatus @default(PUBLISHED)
+  sections        PageSection[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([slug])
+}
+
+model PageSection {
+  id           String        @id @default(uuid())
+  pageId       String
+  page         Page          @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  sectionKey   String
+  label        String
+  content      Json
+  draftContent Json?
+  sortOrder    Int           @default(0)
+  isVisible    Boolean       @default(true)
+  status       PublishStatus @default(PUBLISHED)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([pageId, sectionKey])
+  @@index([pageId, sortOrder])
+}
+
+model MediaAsset {
+  id           String   @id @default(uuid())
+  filename     String
+  originalName String
+  url          String   @unique
+  mimeType     String
+  sizeBytes    Int      @default(0)
+  width        Int?
+  height       Int?
+  altText      String?
+  category     String   @default("GENERAL")
+  uploadedBy   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([category])
+  @@index([createdAt])
+}

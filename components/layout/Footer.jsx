@@ -14,12 +14,13 @@ import {
   FacebookIcon,
   ClockIcon,
 } from "../ui/LuxuryIcons";
-import { clinicContact, doctorProfile, siteNavigation } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { SingleBloom, FloralBranch } from "../ui/BotanicalMotifs";
 import FloatingPetals from "../ui/FloatingPetals";
 import FlowingRosePetals from "../ui/FlowingRosePetals";
 
 export default function Footer() {
+  const { clinicContact, doctorProfile, siteNavigation, footerContent } = useSiteContent();
   const [activeBranchIdx, setActiveBranchIdx] = useState(0);
   const branches = clinicContact.branches || [];
   const currentBranch = branches[activeBranchIdx] || branches[0];

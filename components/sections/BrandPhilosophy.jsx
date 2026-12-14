@@ -8,9 +8,10 @@ import TiltSpotlightCard from "../ui/TiltSpotlightCard";
 import { SingleBloom, FloralBranch, BotanicalSectionDivider } from "../ui/BotanicalMotifs";
 import { BrandPhilosophyLuxuryBg } from "../ui/LuxuryBackgrounds";
 
-import { pagesContent, doctorProfile } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 
 export default function BrandPhilosophy() {
+  const { pagesContent, doctorProfile } = useSiteContent();
   const sectionRef = useRef(null);
   const philosophyData = pagesContent.home.brandPhilosophy;
 

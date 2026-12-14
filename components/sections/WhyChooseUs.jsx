@@ -1,12 +1,13 @@
 "use client";
 
 import { Award, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
-import { clinicInfo, pagesContent } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { SlideUp } from "../ui/MotionWrappers";
 import { FloralBranch } from "../ui/BotanicalMotifs";
 import { AwardMedalIcon } from "../ui/LuxuryIcons";
 
 export default function WhyChooseUs() {
+  const { clinicInfo, pagesContent } = useSiteContent();
   const items = clinicInfo.whyChooseUs?.items || [];
   const whyData = pagesContent.home.whyChooseUs;
 

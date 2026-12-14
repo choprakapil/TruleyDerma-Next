@@ -14,9 +14,10 @@ import {
   Flame,
 } from "lucide-react";
 import { WhatsAppIcon, PhoneIcon, CalendarIcon } from "../ui/LuxuryIcons";
-import { siteNavigation, clinicContact, treatmentCategories } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 
 export default function Navbar() {
+  const { siteNavigation, clinicContact, treatmentCategories } = useSiteContent();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);

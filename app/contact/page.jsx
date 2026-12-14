@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   ArrowRight,
 } from "lucide-react";
-import { clinicContact, doctorProfile, pagesContent, allTreatments, messagesContent } from "../../lib/content";
+import { useSiteContent } from "../../components/providers/SiteContentProvider";
 
 function generateClientUuid() {
   const cryptoApi = typeof globalThis !== "undefined" ? globalThis.crypto : null;
@@ -45,6 +45,7 @@ import {
 import { SingleBloom, FloralBranch } from "../../components/ui/BotanicalMotifs";
 
 export default function ContactPage() {
+  const { clinicContact, doctorProfile, pagesContent, allTreatments, messagesContent } = useSiteContent();
   const contactData = pagesContent.contact;
   const branches = clinicContact.branches || [];
   const [selectedBranch, setSelectedBranch] = useState(0);
@@ -150,7 +151,7 @@ export default function ContactPage() {
           {/* Real-time Status Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Open Today: 10:30 AM – 8:00 PM (Mon – Sat)</span>
+            <span>Open Today: {contactData.hours || clinicContact.hours || "10:30 AM – 8:00 PM (Mon – Sat)"}</span>
           </div>
         </div>
 

@@ -11,10 +11,11 @@ import {
   WhatsAppIcon,
 } from "../ui/LuxuryIcons";
 import { useBooking } from "../providers/BookingContext";
-import { clinicContact, doctorProfile } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 import { TreatmentDetailLuxuryBg } from "../ui/LuxuryBackgrounds";
 
 export default function TreatmentDetailClient({ treatment, relatedTreatments }) {
+  const { clinicContact, doctorProfile } = useSiteContent();
   const { openBooking } = useBooking();
 
   return (

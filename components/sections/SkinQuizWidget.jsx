@@ -43,10 +43,11 @@ const optionIconMap = {
   reactive: DigitalSkinScanIcon,
 };
 
-import { quizQuestions as QUIZ_QUESTIONS, quizPrescriptions as PRESCRIPTIONS, pagesContent } from "../../lib/content";
+import { useSiteContent } from "../providers/SiteContentProvider";
 
 
 export default function SkinQuizWidget() {
+  const { quizQuestions: QUIZ_QUESTIONS, quizPrescriptions: PRESCRIPTIONS, pagesContent } = useSiteContent();
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [isAnalyzing, setIsAnalyzing] = useState(false);

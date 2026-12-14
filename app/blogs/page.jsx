@@ -9,20 +9,24 @@ import {
   Search,
   CheckCircle2,
 } from "lucide-react";
-import { allBlogs, pagesContent, doctorProfile, clinicContact } from "../../lib/content";
+import { getSiteBundle } from "../../lib/cms";
 import {
   WhatsAppIcon,
-  AwardMedalIcon,
-  SparklesIcon,
 } from "../../components/ui/LuxuryIcons";
-import { SingleBloom, FloralBranch } from "../../components/ui/BotanicalMotifs";
+import { SingleBloom } from "../../components/ui/BotanicalMotifs";
 
-export const metadata = {
-  title: pagesContent.blogsHub.meta.title,
-  description: pagesContent.blogsHub.meta.description,
-};
+export const dynamic = "force-dynamic";
 
-export default function BlogsPage() {
+export async function generateMetadata() {
+  const { pagesContent } = await getSiteBundle();
+  return {
+    title: pagesContent.blogsHub?.meta?.title || "Blogs | Truly Derma Clinic",
+    description: pagesContent.blogsHub?.meta?.description || "",
+  };
+}
+
+export default async function BlogsPage() {
+  const { allBlogs, pagesContent, doctorProfile, clinicContact } = await getSiteBundle();
   const hub = pagesContent.blogsHub;
   const featuredBlog = allBlogs[0];
   const regularBlogs = allBlogs.slice(1);
