@@ -220,25 +220,32 @@ async function seedCms(client) {
   const categoryMap = {};
   for (let i = 0; i < (treatmentsData.categories || []).length; i++) {
     const cat = treatmentsData.categories[i];
-    const slug = cat.slug || cat.id;
-    let record = await prisma.treatmentCategory.findUnique({ where: { slug } });
+    const catSlug = cat.slug || cat.id;
+    const count = (treatmentsData.treatments || []).filter((t) => t.categoryKey === catSlug).length;
+    const dynamicBadge = `${count} Treatment${count === 1 ? "" : "s"}`;
+    let record = await prisma.treatmentCategory.findUnique({ where: { slug: catSlug } });
     if (!record) {
       record = await prisma.treatmentCategory.create({
         data: {
-          slug,
+          slug: catSlug,
           name: cat.name,
           title: cat.title,
           tagline: cat.tagline || null,
           description: cat.description || null,
           image: cat.image || null,
           bgBanner: cat.bgBanner || null,
-          badge: cat.badge || null,
+          badge: dynamicBadge,
           sortOrder: i,
           isActive: true,
         },
       });
+    } else if (record.badge !== dynamicBadge) {
+      record = await prisma.treatmentCategory.update({
+        where: { id: record.id },
+        data: { badge: dynamicBadge },
+      });
     }
-    categoryMap[slug] = record.id;
+    categoryMap[catSlug] = record.id;
     if (cat.id) categoryMap[cat.id] = record.id;
   }
 

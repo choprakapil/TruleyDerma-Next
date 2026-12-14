@@ -144,7 +144,7 @@ export default function TreatmentsPage() {
 
       return matchesCat && matchesSearch;
     });
-  }, [selectedCat, searchQuery]);
+  }, [allTreatments, selectedCat, searchQuery]);
 
   return (
     <main className="min-h-screen bg-[#FFFDFD] text-charcoal-900 pt-28 sm:pt-36 pb-20 relative overflow-hidden font-sans">
@@ -167,7 +167,7 @@ export default function TreatmentsPage() {
           </h1>
 
           <p className="text-sm sm:text-base text-charcoal-700/85 font-light leading-relaxed max-w-2xl mx-auto">
-            Explore Truly Derma&apos;s 4 core treatment categories: Skin, Hair, Non-Surgical Fat Loss, and Laser Treatments.
+            Explore Truly Derma&apos;s {treatmentCategories.length} specialized treatment categories ({allTreatments.length} clinical procedures): {treatmentCategories.map((c) => c.name).join(", ")}.
           </p>
 
           {/* Search Bar */}
@@ -237,7 +237,7 @@ export default function TreatmentsPage() {
               className="inline-flex items-center gap-1.5 text-blush-600 font-bold hover:text-blush-800 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to All 4 Categories</span>
+              <span>Back to All {treatmentCategories.length} Categories</span>
             </button>
             <div className="text-[11px] text-blush-700 font-semibold uppercase tracking-wider hidden sm:block">
               Showing {filteredTreatments.length} {CATEGORY_TABS.find((c) => c.id === selectedCat)?.label} Treatments

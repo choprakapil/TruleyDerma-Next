@@ -204,7 +204,7 @@ export default function PinnedShowcase() {
                 Treatments
               </h2>
               <p className="text-xs sm:text-sm text-charcoal-700/80 mt-1 font-light">
-                Specialized Skin, Hair, Fat Loss, and Laser Treatments
+                Specialized {treatmentCategories.map((c) => c.name).join(", ")} ({allTreatments.length} Clinical Treatments)
               </p>
             </div>
 

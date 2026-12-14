@@ -517,7 +517,7 @@ export default function Navbar() {
                                   {cat.name}
                                 </span>
                                 <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-white text-brand-rose border border-rose-100">
-                                  {cat.badge}
+                                  {cat.treatments?.length || 0} Treatment{(cat.treatments?.length || 0) === 1 ? "" : "s"}
                                 </span>
                               </div>
 

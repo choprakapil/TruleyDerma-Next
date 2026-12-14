@@ -16,7 +16,7 @@ import { useBooking } from "../providers/BookingContext";
 import { Reveal, StaggerReveal, StaggerItem } from "../animation/Reveal";
 import CountUp from "../ui/CountUp";
 import MagneticButton from "../ui/MagneticButton";
-import { SingleBloom, FloralBranch, BotanicalFrameCorner } from "../ui/BotanicalMotifs";
+import { SingleBloom, FloralBranch } from "../ui/BotanicalMotifs";
 import { MapPin, Star, ShieldCheck, HeartHandshake, ArrowRight } from "lucide-react";
 
 export default function DoctorBio() {
@@ -70,11 +70,6 @@ export default function DoctorBio() {
                   className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-charcoal-950/15 to-transparent pointer-events-none" />
-
-                {/* Delicate Corner Botanical Filigree */}
-                <div className="absolute top-3 right-3 pointer-events-none opacity-70 z-20">
-                  <BotanicalFrameCorner className="w-8 h-8" color="#FFFFFF" />
-                </div>
 
                 {/* Top Badge on Photo */}
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-charcoal-900 text-[10px] font-bold uppercase tracking-wider border border-blush-200 shadow-sm flex items-center gap-1.5 z-20">

@@ -31,7 +31,7 @@ import {
   CheckCircleIcon,
   SparklesIcon,
 } from "../ui/LuxuryIcons";
-import { SingleBloom, FloralBranch, BotanicalFrameCorner } from "../ui/BotanicalMotifs";
+import { SingleBloom, FloralBranch } from "../ui/BotanicalMotifs";
 
 export default function AboutUsClient() {
   const { pagesContent, doctorProfile, clinicContact, siteMeta } = useSiteContent();
@@ -133,11 +133,6 @@ export default function AboutUsClient() {
                   className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/75 via-charcoal-950/20 to-transparent pointer-events-none" />
-
-                {/* Corner Botanical Motif */}
-                <div className="absolute top-3 right-3 pointer-events-none opacity-80 z-20">
-                  <BotanicalFrameCorner className="w-8 h-8" color="#FFFFFF" />
-                </div>
 
                 {/* Top Badge */}
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-3.5 py-1 rounded-full text-charcoal-900 text-[10.5px] font-bold uppercase tracking-wider border border-blush-200 shadow-sm flex items-center gap-1.5 z-20">
