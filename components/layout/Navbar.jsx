@@ -196,12 +196,12 @@ export default function Navbar() {
             >
               <div
                 style={{ backgroundColor: "#ffffff", opacity: 1 }}
-                className="w-full max-w-[1220px] mx-auto bg-white rounded-3xl shadow-[0_25px_70px_rgba(43,19,61,0.25)] border border-rose-200/90 p-5 sm:p-6 relative z-50"
+                className="w-full max-w-[1280px] max-h-[82vh] overflow-y-auto mx-auto bg-white rounded-3xl shadow-[0_25px_70px_rgba(43,19,61,0.25)] border border-rose-200/90 p-5 sm:p-6 relative z-50"
               >
-                {/* 5 Category Columns */}
-                <div className="grid grid-cols-5 gap-5">
-                  {/* Column 1: Skin */}
-                  <div className="space-y-3">
+                {/* 5 Category Sections across 6 Grid Columns (Skin spans 2 cols so all 14 fit without clipping) */}
+                <div className="grid grid-cols-6 gap-5">
+                  {/* Column 1-2: Skin */}
+                  <div className="col-span-2 space-y-2.5">
                     <div className="flex items-center justify-between pb-2 border-b border-rose-100">
                       <div className="flex items-center gap-1.5">
                         <div className="w-5 h-5 rounded-full bg-rose-100 flex items-center justify-center text-brand-rose">
@@ -220,13 +220,13 @@ export default function Navbar() {
                       </span>
                     </div>
 
-                    <div className="space-y-1 max-h-[270px] overflow-y-auto pr-1">
+                    <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
                       {skinCategory?.treatments.map((t) => (
                         <Link
                           key={t.slug}
                           href={`/treatments/${t.slug}`}
                           onClick={() => setActiveDropdown(null)}
-                          className="group/item flex items-center justify-between p-1.5 px-2 rounded-xl hover:bg-rose-50/80 transition-all duration-200"
+                          className="group/item flex items-center justify-between py-1 px-2 rounded-xl hover:bg-rose-50/80 transition-all duration-200"
                         >
                           <div className="min-w-0">
                             <span className="block text-xs font-medium text-charcoal-800 group-hover/item:text-brand-rose group-hover/item:translate-x-0.5 transition-all truncate">
@@ -242,8 +242,8 @@ export default function Navbar() {
                     </div>
                   </div>
 
-                  {/* Column 2: Anti-Aging & Injectables */}
-                  <div className="space-y-3">
+                  {/* Column 3: Anti-Aging & Injectables */}
+                  <div className="col-span-1 space-y-2.5">
                     <div className="flex items-center justify-between pb-2 border-b border-rose-100">
                       <div className="flex items-center gap-1.5">
                         <div className="w-5 h-5 rounded-full bg-rose-100 flex items-center justify-center text-brand-rose">
@@ -262,7 +262,7 @@ export default function Navbar() {
                       </span>
                     </div>
 
-                    <div className="space-y-1 max-h-[270px] overflow-y-auto pr-1">
+                    <div className="space-y-0.5">
                       {(antiAgingCategory?.treatments || []).map((t) => (
                         <Link
                           key={t.slug}
@@ -305,7 +305,7 @@ export default function Navbar() {
                         </span>
                       </div>
 
-                      <div className="space-y-1 mt-3 max-h-[210px] overflow-y-auto pr-1">
+                      <div className="space-y-0.5 mt-2.5">
                         {hairCategory?.treatments.map((t) => (
                           <Link
                             key={t.slug}
@@ -358,7 +358,7 @@ export default function Navbar() {
                       </span>
                     </div>
 
-                    <div className="space-y-1 max-h-[270px] overflow-y-auto pr-1">
+                    <div className="space-y-0.5">
                       {(laserCategory?.treatments || []).map((t) => (
                         <Link
                           key={t.slug}
